@@ -197,6 +197,6 @@ Ha alltid Firebase-konsolen öppen (fliken **Data** under Realtime Database) nä
 
 ## Extrauppgifter
 
-- **Diagram:** Visa historiken som ett linjediagram med t.ex. [Chart.js](https://www.chartjs.org/)
+- **Diagram:** Visa historiken som ett linjediagram med t.ex. [Chart.js](https://www.chartjs.org/). Utgå gärna från [chartjs-exempel.js](../chartjs-exempel.js)
 - **Online-status:** Låt ESP8266 skriva när den senast skickade ett värde. Visa på webbsidan "Senast uppdaterad för X sekunder sedan" och en varning om ESP8266 inte har hört av sig på över en minut
 - **Flera rum:** Bygg om databasstrukturen så att flera ESP8266 kan skicka till samma databas, t.ex. `/rum/klassrum1/temperatur` och `/rum/klassrum2/temperatur`, och visa alla rum på webbsidan
