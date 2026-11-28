@@ -1,10 +1,15 @@
-# C++
+# C++ på ESP8266
 
-C++ är programmeringsspråket vi använder när vi programmerar ESP8266 i Arduino IDE. En Arduino-skiss (`.ino`-fil) är nämligen C++ med några färdiga funktioner, till exempel `pinMode()` och `digitalWrite()`. Här lär du dig grunderna i språket: variabler, villkor, loopar, funktioner och klasser. Mycket känner du igen från JavaScript, men C++ är strängare. Du måste alltid tala om vilken **datatyp** en variabel har, och koden måste **kompileras** (översättas till maskinkod) innan den kan köras.
+C++ är programmeringsspråket vi använder när vi programmerar ESP8266 i **Arduino IDE**. En
+Arduino-skiss (`.ino`-fil) är C++ med några färdiga funktioner, till exempel `pinMode()` och
+`digitalWrite()`. Här lär du dig grunderna i språket: variabler, villkor, loopar, funktioner
+och klasser, och sedan det som är speciellt för Arduino. Mycket känner du igen från
+JavaScript, men C++ är strängare. Du måste alltid tala om vilken **datatyp** en variabel har,
+och koden måste **kompileras** (översättas till maskinkod) innan den laddas upp till kortet.
 
 ## Innehåll
 
-0. [Testmiljö](#0-testmiljö)
+0. [Testmiljö: Arduino IDE](#0-testmiljö-arduino-ide)
 1. [Variabler](#11-variabler)
 2. [Datatyper](#12-datatyper)
 3. [Operatorer](#13-operatorer)
@@ -15,29 +20,44 @@ C++ är programmeringsspråket vi använder när vi programmerar ESP8266 i Ardui
 8. [Funktioner](#18-funktioner)
 9. [Referenser och pekare](#19-referenser-och-pekare)
 10. [Klasser](#110-klasser)
-11. [Vektorer](#111-vektorer)
-12. [Från C++ till Arduino](#2-från-c-till-arduino)
+11. [Arrayer](#111-arrayer)
+12. [Arduino: setup, loop, pinnar och tid](#2-arduino-setup-loop-pinnar-och-tid)
 
-Övningarna finns i [övningar/README.md](övningar/README.md) och lösningarna i [övningar/facit.cpp](övningar/facit.cpp).
+Övningarna finns i [övningar/README.md](övningar/README.md) och lösningarna i
+[övningar/facit/facit.ino](övningar/facit/facit.ino).
 
 ---
 
-## 0. Testmiljö
+## 0. Testmiljö: Arduino IDE
 
-Det enklaste sättet att testa C++ är en **online-kompilator**. Gå till [OneCompiler](https://onecompiler.com/cpp), skriv din kod och tryck på **Run**. Du behöver inte installera något.
+All kod skriver du i **Arduino IDE** och laddar upp till ESP8266. Hur du installerar
+Arduino IDE och stödet för ESP8266 står i
+[ESP8266-guiden, avsnitt 2](../ESP8266/README.md#2-installera-arduino-ide-och-esp8266).
 
-Ett C++-program börjar alltid i funktionen `main()`. Med `cout` skriver du ut text, och `endl` betyder "ny rad".
+Ett Arduino-program kallas **skiss**. Det har alltid två funktioner:
+
+- `setup()` körs **en gång** när kortet startar.
+- `loop()` körs **om och om igen** så länge kortet har ström.
+
+Text skriver du ut till **Serial Monitor** (förstoringsglaset uppe till höger i Arduino IDE)
+med `Serial.println()`. Välj **115200 baud** nere till höger i Serial Monitor.
 
 ```cpp
-#include <iostream>   // ger oss cout
-#include <string>     // ger oss string
-using namespace std;  // så att vi slipper skriva std::cout
+void setup() {
+  Serial.begin(115200);  // starta kontakten med Serial Monitor
+  delay(1000);           // vänta så att Serial Monitor hinner med
+  Serial.println();
 
-int main() {
-    cout << "Hej världen!" << endl;
-    return 0;  // 0 betyder "programmet gick bra"
+  Serial.println("Hej världen!");
+}
+
+void loop() {
+  // tom än så länge
 }
 ```
+
+I avsnitt 1 skriver du koden i `setup()`, så att den körs en gång. Tryck på knappen **RST**
+på kortet för att köra den igen.
 
 Tre saker att komma ihåg:
 
@@ -45,26 +65,37 @@ Tre saker att komma ihåg:
 - Kodblock omges av **måsvingar** `{ }`.
 - Kommentarer skrivs med `//` (en rad) eller `/* ... */` (flera rader).
 
-Du kan också testa koden direkt på ESP8266 i **Arduino IDE**. Då finns ingen `main()` och ingen `cout`, se [Från C++ till Arduino](#2-från-c-till-arduino).
+| Kod | Gör |
+|---|---|
+| `Serial.println(x);` | skriver ut `x` och byter rad |
+| `Serial.print(x);` | skriver ut `x` utan att byta rad |
 
-Läs mer: [W3Schools – C++ Get Started](https://www.w3schools.com/cpp/cpp_getstarted.asp)
+Läs mer: [Arduino – Serial](https://docs.arduino.cc/language-reference/en/functions/communication/serial/)
 
 ---
 
 ## 1.1 Variabler
 
-En **variabel** är en namngiven låda där du sparar ett värde. I C++ skriver du först **datatypen**, sedan **namnet** och sist värdet efter `=`. Värdet kan ändras senare. Vill du att värdet aldrig ska kunna ändras skriver du `const` framför, då blir det en **konstant**.
+En **variabel** är en namngiven låda där du sparar ett värde. I C++ skriver du först
+**datatypen**, sedan **namnet** och sist värdet efter `=`. Värdet kan ändras senare. Vill du
+att värdet aldrig ska kunna ändras skriver du `const` framför, då blir det en **konstant**.
+På Arduino använder man konstanter till exempel för pinnar.
 
 ```cpp
-string name = "Kalle";
+String name = "Kalle";
 int age = 17;
-age = 18;               // ändra värdet, ingen datatyp här
+age = 18;                // ändra värdet, ingen datatyp här
 
-const double PI = 3.14; // konstant
-// PI = 3;              // fel! en konstant går inte att ändra
+const int LED_PIN = 2;   // konstant
+// LED_PIN = 5;          // fel! en konstant går inte att ändra
+
+Serial.println(name);
+Serial.println(age);
 ```
 
-Regler för namn: bara bokstäver (helst utan å, ä, ö), siffror och `_`, och namnet får inte börja med en siffra. Skriv namn som beskriver innehållet, till exempel `temperatur` i stället för `t`.
+Regler för namn: bara bokstäver (helst utan å, ä, ö), siffror och `_`, och namnet får inte
+börja med en siffra. Skriv namn som beskriver innehållet, till exempel `temperatur` i stället
+för `t`. Undvik namn som Arduino redan använder, till exempel `PI`, `min` och `max`.
 
 Läs mer: [W3Schools – C++ Variables](https://www.w3schools.com/cpp/cpp_variables.asp)
 
@@ -74,27 +105,30 @@ Läs mer: [W3Schools – C++ Variables](https://www.w3schools.com/cpp/cpp_variab
 
 ## 1.2 Datatyper
 
-Datatypen bestämmer vilken sorts värde en variabel kan innehålla. Ett heltal och en text sparas på olika sätt i minnet, därför måste C++ veta typen.
+Datatypen bestämmer vilken sorts värde en variabel kan innehålla. Ett heltal och en text
+sparas på olika sätt i minnet, därför måste C++ veta typen.
 
 | Datatyp | Innehåller | Exempel |
 |---|---|---|
 | `int` | heltal | `int kulor = 3;` |
-| `double` | decimaltal | `double temp = 21.5;` |
+| `float` | decimaltal | `float temp = 21.5;` |
 | `char` | ett tecken (enkla citattecken) | `char betyg = 'A';` |
 | `bool` | sant eller falskt | `bool lampaPa = true;` |
-| `string` | text (dubbla citattecken) | `string namn = "Anna";` |
+| `String` | text (dubbla citattecken) | `String namn = "Anna";` |
+| `unsigned long` | stora positiva heltal, t.ex. tid | `unsigned long tid = millis();` |
 
 ```cpp
 int antal = 5;
-double pris = 12.50;
+float temperatur = 22.5;
 char bokstav = 'B';
 bool klar = false;
-string stad = "Västerås";
+String stad = "Västerås";
 ```
 
-Om du skriver `auto` i stället för en datatyp väljer kompilatorn typen åt dig: `auto x = 5;` blir en `int`.
+`String` skrivs med stor bokstav på Arduino. Decimaltal skrivs ut med två decimaler:
+`Serial.println(22.5);` ger `22.50`.
 
-Läs mer: [W3Schools – C++ Data Types](https://www.w3schools.com/cpp/cpp_data_types.asp)
+Läs mer: [Arduino – Data Types](https://docs.arduino.cc/language-reference/#variables)
 
 [Övningar: Datatyper](övningar/README.md#12-datatyper)
 
@@ -114,12 +148,13 @@ Med operatorer räknar du med värden. Det fungerar nästan som i matematiken.
 | `++` | öka med 1 | `i++` | `i` blir 1 större |
 | `+=` | öka med ett värde | `i += 5` | samma som `i = i + 5` |
 
-Se upp med **heltalsdivision**: delar du två `int` försvinner decimalerna. Gör ett av talen till ett decimaltal för att få ett exakt svar.
+Se upp med **heltalsdivision**: delar du två `int` försvinner decimalerna. Gör ett av talen
+till ett decimaltal för att få ett exakt svar.
 
 ```cpp
-cout << 7 / 2 << endl;    // 3
-cout << 7.0 / 2 << endl;  // 3.5
-cout << 7 % 2 << endl;    // 1
+Serial.println(7 / 2);    // 3
+Serial.println(7.0 / 2);  // 3.50
+Serial.println(7 % 2);    // 1
 
 int poang = 10;
 poang += 5;               // poang är nu 15
@@ -134,7 +169,9 @@ Läs mer: [W3Schools – C++ Operators](https://www.w3schools.com/cpp/cpp_operat
 
 ## 1.4 Jämförelser
 
-En jämförelse ger alltid svaret `true` (sant) eller `false` (falskt). Jämförelser använder du i if-satser och loopar. Lägg märke till att `==` betyder "är lika med", medan ett enda `=` betyder "spara värdet i variabeln".
+En jämförelse ger alltid svaret `true` (sant) eller `false` (falskt). Jämförelser använder du
+i if-satser och loopar. Lägg märke till att `==` betyder "är lika med", medan ett enda `=`
+betyder "spara värdet i variabeln".
 
 | Operator | Betyder | Exempel | Resultat |
 |---|---|---|---|
@@ -146,9 +183,9 @@ En jämförelse ger alltid svaret `true` (sant) eller `false` (falskt). Jämför
 | `<=` | mindre än eller lika med | `3 <= 2` | `false` |
 
 ```cpp
-int temp = 25;
+float temp = 25.0;
 bool varmt = temp > 22;  // true
-cout << varmt << endl;   // cout skriver 1 för true och 0 för false
+Serial.println(varmt);   // skriver 1 för true och 0 för false
 ```
 
 Läs mer: [W3Schools – C++ Booleans](https://www.w3schools.com/cpp/cpp_booleans.asp)
@@ -159,28 +196,31 @@ Läs mer: [W3Schools – C++ Booleans](https://www.w3schools.com/cpp/cpp_boolean
 
 ## 1.5 If-satser
 
-Med en **if-sats** kör programmet bara en del av koden om ett villkor är sant. Med `else` bestämmer du vad som ska hända annars, och med `else if` kan du testa flera villkor efter varandra. Vill du kombinera villkor använder du `&&` (och) eller `||` (eller).
+Med en **if-sats** kör programmet bara en del av koden om ett villkor är sant. Med `else`
+bestämmer du vad som ska hända annars, och med `else if` kan du testa flera villkor efter
+varandra. Vill du kombinera villkor använder du `&&` (och) eller `||` (eller).
 
 ```cpp
-int temp = 28;
+float temp = 28.0;
 
 if (temp > 25) {
-    cout << "Varmt!" << endl;
+  Serial.println("Varmt!");
 } else if (temp > 15) {
-    cout << "Lagom" << endl;
+  Serial.println("Lagom");
 } else {
-    cout << "Kallt" << endl;
+  Serial.println("Kallt");
 }
 
 if (temp > 20 && temp < 30) {
-    cout << "Perfekt badväder" << endl;
+  Serial.println("Perfekt badväder");
 }
 ```
 
-Ett kort sätt att välja mellan två värden är **villkorsoperatorn** `? :`. Den läses "om villkoret är sant, ta det första värdet, annars det andra".
+Ett kort sätt att välja mellan två värden är **villkorsoperatorn** `? :`. Den läses "om
+villkoret är sant, ta det första värdet, annars det andra".
 
 ```cpp
-string text = (temp > 25) ? "Varmt" : "Inte varmt";
+String text = (temp > 25) ? "Varmt" : "Inte varmt";
 ```
 
 Läs mer: [W3Schools – C++ If...Else](https://www.w3schools.com/cpp/cpp_conditions.asp)
@@ -191,23 +231,26 @@ Läs mer: [W3Schools – C++ If...Else](https://www.w3schools.com/cpp/cpp_condit
 
 ## 1.6 Loopar: while och for
 
-En **loop** upprepar kod. En `while`-loop kör så länge villkoret är sant. En `for`-loop används när du vet hur många varv det ska bli. Den har tre delar: startvärde, villkor och vad som händer efter varje varv.
+En **loop** upprepar kod. En `while`-loop kör så länge villkoret är sant. En `for`-loop
+används när du vet hur många varv det ska bli. Den har tre delar: startvärde, villkor och vad
+som händer efter varje varv.
 
 ```cpp
 // while: räkna 1 till 3
 int i = 1;
 while (i <= 3) {
-    cout << i << endl;
-    i++;               // glöm inte, annars snurrar loopen för evigt
+  Serial.println(i);
+  i++;               // glöm inte, annars snurrar loopen för evigt
 }
 
 // for: samma sak på en rad
 for (int j = 1; j <= 3; j++) {
-    cout << j << endl;
+  Serial.println(j);
 }
 ```
 
-På Arduino är hela funktionen `loop()` en loop som aldrig tar slut. Där använder du `for` när något ska hända ett visst antal gånger, till exempel blinka en lysdiod tre gånger.
+På Arduino är hela funktionen `loop()` en loop som aldrig tar slut. Där använder du `for` när
+något ska hända ett visst antal gånger, till exempel blinka en lysdiod tre gånger.
 
 Läs mer: [W3Schools – C++ While Loop](https://www.w3schools.com/cpp/cpp_while_loop.asp) och [W3Schools – C++ For Loop](https://www.w3schools.com/cpp/cpp_for_loop.asp)
 
@@ -217,23 +260,26 @@ Läs mer: [W3Schools – C++ While Loop](https://www.w3schools.com/cpp/cpp_while
 
 ## 1.7 Switch-satsen
 
-En `switch` jämför **en** variabel med flera möjliga värden. Den är ett snyggare alternativ till många `if`-satser efter varandra. Varje fall börjar med `case` och slutar med `break`. `default` körs om inget av fallen stämmer. I C++ fungerar `switch` bara med heltal och tecken (`int`, `char`), inte med `string`.
+En `switch` jämför **en** variabel med flera möjliga värden. Den är ett snyggare alternativ
+till många `if`-satser efter varandra. Varje fall börjar med `case` och slutar med `break`.
+`default` körs om inget av fallen stämmer. `switch` fungerar bara med heltal och tecken
+(`int`, `char`), inte med `String`.
 
 ```cpp
 int dag = 3;
 
 switch (dag) {
-    case 1:
-        cout << "Måndag" << endl;
-        break;
-    case 2:
-        cout << "Tisdag" << endl;
-        break;
-    case 3:
-        cout << "Onsdag" << endl;
-        break;
-    default:
-        cout << "Någon annan dag" << endl;
+  case 1:
+    Serial.println("Måndag");
+    break;
+  case 2:
+    Serial.println("Tisdag");
+    break;
+  case 3:
+    Serial.println("Onsdag");
+    break;
+  default:
+    Serial.println("Någon annan dag");
 }
 ```
 
@@ -247,28 +293,38 @@ Läs mer: [W3Schools – C++ Switch](https://www.w3schools.com/cpp/cpp_switch.as
 
 ## 1.8 Funktioner
 
-En **funktion** är en bit kod med ett namn som du kan köra (anropa) många gånger. Först skriver du **returtypen**, alltså vilken sorts värde funktionen lämnar tillbaka. `void` betyder att den inte lämnar tillbaka något. Inom parentesen skriver du **parametrarna**, de värden funktionen tar emot. En funktion måste skrivas ovanför `main()` (eller deklareras där) för att kunna anropas.
+En **funktion** är en bit kod med ett namn som du kan köra (anropa) många gånger. Först
+skriver du **returtypen**, alltså vilken sorts värde funktionen lämnar tillbaka. `void`
+betyder att den inte lämnar tillbaka något. Inom parentesen skriver du **parametrarna**, de
+värden funktionen tar emot. Skriv dina funktioner ovanför `setup()`. `setup()` och `loop()`
+är också funktioner.
 
 ```cpp
 // tar emot två heltal och returnerar summan
 int addera(int a, int b) {
-    return a + b;
+  return a + b;
 }
 
 // returnerar ingenting, skriver bara ut
-void halsa(string namn) {
-    cout << "Hej " << namn << "!" << endl;
+void halsa(String namn) {
+  Serial.print("Hej ");
+  Serial.print(namn);
+  Serial.println("!");
 }
 
-int main() {
-    int summa = addera(3, 4);
-    cout << summa << endl;  // 7
-    halsa("Anna");          // Hej Anna!
-    return 0;
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println(addera(3, 4));  // 7
+  halsa("Anna");                 // Hej Anna!
+}
+
+void loop() {
 }
 ```
 
-En variabel som skapas inne i en funktion finns bara där. Den kallas **lokal** variabel.
+En variabel som skapas inne i en funktion finns bara där. Den kallas **lokal** variabel. En
+variabel som skapas ovanför `setup()` finns i hela programmet och kallas **global**.
 
 Läs mer: [W3Schools – C++ Functions](https://www.w3schools.com/cpp/cpp_functions.asp)
 
@@ -278,21 +334,25 @@ Läs mer: [W3Schools – C++ Functions](https://www.w3schools.com/cpp/cpp_functi
 
 ## 1.9 Referenser och pekare
 
-Varje variabel ligger på en plats i datorns minne, en **adress**. En **referens** (`&` efter typen) är ett andra namn på samma variabel. Ändrar du referensen ändras originalet. En **pekare** (`*` efter typen) är en variabel som sparar en adress. Med `&x` får du adressen till `x`, och med `*pekare` når du värdet som pekaren pekar på.
+Varje variabel ligger på en plats i minnet, en **adress**. En **referens** (`&` efter typen)
+är ett andra namn på samma variabel. Ändrar du referensen ändras originalet. En **pekare**
+(`*` efter typen) är en variabel som sparar en adress. Med `&x` får du adressen till `x`, och
+med `*pekare` når du värdet som pekaren pekar på.
 
 ```cpp
 int x = 10;
-int& smeknamn = x;  // referens: ett annat namn för x
+int& smeknamn = x;   // referens: ett annat namn för x
 smeknamn = 20;
-cout << x << endl;  // 20
+Serial.println(x);   // 20
 
 int y = 15;
-int* p = &y;        // p sparar adressen till y
-*p = 25;            // ändra värdet på den adressen
-cout << y << endl;  // 25
+int* p = &y;         // p sparar adressen till y
+*p = 25;             // ändra värdet på den adressen
+Serial.println(y);   // 25
 ```
 
-Det här behöver du inte kunna utantill. Men du kommer att se `&` i Arduino-bibliotek, till exempel när ett objekt skickas till en funktion utan att kopieras.
+Det här behöver du inte kunna utantill. Men du kommer att se `&` i Arduino-bibliotek, till
+exempel när ett objekt skickas till en funktion utan att kopieras.
 
 Läs mer: [W3Schools – C++ References](https://www.w3schools.com/cpp/cpp_references.asp) och [W3Schools – C++ Pointers](https://www.w3schools.com/cpp/cpp_pointers.asp)
 
@@ -302,7 +362,10 @@ Läs mer: [W3Schools – C++ References](https://www.w3schools.com/cpp/cpp_refer
 
 ## 1.10 Klasser
 
-En **klass** är en mall, ungefär som ett recept. Från mallen skapar du **objekt**, som är de riktiga sakerna. Klassen beskriver vilka **egenskaper** (variabler) och **metoder** (funktioner) varje objekt har. En **konstruktor** är en speciell metod med samma namn som klassen. Den körs när objektet skapas och ger egenskaperna sina startvärden.
+En **klass** är en mall, ungefär som ett recept. Från mallen skapar du **objekt**, som är de
+riktiga sakerna. Klassen beskriver vilka **egenskaper** (variabler) och **metoder**
+(funktioner) varje objekt har. En **konstruktor** är en speciell metod med samma namn som
+klassen. Den körs när objektet skapas och ger egenskaperna sina startvärden.
 
 | Begrepp | Betyder | I glassexemplet |
 |---|---|---|
@@ -310,38 +373,45 @@ En **klass** är en mall, ungefär som ett recept. Från mallen skapar du **obje
 | Objekt | en sak skapad från mallen | `glass1`, `glass2` |
 | Egenskap | data som objektet har | `smak`, `kulor` |
 | Metod | något objektet kan göra | `beskriv()`, `pris()` |
-| Konstruktor | körs när objektet skapas | `Glass(string s, int k)` |
+| Konstruktor | körs när objektet skapas | `Glass(String s, int k)` |
 
 ```cpp
 class Glass {
 public:
-    string smak;
-    int kulor;
+  String smak;
+  int kulor;
 
-    Glass(string s, int k) {  // konstruktor
-        smak = s;
-        kulor = k;
-    }
+  Glass(String s, int k) {  // konstruktor
+    smak = s;
+    kulor = k;
+  }
 
-    int pris() {
-        return kulor * 15;
-    }
+  int pris() {
+    return kulor * 15;
+  }
 
-    void beskriv() {
-        cout << smak << ": " << kulor << " kulor, " << pris() << " kr" << endl;
-    }
+  void beskriv() {
+    Serial.print(smak);
+    Serial.print(": ");
+    Serial.print(pris());
+    Serial.println(" kr");
+  }
 };  // glöm inte semikolon här
 
-int main() {
-    Glass glass1("Choklad", 2);
-    Glass glass2("Jordgubb", 3);
-    glass1.beskriv();  // Choklad: 2 kulor, 30 kr
-    glass2.beskriv();  // Jordgubb: 3 kulor, 45 kr
-    return 0;
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Glass glass1("Choklad", 2);
+  glass1.beskriv();  // Choklad: 30 kr
+}
+
+void loop() {
 }
 ```
 
-`public:` betyder att koden utanför klassen får använda egenskaperna och metoderna. Du har redan använt objekt på Arduino utan att tänka på det: `Serial` är ett objekt och `Serial.println()` är en metod.
+`public:` betyder att koden utanför klassen får använda egenskaperna och metoderna. Du har
+redan använt objekt utan att tänka på det: `Serial` är ett objekt och `Serial.println()` är
+en metod.
 
 Läs mer: [W3Schools – C++ Classes and Objects](https://www.w3schools.com/cpp/cpp_classes.asp)
 
@@ -349,89 +419,90 @@ Läs mer: [W3Schools – C++ Classes and Objects](https://www.w3schools.com/cpp/
 
 ---
 
-## 1.11 Vektorer
+## 1.11 Arrayer
 
-En **vektor** (`vector`) är en lista med värden av samma datatyp. Den liknar en array i JavaScript och kan växa när du lägger till fler värden. Elementen är numrerade från **0**. Du behöver `#include <vector>` högst upp.
-
-| Kod | Gör |
-|---|---|
-| `v[0]` | hämtar första elementet |
-| `v.size()` | antal element |
-| `v.push_back(x)` | lägger till `x` sist |
-| `v.pop_back()` | tar bort sista elementet |
-| `v.erase(v.begin())` | tar bort första elementet |
-| `v.insert(v.begin(), x)` | lägger till `x` först |
+En **array** är en lista med värden av samma datatyp och en **fast** storlek. Elementen är
+numrerade från **0**. På Arduino används arrayer till exempel för mätvärden eller en lista
+med pinnar.
 
 ```cpp
-#include <iostream>
-#include <string>
-#include <vector>
-using namespace std;
+float temperaturer[] = {21.5, 22.0, 23.5};
+const int ANTAL = 3;
 
-int main() {
-    vector<string> frukter = {"Äpple", "Päron"};
-    frukter.push_back("Banan");
+Serial.println(temperaturer[0]);  // 21.50, det första värdet
+temperaturer[1] = 25.0;           // ändra det andra värdet
 
-    cout << frukter[0] << endl;      // Äpple
-    cout << frukter.size() << endl;  // 3
-
-    for (int i = 0; i < frukter.size(); i++) {
-        cout << frukter[i] << endl;
-    }
-    return 0;
+for (int i = 0; i < ANTAL; i++) {
+  Serial.println(temperaturer[i]);
 }
 ```
 
-Det finns också vanliga **arrayer**, `int tal[3] = {1, 2, 3};`. De har en fast storlek som inte kan ändras. På Arduino ser du ofta arrayer, till exempel en lista med pinnar.
+Se upp: läser du utanför arrayen, till exempel `temperaturer[3]`, får du inget felmeddelande
+utan bara ett konstigt värde.
 
-Läs mer: [W3Schools – C++ Vectors](https://www.w3schools.com/cpp/cpp_vectors.asp)
+Läs mer: [W3Schools – C++ Arrays](https://www.w3schools.com/cpp/cpp_arrays.asp)
 
-[Övningar: Vektorer](övningar/README.md#111-vektorer)
+[Övningar: Arrayer](övningar/README.md#111-arrayer)
 
 ---
 
-## 2. Från C++ till Arduino
+## 2. Arduino: setup, loop, pinnar och tid
 
-En Arduino-skiss är C++, men med några skillnader. I stället för `main()` finns två funktioner: `setup()` körs **en gång** när kortet startar och `loop()` körs **om och om igen**. Det finns ingen `cout`, utan du skriver ut text till **Serial Monitor** med `Serial.println()`.
+Nu använder du det som är speciellt för Arduino. Mer om pinnarna och kopplingar finns i
+[ESP8266-guiden](../ESP8266/README.md).
 
-| Vanlig C++ | Arduino |
+| Kod | Gör |
 |---|---|
-| `int main() { ... }` | `void setup() { ... }` och `void loop() { ... }` |
-| `cout << "Hej" << endl;` | `Serial.println("Hej");` |
-| `cout << "Hej";` | `Serial.print("Hej");` |
-| `string` | `String` (stor bokstav) |
-| programmet tar slut | `loop()` tar aldrig slut |
+| `pinMode(LED_BUILTIN, OUTPUT);` | pinnen ska styra något, t.ex. en lysdiod |
+| `pinMode(D3, INPUT_PULLUP);` | pinnen ska läsa en knapp |
+| `digitalWrite(pin, HIGH);` | sätt pinnen till på (`HIGH`) eller av (`LOW`) |
+| `digitalRead(pin)` | läs pinnen, ger `HIGH` eller `LOW` |
+| `delay(1000);` | vänta 1000 millisekunder, alltså en sekund |
+| `millis()` | antal millisekunder sedan kortet startade |
+| `random(1, 7)` | ett slumptal från 1 till 6 |
+| `Serial.available()` | har det kommit text från Serial Monitor? |
+| `Serial.readStringUntil('\n')` | läs texten fram till Enter |
 
-Samma program i båda varianterna:
+Två saker på ESP8266-kortet kan du använda utan att koppla något:
 
-```cpp
-// Vanlig C++ (OneCompiler)
-#include <iostream>
-using namespace std;
-
-int main() {
-    for (int i = 1; i <= 3; i++) {
-        cout << "Varv " << i << endl;
-    }
-    return 0;
-}
-```
+- **Lysdioden** `LED_BUILTIN`. Den är **omvänd**: den lyser på `LOW` och släcks på `HIGH`.
+- **Knappen FLASH** på pinnen `D3`. Den ger `LOW` när du trycker.
 
 ```cpp
-// Arduino (ESP8266)
 void setup() {
-    Serial.begin(115200);  // starta Serial Monitor med hastigheten 115200
-    for (int i = 1; i <= 3; i++) {
-        Serial.print("Varv ");
-        Serial.println(i);
-    }
+  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(D3, INPUT_PULLUP);
 }
 
 void loop() {
-    // tom, allt hände i setup()
+  if (digitalRead(D3) == LOW) {       // knappen är nedtryckt
+    digitalWrite(LED_BUILTIN, LOW);   // tänd
+  } else {
+    digitalWrite(LED_BUILTIN, HIGH);  // släck
+  }
 }
 ```
 
-Variabler, if-satser, loopar, funktioner och klasser fungerar precis likadant. Hur du installerar Arduino IDE och kopplar ESP8266 läser du i [ESP8266-guiden](../ESP8266/README.md).
+`delay()` stoppar hela programmet medan det väntar. Ska kortet göra flera saker samtidigt,
+till exempel blinka och läsa en knapp, använder du `millis()` i stället:
+
+```cpp
+unsigned long senast = 0;
+
+void loop() {
+  if (millis() - senast >= 1000) {  // har det gått en sekund?
+    senast = millis();
+    Serial.println("En sekund till");
+  }
+  // här kan annan kod köras hela tiden
+}
+```
 
 Läs mer: [Arduino Language Reference](https://docs.arduino.cc/language-reference/)
+
+Övningar: [setup() och loop()](övningar/README.md#21-setup-och-loop),
+[Lysdioden](övningar/README.md#22-lysdioden-på-kortet),
+[Knappen](övningar/README.md#23-knappen-på-kortet),
+[millis()](övningar/README.md#24-tid-med-millis),
+[Serial Monitor](övningar/README.md#25-läsa-från-serial-monitor),
+[Klass för lysdioden](övningar/README.md#26-en-klass-för-lysdioden)

@@ -39,7 +39,7 @@ skriva mycket kod själv.
 | 7 | [HTTP och API:er](HTTP%20och%20APIer/) | Hämta data från internet med `fetch`, JSON och `async/await` |
 | 8 | [Vue](Vue/) | Bygga appar med komponenter i Vue |
 | 9 | [Objektorienterad programmering](Object-Orienterad-Programmering/) | Klasser och objekt i JavaScript |
-| 10 | [C++](C++/) | Grunderna i C++, samma språk som används på ESP8266 |
+| 10 | [C++](C++/) | Grunderna i C++, testade direkt på ESP8266 i Arduino IDE |
 | 11 | [ESP8266](ESP8266/) | Programmera en mikrokontroller i Arduino IDE: lysdioder och sensorer |
 | 12 | [Temperaturprojektet](Projekt-Temperatur-Sensor/) | ESP8266 + Firebase + webbsida i ett eget IoT-projekt |
 
