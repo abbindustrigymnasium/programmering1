@@ -1,166 +1,81 @@
-# Programmering 1 - 2025
+# Programmering 1
 
-Välkommen till kursen Programmering 1 på Hitachigymnasiet 2025! Under kursens gång kommer vi gå igenom många spännande tekniker och roliga projekt.
+Välkommen till Programmering 1 på Hitachigymnasiet! I kursen lär du dig
+programmera för webben och för små datorer som styr saker i verkligheten.
 
-## Kursöversikt
+Du börjar med webbens tre språk, HTML, CSS och JavaScript. Sedan lär du dig
+hämta data från internet, bygga större appar med Vue och programmera en
+mikrokontroller, ESP8266, i C++. Till sist kopplar du ihop allt i ett
+temperaturprojekt: en sensor mäter temperaturen, värdet skickas till en databas
+i molnet och en webbsida visar det i ett diagram.
 
-Vi kommer lära oss programmera för webben med de tre grundläggande språken:
+Introduktionen till kursen finns i presentationen [Webben.pptx](Webben.pptx).
 
-- **HTML** - Struktur och innehåll
-- **CSS** - Design och layout
-- **JavaScript** - Interaktivitet och funktionalitet
+## Webbens tre språk
 
-Även om dessa tekniker främst används för webbutveckling, kan de användas för att bygga alla typer av applikationer.
+| Språk | Jobb | Liknelse |
+|---|---|---|
+| **HTML** | Struktur och innehåll: rubriker, text, bilder, länkar | Skelettet |
+| **CSS** | Utseende: färger, typsnitt, avstånd och layout | Kläderna |
+| **JavaScript** | Beteende: vad som händer när du klickar eller när data kommer | Musklerna |
 
-När vi behärskar grunderna kommer vi lära oss mer avancerade tekniker:
+HTML, CSS och JavaScript körs i webbläsaren. Samma språk används också för
+mobilappar och program på datorn.
 
-- **Vue.js** - Modernt JavaScript-ramverk för dynamiska applikationer
-- **HTTP & APIer** - Kommunikation med webbtjänster
-- **Firebase** - Databaser och backend-tjänster i molnet
+## Kursens delar
 
-## IoT-Projekt
+Varje del har en egen mapp med en genomgång (`README.md`), övningar och oftast
+en presentation. Gör övningarna i ordning – man lär sig programmera genom att
+skriva mycket kod själv.
 
-Vi kommer applicera dessa tekniker på praktiska IoT-projekt som:
+| # | Del | Det här lär du dig |
+|---|---|---|
+| 1 | [Git och GitHub](Git-Github/) | Spara din kod, se vad du ändrat och lämna in via GitHub Classroom |
+| 2 | [JavaScript](Javascript/) | Variabler, villkor, loopar, funktioner, objekt och listor |
+| 3 | [HTML](HTML/) | Bygga upp en webbsida med rubriker, text, bilder, listor och formulär |
+| 4 | [CSS](CSS/) | Färger, typsnitt, boxmodellen och layout med flexbox |
+| 5 | [Bootstrap](Bootstrap/) | Snygga och responsiva sidor med ett färdigt CSS-bibliotek |
+| 6 | [DOM](Document-Object-Model%20%28DOM%29/) | Ändra webbsidan med JavaScript och reagera på klick och formulär |
+| 7 | [HTTP och API:er](HTTP%20och%20APIer/) | Hämta data från internet med `fetch`, JSON och `async/await` |
+| 8 | [Vue](Vue/) | Bygga appar med komponenter i Vue |
+| 9 | [Objektorienterad programmering](Object-Orienterad-Programmering/) | Klasser och objekt i JavaScript |
+| 10 | [C++](C++/) | Grunderna i C++, samma språk som används på ESP8266 |
+| 11 | [ESP8266](ESP8266/) | Programmera en mikrokontroller i Arduino IDE: lysdioder och sensorer |
+| 12 | [Temperaturprojektet](Projekt-Temperatur-Sensor/) | ESP8266 + Firebase + webbsida i ett eget IoT-projekt |
 
-- Uppkopplad termometer
-- Smart växthus
-- Andra sensordrivna system
+## Temperaturprojektet
 
-För att styra våra projekt använder vi **ESP8266**-mikrokontrollern med olika sensorer. Programmeringen sker i Arduino IDE med programmeringsspråket C++.
+Projektet görs tillsammans med kursen Teknik 1. Ni arbetar i grupp.
 
-Alla projekt genomförs i samarbete med andra teknikkurser för en helhetslösning.
+```mermaid
+flowchart LR
+  S[Sensor] --> E[ESP8266<br>C++]
+  E -- wifi --> F[(Firebase<br>databas)]
+  F --> W[Webbsida<br>HTML, CSS, JS]
+  W -- styr lampan --> F
+```
 
-![alt text](https://cdn.bamahadigital.com/q:i/r:1/wp:1/w:372/u:https://bamahadigital.com/wp-content/uploads/2021/03/wa2.png "Web Anatomy")
+1. **Mät** – ESP8266 läser temperatur och luftfuktighet med en sensor.
+2. **Skicka** – värdena skickas över wifi till Firebase.
+3. **Visa** – en webbsida hämtar värdena och visar dem i ett diagram.
+4. **Styr** – från webbsidan kan du till exempel tända en lampa på ESP8266.
 
-## Tekniker vi kommer lära oss
+## Det här behöver du
 
-### Webbutveckling
+- En dator med [Visual Studio Code](https://code.visualstudio.com/) och
+  [Google Chrome](https://www.google.com/chrome/)
+- Ett konto på [GitHub](https://github.com/) och
+  [Git](https://git-scm.com/downloads) installerat
+- Tillägget **Live Server** i VS Code, så att webbsidan laddas om när du sparar
+- [Node.js](https://nodejs.org/) (LTS) när du kommer till Vue
+- [Arduino IDE 2](https://www.arduino.cc/en/software) när du kommer till ESP8266
 
-**HTML** - Hypertext Markup Language
+## Så arbetar vi
 
-- Skapar strukturen och innehållet på webbsidor
-- Fungerar som "skelettet" för alla webbapplikationer
-- Definierar element som rubriker, text, bilder och länkar
+- **Genomgångar** där läraren visar nya begrepp med exempel.
+- **Övningar** i varje del. Börja med de enkla och gå vidare i egen takt.
+- **Git från första dagen.** All kod sparas och lämnas in via GitHub Classroom.
+- **Projekt** i grupp, med både hårdvara och webb.
 
-**CSS** - Cascading Style Sheets
-
-- Ger webbsidor utseende och design
-- Styr färger, typografi, layout och positionering
-- Gör webbsidor visuellt tilltalande och användarvänliga
-
-**JavaScript**
-
-- Programmeringsspråk som ger interaktivitet till webbsidor
-- Hanterar användarinteraktioner som klick och formulär
-- Möjliggör dynamiskt innehåll och animationer
-
-### Avancerade ramverk
-
-**Vue.js**
-
-- Modernt JavaScript-ramverk för att bygga användargränssnitt
-- Gör det enkelt att skapa komplexa, interaktiva applikationer
-- Används av många stora företag världen över
-
-### IoT och hårdvara
-
-**ESP8266**
-
-- Mikrokontroller med inbyggd Wi-Fi-funktionalitet
-- Perfekt för IoT-projekt och uppkopplade enheter
-- Kan läsa sensorer, styra komponenter och kommunicera över internet
-- Billig och kraftfull lösning för prototyping
-
-**C++**
-
-- Programmeringsspråk för ESP8266-programmering
-- Ger direkt kontroll över hårdvaran
-- Skapar effektiv och snabb kod för mikrokontrollern
-
-### Utvecklingsverktyg
-
-**Git & GitHub**
-
-- **Git**: Versionshanteringssystem för att spåra kodändringar
-- **GitHub**: Plattform för att lagra, dela och samarbeta kring kod
-- Essentiella verktyg för professionell mjukvaruutveckling
-- Gör det möjligt att arbeta i team och säkerhetskopiera projekt
-
-## Undervisningens upplägg
-
-Kursen kombinerar flera olika lärandeformer för optimal förståelse:
-
-- **Lärarledda genomgångar** av centrala koncept och teorier
-- **Praktiska övningar** för att träna på det vi lärt oss
-- **YouTube-serier** för fördjupning och repetition
-- **Hårdvarulabbar** för att bygga fysiska projekt
-- **Projektarbete** i samarbete med andra teknikkurser
-
-### Versionshantering från start
-
-Från dag ett arbetar vi med professionella utvecklingsverktyg. Alla övningar och projekt versionshanteras med Git och laddas upp till GitHub Classroom. Detta ger er tidig vana vid branschstandard och förbereder för framtida studier och yrkesliv.
-
-## Kursplan
-
-Alla ämnen har dedikerade mappar med material, övningar och exempel:
-
-### 1. **Git & GitHub**
-
-- Skapa GitHub-konto och konfigurera Visual Studio Code
-- Lära sig grundläggande Git-kommandon via terminal och IDE
-- Förstå versionshantering och samarbetsflöden
-
-### 2. **JavaScript**
-
-- Programmeringsgrunder: variabler, funktioner, loopar
-- Objektorienterad programmering
-- Moderna JavaScript-funktioner och ES6+
-
-### 3. **HTML**
-
-- Semantisk markup och webbstandarder
-- Formulär, tabeller och multimedia
-- Tillgänglighet och SEO-grunder
-
-### 4. **CSS**
-
-- Selektorer, box-modellen och layout
-- Flexbox och CSS Grid
-- Responsiv design och media queries
-- CSS-biblioteket Bootstrap
-
-### 5. **DOM (Document Object Model)**
-
-- Manipulera HTML-element med JavaScript
-- Event-hantering och användarinteraktion
-- Skapa dynamiska webbapplikationer
-
-### 6. **Vue.js**
-
-- Komponentbaserad utveckling
-- State management och reaktivitet
-- Bygga moderna single-page applications
-
-### 7. **HTTP & APIer**
-
-- Asynkron JavaScript (Promises, async/await)
-- Kommunicera med externa tjänster
-- REST API:er och JSON-hantering
-
-### 8. **Object-Orienterad Programmering**
-
-- Klasser, objekt och arv
-- Inkapsling och abstraktion
-- Design patterns och best practices
-
-### 9. **ESP8266 & IoT-projekt**
-
-- Mikrokontroller-programmering i C++
-- Sensorer och aktuatorer
-- Trådlös kommunikation och molnintegration
-
-### 10. **Temperatur-sensor projekt**
-
-- Fullständigt IoT-projekt från hårdvara till webbapp
-- Firebase-integration för realtidsdata
-- Responsiv dashboard för datavisualisering
+Fastnar du? Läs felmeddelandet, öppna konsolen i webbläsaren med `F12` och
+jämför med exemplen i genomgången. Fråga sedan en kompis eller läraren.

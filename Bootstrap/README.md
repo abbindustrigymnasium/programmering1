@@ -11,13 +11,12 @@ Du kan redan CSS och skulle kunna göra allt som Bootstrap gör själv. Men det 
 - **Enhetligt utseende** - samma färger, marginaler och typsnitt på hela sidan
 - **Mindre egen CSS** - du skriver bara CSS för det som ska vara unikt för din sida
 
-Bootstrap är ett av de mest använda CSS-biblioteken. Andra exempel är **Tailwind CSS** och **Bulma**. Vue-biblioteket **Quasar** som vi använder senare i kursen fungerar på ett liknande sätt.
+Bootstrap är ett av de mest använda CSS-biblioteken. Andra exempel är **Tailwind CSS** och **Bulma**. I den här kursen använder vi **Bootstrap 5**.
 
-### Huvudresurs
+### Huvudresurser
 
-[Bootstrap 5 dokumentation](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
-
-[W3Schools Bootstrap 5](https://www.w3schools.com/bootstrap5/)
+- [Bootstrap 5 dokumentation](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
+- [W3Schools Bootstrap 5](https://www.w3schools.com/bootstrap5/)
 
 ---
 
@@ -44,7 +43,7 @@ Det enklaste sättet att använda Bootstrap är att länka in det från ett **CD
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Min Bootstrap-sida</title>
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
   </head>
@@ -54,7 +53,7 @@ Det enklaste sättet att använda Bootstrap är att länka in det från ett **CD
       <button class="btn btn-primary">Klicka på mig</button>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
 ```
@@ -62,10 +61,9 @@ Det enklaste sättet att använda Bootstrap är att länka in det från ett **CD
 - `<link>` i `<head>` hämtar CSS-filen
 - `<script>` längst ner i `<body>` hämtar JavaScript-filen. Den behövs bara för komponenter som gör något när man klickar, t.ex. menyer som fälls ut
 - `<meta name="viewport">` behövs för att sidan ska se rätt ut på mobilen
+- `5.3.9` i adressen är versionen av Bootstrap. Skriv alltid ut hela versionen, då ser sidan likadan ut även när en ny version kommer
 
-### Resurser
-
-- [Bootstrap Get Started](https://www.w3schools.com/bootstrap5/bootstrap_get_started.php)
+**Läs mer:** [W3Schools – Bootstrap Get Started](https://www.w3schools.com/bootstrap5/bootstrap_get_started.php)
 
 ---
 
@@ -110,6 +108,8 @@ Ett element har ofta **flera klasser** samtidigt, separerade med mellanslag. Var
 ```
 
 **Tips:** Högerklicka på ett element i webbläsaren och välj **Inspektera**. Där ser du exakt vilken CSS som Bootstrap-klasserna lägger till.
+
+**Läs mer:** [Bootstrap – Introduction](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
 
 ---
 
@@ -164,11 +164,7 @@ Du kan redan Flexbox från CSS. I Bootstrap finns det som klasser:
 </div>
 ```
 
-### Resurser
-
-- [Bootstrap Spacing](https://getbootstrap.com/docs/5.3/utilities/spacing/)
-- [Bootstrap Colors](https://getbootstrap.com/docs/5.3/utilities/colors/)
-- [Bootstrap Flex](https://getbootstrap.com/docs/5.3/utilities/flex/)
+**Läs mer:** [Spacing](https://getbootstrap.com/docs/5.3/utilities/spacing/), [Colors](https://getbootstrap.com/docs/5.3/utilities/colors/), [Flex](https://getbootstrap.com/docs/5.3/utilities/flex/), [Borders](https://getbootstrap.com/docs/5.3/utilities/borders/) och [Shadows](https://getbootstrap.com/docs/5.3/utilities/shadows/)
 
 ---
 
@@ -214,10 +210,7 @@ Här tar varje kort hela bredden på mobilen (`col-12`), halva bredden på surfp
 
 **Tips:** Öppna utvecklarverktygen (F12) och klicka på mobil-ikonen för att testa olika skärmstorlekar.
 
-### Resurser
-
-- [Bootstrap Grid](https://getbootstrap.com/docs/5.3/layout/grid/)
-- [W3Schools Bootstrap Grid](https://www.w3schools.com/bootstrap5/bootstrap_grid_basic.php)
+**Läs mer:** [Bootstrap – Grid](https://getbootstrap.com/docs/5.3/layout/grid/) och [W3Schools – Bootstrap Grid](https://www.w3schools.com/bootstrap5/bootstrap_grid_basic.php)
 
 ---
 
@@ -256,6 +249,8 @@ Exempel på ett formulärfält:
 </div>
 ```
 
+**Läs mer:** [W3Schools – Bootstrap Cards](https://www.w3schools.com/bootstrap5/bootstrap_cards.php)
+
 ---
 
 ## 6. Egen CSS tillsammans med Bootstrap
@@ -263,11 +258,13 @@ Exempel på ett formulärfält:
 Du kan fortfarande skriva egen CSS. Länka in din egen CSS-fil **efter** Bootstrap, då vinner dina regler om de krockar (kom ihåg *cascading* från CSS-avsnittet).
 
 ```html
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
 <link href="style.css" rel="stylesheet" />
 ```
 
 **Tumregel:** Använd Bootstrap-klasser för layout, marginaler och vanliga komponenter. Skriv egen CSS för det som ska vara unikt, t.ex. egna färger, bilder eller animationer.
+
+**Läs mer:** [W3Schools – CSS Specificity](https://www.w3schools.com/css/css_specificity.asp)
 
 ---
 

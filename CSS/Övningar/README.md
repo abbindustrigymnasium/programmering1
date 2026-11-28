@@ -1,177 +1,198 @@
-# CSS Övningar
+# CSS-övningar
 
-## Instruktioner
+**Så gör du:**
 
-**Filstruktur:**
+1. Skapa en ny HTML-fil för varje övning i den här mappen: `css-ovning1.html`, `css-ovning2.html` och så vidare.
+2. Skriv CSS:en i en `<style>`-tagg i `<head>`, om inte övningen säger något annat.
+3. Öppna filen i Chrome (eller med Live Server) och kontrollera resultatet. Tryck **F12** för
+   att se vilken CSS som gäller för ett element.
+4. När du är klar: spara, gör en commit och pusha till GitHub.
 
-1. Skapa en HTML-fil för varje övning: `css-övning1.html`, `css-övning2.html`, etc.
-2. Använd intern CSS (`<style>` i `<head>`) eller extern CSS-fil enligt instruktioner
-3. Testa dina lösningar i webbläsaren och justera vid behov
-4. Ladda upp alla filer till GitHub när du är klar
-
-**Extra träning:**
-[W3Schools CSS Exercises](https://www.w3schools.com/css/css_exercises.asp) - Gör så många som du orkar!
+Teorin finns i [CSS-genomgången](../README.md).
 
 ---
 
-## Övning 1 - CSS Selectorer
+## Övning 1 - Selektorer
 
-**Mål:** Lära dig använda olika typer av CSS-selectorer (element, class, id).
+**Mål:** Använda element-, klass- och id-selektorer.
 
-**Uppgift:**
-
-1. Skapa en HTML-fil med koden nedan
-2. Lägg till `<style></style>`-taggar innanför `<head>`
-3. Använd **element-selector** för att ge alla `<p>`-taggar bakgrundsfärg
-4. Lägg till samma **class** på alla `<h2>`-taggar och ge dem en bakgrundsfärg
-5. Lägg till ett **id** på `<h1>`-taggen och ge den en annan bakgrundsfärg
-
-**HTML-kod att använda:**
+1. Skapa en HTML-fil och klistra in koden nedan i `<body>`.
+2. Lägg till en `<style>`-tagg i `<head>`.
+3. Ge **alla** `<p>` en bakgrundsfärg med en **elementselektor** (`p { ... }`).
+4. Ge alla `<h2>` samma klass, till exempel `class="underrubrik"`. Ge dem en annan
+   bakgrundsfärg med en **klassselektor** (`.underrubrik { ... }`).
+5. Ge `<h1>` ett id, till exempel `id="huvudrubrik"`. Ge den en tredje färg med en
+   **id-selektor** (`#huvudrubrik { ... }`).
+6. **Extra:** gör texten i alla `<strong>` röd och ändra typsnittet på hela sidan.
 
 ```html
-<h1>Type selectors</h1>
+<h1>Mina favoritgrönsaker</h1>
 
-<h2>Veggies</h2>
+<h2>Morot</h2>
 <p>
-  Veggies es bonus vobis, proinde vos postulo essum magis
-  <span>kohlrabi welsh onion</span> daikon amaranth tatsoi tomatillo melon azuki
-  bean garlic.
+  Moroten är orange och växer under jorden. Den går att äta både <strong>rå</strong>
+  och kokt.
 </p>
 
-<h2>Gumbo</h2>
+<h2>Broccoli</h2>
 <p>
-  Gumbo beet greens corn soko <strong>endive</strong> gumbo gourd. Parsley
-  shallot courgette tatsoi pea sprouts fava bean collard greens dandelion okra
-  wakame tomato. Dandelion cucumber earthnut pea peanut soko zucchini.
+  Broccoli ser ut som ett litet träd. Den innehåller mycket <strong>vitaminer</strong>
+  och passar bra i en wok.
 </p>
 
-<h2>Turnip</h2>
+<h2>Potatis</h2>
 <p>
-  Turnip greens yarrow ricebean rutabaga <em>endive cauliflower</em> sea lettuce
-  kohlrabi amaranth water spinach avocado daikon napa cabbage asparagus winter
-  purslane kale. Celery potato scallion desert raisin horseradish spinach
+  Potatis är en av de vanligaste maträtterna i Sverige. Den kan bli pommes frites,
+  potatismos eller <em>vanlig kokt potatis</em>.
 </p>
 ```
+
+Teori: [Selektorer](../README.md#3-selektorer)
 
 ---
 
 ## Övning 2 - Tre sätt att lägga till CSS
 
-**Mål:** Förstå skillnaden mellan inline, intern och extern CSS.
+**Mål:** Prova inline, intern och extern CSS.
 
-**Bakgrund:** Det finns tre sätt att lägga till CSS:
+1. Skapa tre `<div>` på sidan.
+2. Ge varje `<div>` stil på ett eget sätt:
+   - den första med **inline** CSS (`style="..."`)
+   - den andra med **intern** CSS (en `<style>`-tagg i `<head>`)
+   - den tredje med **extern** CSS (en egen fil `style.css`)
+3. Alla tre ska vara **200px breda** och **200px höga**.
+4. Den första ska vara **gul**, den andra **röd** och den tredje **grön**.
 
-1. **Inline CSS** - direkt i HTML-elementet med `style`-attribut
-2. **Intern CSS** - i `<style>`-taggar i `<head>`
-3. **Extern CSS** - i separat `.css`-fil
+**Tips:** Ge den andra och tredje `<div>` en klass eller ett id så att du kan välja dem i CSS.
+Den externa filen kopplar du in i `<head>` så här:
 
-**Uppgift:**
+```html
+<link rel="stylesheet" href="style.css" />
+```
 
-1. Skapa 3 rektanglar med `<div>`-taggar
-2. Styla varje rektangel med en av de tre CSS-metoderna ovan
-3. Alla rektanglar ska ha: bredd 200px, höjd 200px
-4. Ge dem olika bakgrundsfärger: gul, röd och grön
-
-**Tips:** För extern CSS, skapa en fil `styles.css` och länka med `<link rel="stylesheet" href="styles.css">`
+Teori: [Tre sätt att lägga till CSS](../README.md#2-tre-sätt-att-lägga-till-css)
 
 ---
 
-## Övning 3 - Box Model
+## Övning 3 - Box model
 
-**Mål:** Förstå CSS box model (content, padding, border, margin).
+**Mål:** Förstå skillnaden mellan content, padding, border och margin.
 
-**Uppgift:**
-
-1. Använd HTML-koden nedan som grund
-2. Lägg till CSS i `<style>`-taggen för att skapa box model enligt bilden
-3. Div-elementet ska ha:
-   - **Content**: texten som redan finns
-   - **Padding**: 50px på alla sidor
-   - **Border**: 15px grön ram
-   - **Margin**: 20px på alla sidor
-
-**HTML-kod:**
+Använd koden nedan och skriv CSS för `<div>` så att den ser ut som bilden.
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <head>
+    <meta charset="UTF-8" />
+    <title>Box model</title>
     <style>
-      /* Din CSS här */
+      /* Skriv din CSS här */
     </style>
   </head>
   <body>
-    <h2>Demonstrating the Box Model</h2>
-
-    <p>
-      The CSS box model is essentially a box that wraps around every HTML
-      element. It consists of: borders, padding, margins, and the actual
-      content.
-    </p>
+    <h2>Box model</h2>
+    <p>Varje element är en låda med content, padding, border och margin.</p>
 
     <div>
-      This text is the content of the box. We have added a 50px padding, 20px
-      margin and a 15px green border. Ut enim ad minim veniam, quis nostrud
-      exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
-      aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-      fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-      sunt in culpa qui officia deserunt mollit anim id est laborum.
+      Det här är innehållet i lådan. Lådan har 50px padding, en 15px tjock grön ram och 20px
+      margin. Bakgrunden är ljusgrå så att du ser hur stor paddingen är.
     </div>
   </body>
 </html>
 ```
 
-**Resultat ska se ut så här:**
-![Box Model Exempel](./box-model.png)
+**`<div>` ska ha:**
+
+- [ ] en bredd på 300px
+- [ ] ljusgrå bakgrund (`lightgray`)
+- [ ] 50px padding på alla sidor
+- [ ] en 15px tjock, heldragen, grön ram
+- [ ] 20px margin på alla sidor
+
+**Så här ska det se ut** (texten är på engelska i bilden):
+
+![Box model](./box-model.png)
+
+**Testa sedan:** tryck **F12**, markera din `<div>` och titta på box model-rutan under
+**Computed**. Hur bred är lådan totalt? Lägg till `box-sizing: border-box;` och se vad som
+händer med bredden.
+
+Teori: [Box model](../README.md#9-box-model-margin-border-padding)
 
 ---
 
-## Övning 4 - CSS Flexbox Grunderna
+## Övning 4 - Flexbox Froggy
 
-**Mål:** Lära dig Flexbox genom interaktiv träning.
+**Mål:** Lära dig de viktigaste flexbox-egenskaperna genom ett spel.
 
-**Uppgift:**
+1. Läs avsnittet [Flexbox](../README.md#13-flexbox) i genomgången.
+2. Spela [Flexbox Froggy](https://flexboxfroggy.com/#sv). Spelet finns på svenska.
+3. Klara alla 24 nivåer. Du hjälper grodorna till sina näckrosblad med CSS.
 
-1. **Läs teori:** [W3Schools CSS Flexbox](https://www.w3schools.com/css/css3_flexbox.asp)
-2. **Praktisera:** [Flexbox Froggy](https://flexboxfroggy.com/#sv) - Spela alla nivåer!
-
-**Tips:** Flexbox Froggy lär dig de viktigaste Flexbox-egenskaperna genom att hjälpa grodor hitta sina näckrosblad. Det är kul och effektivt!
+**Tips:** Läs texten på varje nivå noga. Den förklarar vilken egenskap du ska använda.
 
 ---
 
-## Övning 5 - Flexbox Layout Design
+## Övning 5 - Layout med flexbox
 
-**Mål:** Skapa en komplett webbsideslayout med Flexbox.
+**Mål:** Bygga en hel sidlayout med `<div>`-element och flexbox.
 
-**Bakgrund:** Detta är en layout baserad på Linnéuniversitetets gamla design. Du ska återskapa strukturen med div-element och Flexbox.
+Du ska bygga grunden till en riktig webbsida. Förlagan är en gammal version av ett
+universitets startsida.
 
-**Uppgift:**
+**Steg 1 – Titta på förlagan.** Sidan har ett huvud överst, innehåll till vänster och en
+navigering till höger.
 
-1. Skapa HTML-struktur med div-element enligt bilderna nedan
-2. Använd **Flexbox** för att positionera element horisontellt och vertikalt
-3. Använd **procent** för bredder på div-element
-4. Lägg till bakgrundsfärger för att tydligt se div-elementens gränser
-5. Slutresultatet ska matcha den sista bilden
+![Förlagan](./design-flexbox1.png)
 
-**Design-progression:**
+**Steg 2 – Dela upp sidan i lådor.** Bilden visar hur sidan kan delas upp i `<div>`-element.
 
-**Steg 1:** Grundstruktur
-![Design Steg 1](./design-flexbox1.png)
+![Sidan uppdelad i div-element](./design-flexbox2.png)
 
-**Steg 2:** Header-sektion
-![Design Steg 2](./design-flexbox2.png)
+**Steg 3 – Skriv HTML-koden.** Använd den här strukturen. Här ligger `content` och
+`navigation` i en gemensam behållare (`wrapper`) så att de kan placeras bredvid varandra.
 
-**Steg 3:** Huvudinnehåll
-![Design Steg 3](./design-flexbox3.png)
+```html
+<div id="header">Huvud</div>
 
-**Steg 4:** Sidebar och innehåll
-![Design Steg 4](./design-flexbox4.png)
+<div id="wrapper">
+  <div id="content">
+    <div id="banner">Innehåll</div>
+    <div id="parts">
+      <div class="part">Del</div>
+      <div class="part">Del</div>
+      <div class="part">Del</div>
+    </div>
+  </div>
+  <div id="navigation">Navigation</div>
+</div>
+```
 
-**Steg 5:** Slutresultat
-![Design Slutresultat](./design-flexbox5.png)
+**Steg 4 – Ge varje låda en bakgrundsfärg och en ram.** Då ser du var lådorna är. Utan
+flexbox hamnar alla lådor under varandra, ungefär som på bilderna nedan.
 
-**Tips:**
+![Lådorna med färg](./design-flexbox3.png)
 
-- Använd `display: flex` på container-element
-- Experimentera med `flex-direction`, `justify-content`, och `align-items`
-- Använd `flex: 1` för att få element att fylla tillgängligt utrymme
+![Lådorna med text](./design-flexbox4.png)
+
+**Steg 5 – Använd flexbox.** Lägg `content` och `navigation` bredvid varandra och de tre
+delarna bredvid varandra. Så här ska det se ut när du är klar:
+
+![Slutresultat](./design-flexbox5.png)
+
+**Krav:**
+
+- [ ] `#wrapper` och `#parts` har `display: flex`
+- [ ] `#content` och `#navigation` har bredd i **procent**, till exempel 75% och 25%
+- [ ] De tre delarna är lika breda (`flex: 1`)
+- [ ] Alla lådor har en egen bakgrundsfärg
+- [ ] Det finns luft mellan lådorna (`margin`, `padding` eller `gap`)
+
+**Tips:** Om procenten plus padding och ram blir mer än 100% hamnar navigeringen på fel
+plats. Lägg till `* { box-sizing: border-box; }` överst i din CSS.
+
+**Extra:** byt `<div id="header">` mot `<header>` och `<div id="navigation">` mot `<nav>`.
+Se [Layout med semantiska taggar](../../HTML/README.md#15-layout-med-semantiska-taggar).
+
+Teori: [Flexbox](../README.md#13-flexbox)

@@ -1,25 +1,33 @@
-<html>
+<!DOCTYPE html>
+<html lang="sv">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lampa via Firebase</title>
         <link rel="stylesheet" href="index.css">
     </head>
     <body>
         <div class="center">
+            <!-- Bilden på lampan byts mellan light-bulb-on.png och light-bulb-off.png i index.js -->
             <div>
                 <img id="myImage" src="light-bulb-off.png" style="width: 100px">
             </div>
+            <!-- Reglaget är en checkbox som ser ut som en knapp tack vare index.css -->
             <div style="padding-top: 20px">
                 <label class="switch">
                     <input id="checkbox" type="checkbox" onclick="turnOnOffLight()">
                     <span class="slider"></span>
                 </label>
             </div>
+            <!-- Fält och knapp för räknaren (Övning 2) -->
             <div>
                 <input type="number" id="counter" placeholder="counter">
                 <button onclick="changeCounter()">Change Counter</button>
             </div>
         </div>
+        <!-- Först Firebase-biblioteket (app + databas), sedan vår egen kod -->
         <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>        
+        <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
         <script src="index.js"></script>
     </body>
 </html>

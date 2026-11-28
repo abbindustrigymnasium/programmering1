@@ -1,235 +1,321 @@
-# Övningar
+# Vue Övningar
 
-Ni som upplever att uppgifterna är för lätta och vill ha lite mer utmanande mindre projekt så kolla på den här länken:
-<https://rojas.io/vue-js-practice-project-ideas/>
+Övningarna bygger på genomgången i [Vue/README.md](../README.md). Gör dem i ordning. Alla övningar skrivs med `<script setup>` och `ref`, som i genomgången.
 
-### Övning 0 - Skapa ett nytt Vue projekt med Vue-CLI
-Skapa ett nytt projekt med Vue CLI dvs via kommandofönstret, minns du inte kolla på beskrivningen i mappen en nivå upp.
-Du kan göra övningarna för 0 i App.vue komponenten. Alternativt ska ett Quasar Framework projekt och jobba i pages/IndexPage.vue
+## Innehåll
 
-#### Övning 0.1 - Interpolering
-1. Skapa en data variabel *message* med värdet "Hello Vue!" och visa värdet i HTML koden genom interpolering {{}}.
-2. Hitta på lite fler variabler med olika typer och visa dem med.
+- [Övning 0 - Skapa ett nytt Vue-projekt med Vite](#övning-0---skapa-ett-nytt-vue-projekt-med-vite)
+  - [0.1 Interpolering](#övning-01---interpolering)
+  - [0.2 Attributbindning](#övning-02---attributbindning)
+  - [0.3 Villkor med v-if](#övning-03---villkor-med-v-if)
+  - [0.4 Loopar med v-for](#övning-04---loopar-med-v-for)
+  - [0.5 Hämta ett objekt från ett API](#övning-05---hämta-ett-objekt-från-ett-api)
+  - [0.6 Hämta en lista från ett API](#övning-06---hämta-en-lista-från-ett-api)
+  - [0.7 Knappar och händelser](#övning-07---knappar-och-händelser)
+  - [0.8 Tvåvägsbindning med v-model](#övning-08---tvåvägsbindning-med-v-model)
+  - [0.9 Computed](#övning-09---computed)
+  - [0.10 Classbindning](#övning-010---classbindning)
+  - [0.11 Stylebindning](#övning-011---stylebindning)
+- [Övning 1 - Hello From Group X](#övning-1---hello-from-group-x)
+  - [1.1 Formulär](#övning-11---formulär)
+  - [1.2 Flera komponenter](#övning-12---flera-komponenter)
+- [Övning 2 - En komponent som visar data](#övning-2---en-komponent-som-visar-data)
+  - [2.2 Hämta valfri data från ett API](#övning-22---hämta-valfri-data-från-ett-api)
+- [Övning 3 - Props: förälder till barn](#övning-3---props-förälder-till-barn)
+- [Övning 4 - Emit: barn till förälder](#övning-4---emit-barn-till-förälder)
+- [Övning 5 - Stylebindning på rubriken](#övning-5---stylebindning-på-rubriken)
+- [Övning 6 - Meddelande för favoritfärgen](#övning-6---meddelande-för-favoritfärgen)
+- [Övning 7 - Dölj rubriken med v-if](#övning-7---dölj-rubriken-med-v-if)
+- [Övning 8 - Classbindning och computed](#övning-8---classbindning-och-computed)
 
-#### Övning 0.2 - Attribut bindning
-1. Skapa en data variabel *link* med värdet på en valfri Youtube video. Skapa sedan en länk-tagg <a>a</a>-tagg som binder till länk variabeln, verifiera så att länken fungerar när du klickar på den.
-2. Skapa en data variabel *image* med värdet på en bildaddress på en valfri bild från nätet.
-Skapa sedan en img-tagg vars src-attribut binder till image variabeln och visar bilden på skärmen.
+---
 
-#### Övning 0.3 - HTML Villkor
-1. Skapa en data variabel *age* med värdet på en ålder som du själv bestämmer. 
-2. Använd sedan *v-if* direktivet i HTML section för att kontrollera ifall age variabeln är större än 18. Stämmer villkoret ska en p-tagg visas med texten "Du får ta körkort! annars visas texten "Tyvärr du får inte ta körkort!".
+## Övning 0 - Skapa ett nytt Vue-projekt med Vite
 
-#### Övning 0.4 - Loopar i HTML med v-for
-1. Skapa en data variabel som är en lista med talen *1 till 10*. 
-2. Använd sedan *v-for* direktivet i HTML section för att loopa/gå igenom listan med talen och skriv ut dem med hjälp av interpolering och en oordnad lista ul/li.
+1. Öppna terminalen i VS Code och skriv `npm create vue@latest`.
+2. Döp projektet till `vue-ovningar`. Tryck **Enter** på frågan om features (inga tillägg) och svara **Yes** på frågan om att hoppa över exempelkoden.
+3. Kör `cd vue-ovningar`, `npm install` och `npm run dev`.
+4. Öppna `http://localhost:5173` i Chrome.
 
-#### Övning 0.5 - API anrop för att hämta ett objekt och presentera det
-1. Skapa en variabel som heter *photo* som är null från början.
-2. I *onMounted()* metoden gör ett API-anrop med *fetch()* som hämtar ett photo objekt och tilldelar det till *photo* data variabeln.<br>
+Minns du inte hur man gör? Läs [Skapa ett projekt med Vite](../README.md#3-skapa-ett-projekt-med-vite).
 
-```js
-onMounted(() => {
+Övningarna 0.1–0.11 gör du i `src/App.vue`. Börja varje övning med en tom fil som ser ut så här:
 
-})
+```html
+<script setup>
+import { ref } from 'vue'
+
+</script>
+
+<template>
+
+</template>
 ```
 
-<https://jsonplaceholder.typicode.com/photos/1>
-3. Presentera sedan photo objektets värden i html med interpolation.
+Vill du spara dina lösningar kan du kopiera `App.vue` till en ny fil innan du börjar nästa övning, t.ex. `Ovning01.vue`.
 
-#### Övning 0.6 - API anrop för att hämta en lista av objekt
-1. Skapa en variabel som heter *photos* som är null från början.
-2. I *onMounted()* metoden gör ett API-anrop med *fetch()* som hämtar ett photo objekt och tilldelar det till *photo* data-variabeln.<br>
+### Övning 0.1 - Interpolering
 
-```js
-onMounted(() => {
+1. Skapa en variabel `message` med `ref('Hello Vue!')` och visa den i en `<h1>` med `{{ message }}`.
+2. Skapa fler variabler med olika typer: ett tal, en boolean (`true`/`false`) och en lista. Visa dem också.
+3. Visa `message` med bara stora bokstäver med hjälp av `toUpperCase()` inne i `{{ }}`.
 
-})
-```
+### Övning 0.2 - Attributbindning
 
-<https://jsonplaceholder.typicode.com/photos/1>
-3. Presentera sedan photo objektets värden i html med interpolation.
+1. Skapa en variabel `link` med adressen till en valfri Youtube-video. Skapa en `<a>`-tagg vars `href` binds till `link` med `:href`. Kontrollera att länken fungerar.
+2. Skapa en variabel `image` med adressen till en bild, t.ex. `https://picsum.photos/seed/vue/300`. Skapa en `<img>`-tagg vars `src` binds till `image` och visa bilden.
 
-#### Övning 0.7 - Eventhantering med knappar
-1. Skapa en data variabel som heter *name* och som innehåller ert förnamn. Visa namnet med interpolering på skärmen.
-2. Skapa sedan en knapp med texten "byt namn", koppla på ett klick-event/metod som körs när man klickar på knappen så att *name* variabeln uppdateras till ditt efternamn istället. Du kan döpa metoden till vad du vill tex changeName().
+### Övning 0.3 - Villkor med v-if
 
-### Övning 0.8 - Två-vägs bindning och computed (beräknade variabler)
-1. Skapa två data-variabler för firstName och lastName.
-2. Skapa två input-fält som har två-vägbindning med lastName och firstName dvs **v-model**.
-3. Visa för och efternamn brevid varandra med interpolering {{firstName}} {{lastName}}.
+1. Skapa en variabel `age` med en ålder som du själv bestämmer.
+2. Visa texten "Du får ta körkort!" med `v-if` om `age` är 18 eller mer. Annars ska texten "Tyvärr, du får inte ta körkort!" visas med `v-else`.
+3. Ändra värdet på `age` och kontrollera att rätt text visas.
 
-### Övning 0.9 - Computed & Watchers
-Skapa Computed och Watch exemplen i powerpoint presentationen och försök förstå vad dem gör.
+### Övning 0.4 - Loopar med v-for
 
-### Övning 0.10 - Class-bindning
-1. Skapa en div.
-2. Skapa två klasser innanför style taggen som heter green-background och red-background.
-Som ger diven följande egenskaper, men ska ha olika färger dvs grönt och rött.
+1. Skapa en variabel som är en lista med talen 1 till 10.
+2. Använd `v-for` på en `<li>` inuti en `<ul>` för att skriva ut alla tal. Glöm inte `:key`.
+3. Extra: skriv ut talet gånger två bredvid varje tal.
 
-```
-  width: 200px;
-  height: 200px;
-  background-color: green;
-``` 
+### Övning 0.5 - Hämta ett objekt från ett API
 
-3. Skapa en variabel isGreen som bestämmer vilken klass som appliceras på diven med hjälp av class-bindning.
-4. Skapa en knapp som ändrar på isGreen och sedan på klassen.
+1. Skapa en variabel `photo` med `ref(null)`.
+2. Importera `onMounted` från `'vue'`. Hämta ett foto med `fetch` och `await` och spara svaret i `photo.value`:
 
-### Övning 0.11 - Style-bindning
-Skapa Computed och Watch exemplen i powerpoint presentationen och försök förstå vad dem gör.
+   <https://jsonplaceholder.typicode.com/photos/1>
 
-### Övning 1 - Hello From Group X - Skapa och visa en komponent
-3. I en valfri komponent i projektet skapa en rubrik med texten "Hello From Group X" tillsammans med en lista på namnen av alla grupp medlemmar i din basgrupp.
-"Hello From Group X" och listan ska deklareras som vue data variabler.
+   ```js
+   onMounted(async () => {
+     // fetch här
+   })
+   ```
+
+3. Visa fotots `title` i en `<h2>` och bilden med `<img :src="photo.url">`.
+4. Lägg `v-if="photo"` på en `<div>` runt innehållet, så att inget visas innan datan har kommit.
+
+### Övning 0.6 - Hämta en lista från ett API
+
+1. Skapa en variabel `photos` med `ref([])`.
+2. Hämta tio foton i `onMounted` och spara dem i `photos.value`:
+
+   <https://jsonplaceholder.typicode.com/photos?_limit=10>
+
+3. Visa alla foton med `v-for`. Visa titeln och den lilla bilden (`thumbnailUrl`) för varje foto. Använd `photo.id` som `:key`.
+
+### Övning 0.7 - Knappar och händelser
+
+1. Skapa en variabel `name` med ditt förnamn och visa den på sidan.
+2. Skapa en knapp med texten "Byt namn". Skapa en funktion `changeName()` som ändrar `name` till ditt efternamn.
+3. Koppla funktionen till knappen med `@click`.
+
+### Övning 0.8 - Tvåvägsbindning med v-model
+
+1. Skapa två variabler: `firstName` och `lastName`.
+2. Skapa två `<input>`-fält som kopplas till variablerna med `v-model`.
+3. Visa för- och efternamn bredvid varandra med `{{ firstName }} {{ lastName }}`. Kontrollera att texten ändras när du skriver.
+
+### Övning 0.9 - Computed
+
+Fortsätt på övning 0.8.
+
+1. Importera `computed` från `'vue'`.
+2. Skapa en computed `fullName` som returnerar för- och efternamn med ett mellanslag emellan. Visa `fullName` på sidan.
+3. Skapa en computed `nameLength` som returnerar hur många bokstäver `fullName` har (tips: `.length`). Visa den också.
+
+### Övning 0.10 - Classbindning
+
+1. Skapa en `<div>`.
+2. Skapa två CSS-klasser i `<style>`: `green-background` och `red-background`. Båda ska ha samma storlek men olika färg:
+
+   ```css
+   .green-background {
+     width: 200px;
+     height: 200px;
+     background-color: green;
+   }
+   ```
+
+3. Skapa en variabel `isGreen` med värdet `true`. Använd `:class` så att diven får klassen `green-background` när `isGreen` är `true` och `red-background` när den är `false`.
+
+   Tips: `:class="{ 'green-background': isGreen, 'red-background': !isGreen }"`
+
+4. Skapa en knapp som byter värde på `isGreen` (`isGreen = !isGreen`). Färgen ska ändras när du klickar.
+
+### Övning 0.11 - Stylebindning
+
+1. Skapa en variabel `boxColor` med värdet `'orange'` och en variabel `boxSize` med värdet `100`.
+2. Skapa en `<div>` och använd `:style` så att bakgrundsfärgen kommer från `boxColor` och bredd och höjd från `boxSize`:
+
+   ```html
+   <div :style="{ backgroundColor: boxColor, width: boxSize + 'px', height: boxSize + 'px' }"></div>
+   ```
+
+3. Skapa ett `<input>` med `v-model` för färgen och en knapp som gör rutan 20 px större varje gång man klickar.
+
+---
+
+## Övning 1 - Hello From Group X
+
+1. Skapa en ny komponent `src/components/HelloGroup.vue`.
+2. Skapa en variabel med rubriken "Hello From Group X" (byt X mot din grupp) och en lista med namnen på alla i gruppen.
+3. Visa rubriken i en `<h1>` och namnen i en lista med `v-for`.
+4. Importera `HelloGroup` i `App.vue` och visa den.
 
 ### Övning 1.1 - Formulär
-1. Skapa 4 input-fält för address, postnummer, stad och land.
-2. Skapa 4 variabler i data-sektionen för att spara det som matas in.
-3. Skapa en knapp som skriver det som matats in i ***alert()***
+
+1. Skapa fyra `<input>`-fält för adress, postnummer, stad och land.
+2. Skapa fyra variabler och koppla dem till fälten med `v-model`.
+3. Skapa en knapp. När man klickar ska allt som skrivits in visas med `alert()`.
 
 ### Övning 1.2 - Flera komponenter
-1. Skapa 4 input-fält för address, postnummer, stad och land.
 
-![Komponenter](./komponents.png)
+Dela upp sidan från övning 1.1 i komponenter.
 
+1. Skapa `src/components/PageHeader.vue` med en rubrik och en kort text om sidan.
+2. Flytta formuläret från övning 1.1 till en egen komponent `src/components/AddressForm.vue`.
+3. Skapa `src/components/PageFooter.vue` med t.ex. ditt namn.
+4. I `App.vue`: importera de tre komponenterna och visa dem i ordningen header, formulär, footer.
 
-### Övning 2 - Skapa en data-bunden komponent
-Lägg till en ny komponent för att visa ett lektions-event med hjälp av html och datat nedan.<br>
-Det du behöver göra:
-
-1. Skapa komponenten **EventDetailsComponent** eller lägg koden direkt i **App** komponenten.
-Du kan antigen skapa ett CLI Vue projekt eller göra det genom att länka in Vue som i övning 1. 
-HTML koden (utan data-bindningar) finns **_nedan_**.
-
-2. Skapa en variabel i data-sektionen för att hålla datat. 
-Datat för komponenten finns **_nedan_**.
-
-3. Lägg till de nödvändiga data-bindningarna (med interpolation) till komponentens template del.
-  
-4. Importera komponenten till App-komponenten och lägg till den i template delen för att visas.
-
-### Resultatet
 ---
-### Event: Smarta System 2020
-**Date:** 24/8/2020 <br>
-**Time:** 13:00 <br>
-**Address:** Robotvägen 4, 721 36 Västerås, Sverige <br>
 
+## Övning 2 - En komponent som visar data
 
-####_Här är start html för template:_####
+Skapa en komponent som visar information om ett event.
 
-```
+1. Skapa komponenten `src/components/EventDetails.vue`.
+2. Skapa en variabel `event` med `ref()` och lägg in datat nedan.
+3. Använd HTML-koden nedan och lägg till `{{ }}` så att datat visas.
+4. Importera `EventDetails` i `App.vue` och visa den.
 
-<div>
-  <h1>
-    Event:
-  </h1>
-  
-  <div>
-    Date:
-  </div>
-  
-  <div>
-    Time:
-  </div>
-  
-  <div>
-    Address:
-  </div>
-</div>
+**Datat:**
 
-```
-
-  
-
-####_Här är datat:_####
-
-```
-{
-  name:'Smarta System 2020', 
-  date: '24/8/2020', 
-  time: '13:00', 
-  location: { 
-    address: 'Robotvägen 4', 
-    zipcode: '721 36', 
-    city: 'Västerås', 
+```js
+const event = ref({
+  name: 'Smarta System 2020',
+  date: '24/8/2020',
+  time: '13:00',
+  location: {
+    address: 'Robotvägen 4',
+    zipcode: '721 36',
+    city: 'Västerås',
     country: 'Sverige'
   }
-}
-
+})
 ```
-### Övning 2.2 - Hämta data valfri data från API och presentera det
-Använd tjänsten JSON-Placeholder för att göra api-anrop och hämta valfri data och presentera den.
-<br>
-<https://jsonplaceholder.typicode.com/>
-<br>
-<br>
-### Övning 3 - Kommunikation mellan komponenter Parent -> Child
-**_Instruktioner_**: **EventDetailsComponent**:en visar information om ett lektions-event, där adress är inkluderad.
-Skapa en ny child komponent som ska hantera att adressen visas och skicka eventets adress in till den nya komponenten från EventDetailsComponenten.<br>
-Det du behöver göra:
 
-_HINT:_ Namnge inte din komponent `<address>`. `<address>` är redan ett HTML5 element.
+**HTML att börja med:**
 
-1. Skapa en ny adress komponent som tar in adress data som **prop** 
+```html
+<div>
+  <h1>Event:</h1>
+  <div>Date:</div>
+  <div>Time:</div>
+  <div>Address:</div>
+</div>
+```
 
-2. Updatera event-details komponenten att inkludera adress komponenten och skicka in adress-delen av event-datat.
+Tips: adressen når du med `event.location.address`.
 
-### Resultatet
+**Resultat:**
+
+> **Event: Smarta System 2020**<br>
+> Date: 24/8/2020<br>
+> Time: 13:00<br>
+> Address: Robotvägen 4, 721 36 Västerås, Sverige
+
+### Övning 2.2 - Hämta valfri data från ett API
+
+Hämta data från ett gratis API med `fetch` i `onMounted` och visa den snyggt på sidan med `v-for`. Exempel på adresser som fungerar utan nyckel:
+
+| Adress | Vad du får |
+|---|---|
+| <https://jsonplaceholder.typicode.com/users> | Tio användare med namn, e-post och adress |
+| <https://jsonplaceholder.typicode.com/todos?_limit=20> | En att göra-lista med `title` och `completed` |
+| <https://dog.ceo/api/breeds/image/random> | En slumpad hundbild i fältet `message` |
+
+Extra: lägg till en knapp som hämtar en ny hundbild varje gång man klickar.
+
 ---
-Samma som i övning 2.
 
-### Övning 4 - Kommunikation mellan komponenter Child -> Parent
-**_Instruktioner_**: 
+## Övning 3 - Props: förälder till barn
 
-1. Skapa 4 **input**-element och 4 **button**-element i adress-komponenten.  
+`EventDetails` visar ett event med en adress. Nu ska adressen visas av en egen barnkomponent.
 
-2. Fixa så att genom **Child -> Parent** kommunikation så att när man fyllt i ett fält och klickar på motsvarande knapp ska adressen uppdateras för den delen i EventDetailsComponenten.
+1. Skapa `src/components/AddressInfo.vue`. Den ska ta emot en prop `location` (typ `Object`) med `defineProps`.
+2. Flytta raden "Address: ..." från `EventDetails` till `AddressInfo`.
+3. Importera `AddressInfo` i `EventDetails` och skicka in adressen: `<AddressInfo :location="event.location" />`.
 
-### Resultatet
+Tips: döp inte komponenten till `Address`. `<address>` är redan en HTML-tagg.
+
+**Resultat:** sidan ska se likadan ut som i övning 2.
+
 ---
-![överblick](https://github.com/abbjoafli/Programmering-1/blob/master/3.Vue/%C3%B6vningar/SmartaSystemExercise4.PNG)
 
-### Övning 5 - Styles Bindning
-**_Instruktioner_**: 
+## Övning 4 - Emit: barn till förälder
 
-1. Skapa en **input**-element brevid titeln på sidan.  
+Nu ska man kunna ändra adressen från `AddressInfo`. Datan finns i `EventDetails` (föräldern), så barnet måste skicka ändringen uppåt med `emit`.
 
-2. Använd two-way-binding med **v-model** för att koppla värdet från fältet till en data-variabel kanske **titleColor**.
+1. Lägg till fyra `<input>` och fyra knappar i `AddressInfo`, en för varje del: adress, postnummer, stad och land. Koppla varje fält till en egen variabel med `v-model`.
+2. Skapa en emit i `AddressInfo`: `const emit = defineEmits(['update'])`.
+3. När man klickar på en knapp ska barnet skicka vilken del som ändras och det nya värdet, t.ex. `emit('update', 'city', newCity.value)`.
+4. I `EventDetails`: lyssna med `<AddressInfo :location="event.location" @update="updateLocation" />` och skapa funktionen:
 
-3. Använd sedan **style-binding** så att titelns färg ändras till den färgen man matat in.
+   ```js
+   function updateLocation(field, value) {
+     event.value.location[field] = value
+   }
+   ```
 
-### Resultatet
+**Resultat:**
+
+![Adressen uppdateras från barnkomponenten](./SmartaSystemExercise4.PNG)
+
 ---
-![överblick](https://github.com/abbjoafli/Programmering-1/blob/master/3.Vue/%C3%B6vningar/style-binding.PNG)
 
+## Övning 5 - Stylebindning på rubriken
 
-### Övning 6 - Watcher
-**_Instruktioner_**: 
+1. Lägg till ett `<input>` bredvid rubriken i `EventDetails`.
+2. Koppla fältet till en ny variabel `titleColor` med `v-model`.
+3. Använd `:style` så att rubrikens färg blir den färg man skriver in, t.ex. `green` eller `red`.
 
-1. Skapa en **watcher** på **titleColor** data-variabeln som skriver ut "Jippy min favoritfärg!"
+**Resultat:**
 
-### Resultatet
+![Rubriken blir grön](./style-binding.PNG)
+
 ---
-![överblick](https://github.com/abbjoafli/Programmering-1/blob/master/3.Vue/%C3%B6vningar/watcher.PNG)
 
-### Övning 7 - v-if direktivet
-**_Instruktioner_**: 
+## Övning 6 - Meddelande för favoritfärgen
 
-1. Applicera **v-if**-direktivet så att titeln inte syns ifall färgen är **brown**.  
+1. Skapa en computed `isFavorite` som är `true` när `titleColor` är din favoritfärg, t.ex. `'green'`.
+2. Visa texten "Jippy, min favoritfärg!" med `v-if="isFavorite"` under rubriken.
+3. Skriv olika färger och kontrollera att texten bara syns för din favoritfärg.
 
-### Resultatet
 ---
-![överblick](https://github.com/abbjoafli/Programmering-1/blob/master/3.Vue/%C3%B6vningar/v-if-brown.PNG)
 
-### Övning 8 - Class Bindning & Computed Property
-**_Instruktioner_**: 
+## Övning 7 - Dölj rubriken med v-if
 
-1. Använd en **computed property** för att hålla koll på ifall färgen är **brown** tex **isBrown**.
+1. Använd `v-if` på rubriken så att den inte syns när färgen är `brown`.
 
-2. Applicera **Class**-bindning med hjälp av **isBrown** så att all text blir brun. Hint: måste skapa en css class i styles.
+**Resultat:**
 
-### Resultatet
+![Rubriken syns inte när färgen är brown](./v-if-brown.PNG)
+
 ---
-![överblick](https://github.com/abbjoafli/Programmering-1/blob/master/3.Vue/%C3%B6vningar/isBrown.PNG)
+
+## Övning 8 - Classbindning och computed
+
+1. Skapa en computed `isBrown` som är `true` när `titleColor` är `brown`.
+2. Skapa en CSS-klass `brown-text` i `<style>` med `color: brown;`.
+3. Använd `:class="{ 'brown-text': isBrown }"` på den yttersta `<div>`:en så att all text blir brun när man skriver `brown`.
+4. Använd gärna `isBrown` i `v-if` från övning 7 också.
+
+**Resultat:**
+
+![All text blir brun](./isBrown.PNG)
+
+---
+
+## Vill du ha mer?
+
+- Gör färdigt alla steg i [Vue Tutorial](https://vuejs.org/tutorial/#step-1).
+- Bygg en egen liten app: en att göra-lista, en quiz eller en räknare för poäng i en match.

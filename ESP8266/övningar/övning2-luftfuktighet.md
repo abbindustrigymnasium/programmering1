@@ -10,7 +10,7 @@ När du är klar ska du kunna:
 
 - hitta pinnarna för ström, data och jord på din sensor
 - koppla sensorn till rätt pinnar på ESP8266
-- installera ett bibliotek i Arduino-mjukvaran
+- installera ett bibliotek i Arduino IDE
 - läsa av sensorvärden och skriva ut dem med `Serial.print()`
 
 ## Material
@@ -22,7 +22,7 @@ När du är klar ska du kunna:
 - 3 st kopplingskablar
 - 1 st resistor på 10 kΩ (rekommenderas bara för den lösa sensorn med 4 ben)
 
-> Har du inte installerat Arduino-mjukvaran och stödet för ESP8266 än? Följ först avsnittet *Installera Arduino-miljön för ESP8266* i [ESP8266-guiden](../README.md).
+> Har du inte installerat Arduino IDE och stödet för ESP8266 än? Följ först avsnittet [Installera Arduino IDE och ESP8266](../README.md#2-installera-arduino-ide-och-esp8266) i ESP8266-guiden.
 
 ---
 
@@ -165,7 +165,7 @@ void loop() {
 
 1. Koppla ESP8266 till datorn med USB-kabeln.
 2. Kontrollera att rätt kort (t.ex. *NodeMCU 1.0 (ESP-12E Module)*) och rätt port är valda under **Tools**.
-3. Ladda upp koden genom att trycka på **högerpilen** (Upload) uppe till vänster i Arduino-mjukvaran.
+3. Ladda upp koden genom att trycka på **högerpilen** (Upload) uppe till vänster i Arduino IDE.
 4. Öppna **Serial Monitor** (förstoringsglaset uppe till höger) och ställ in hastigheten till **115200 baud**.
 
 Varannan sekund ska det komma en ny rad:
@@ -211,3 +211,7 @@ Temperatur: 22.00 °C		Luftfuktighet: 42.00 %
 | Konstiga tecken i Serial Monitor | Hastigheten i Serial Monitor är inte inställd på **115200 baud**. |
 | `No such file or directory` när du laddar upp | Biblioteket är inte installerat – se *Steg 3*. |
 | Sensorn blir varm | VCC och GND har bytt plats. Dra ur USB-kabeln direkt! |
+
+---
+
+**Nästa steg:** Använd sensorn i [Projekt Temperatur-sensor](../../Projekt-Temperatur-Sensor/README.md), där mätvärdena skickas till Firebase och visas på en webbsida.

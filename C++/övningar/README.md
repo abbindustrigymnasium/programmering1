@@ -1,38 +1,33 @@
 # C++ Övningar
 
+Övningarna hör till genomgången i [C++-guiden](../README.md). Gör dem i ordning. Lösningarna finns i [facit.cpp](facit.cpp), men försök själv först.
+
 ## Instruktioner
 
-**Editor:**
-Använd OneCompiler för övningarna
+Skriv och kör koden i [OneCompiler](https://onecompiler.com/cpp). Alla övningar använder fasta värden i koden i stället för inmatning från tangentbordet (`cin`), eftersom det fungerar sämre i online-kompilatorer.
 
-<a href="https://onecompiler.com/cpp">https://onecompiler.com/cpp</a>
-
-**Viktigt:** Alla övningar är uppdaterade för att fungera utan `cin` (användarinput) eftersom det inte fungerar i online miljöer som OneCompiler.
-
-**Exempel på C++-struktur:**
+Börja varje övning med den här mallen och skriv din kod inne i `main()`:
 
 ```cpp
 #include <iostream>
+#include <string>
+#include <vector>
 using namespace std;
 
 int main() {
-    // Övning 1.1 - Variabler
+    // Övning 1.1.1 - Variabler
     string name = "Kalle Kula";
-    int age = 18;
-    bool hasDriverLicense = true;
-    
     cout << "Namn: " << name << endl;
-    cout << "Ålder: " << age << endl;
-    cout << "Körkort: " << (hasDriverLicense ? "Ja" : "Nej") << endl;
-    
+
     return 0;
 }
 ```
 
-**Arbetsprocess:**
+Tips:
 
-- Använd `cout` för att visa resultat i terminalen
-- Använd hårdkodade värden istället för `cin` (fungerar bättre i online miljöer)
+- Står det **Gissa först** ska du skriva ner din gissning innan du kör koden.
+- Får du ett fel? Läs felmeddelandet. Det står ofta på vilken rad felet är. Kontrollera semikolon `;` och måsvingar `{ }`.
+- `cout` skriver `1` för `true` och `0` för `false`.
 
 ## Innehåll
 
@@ -44,7 +39,7 @@ int main() {
 6. [Loopar](#16-loopar-while-och-for)
 7. [Switch](#17-switch-satsen)
 8. [Funktioner](#18-funktioner)
-9. [Referenser och Pekare](#19-referenser-och-pekare)
+9. [Referenser och pekare](#19-referenser-och-pekare)
 10. [Klasser](#110-klasser)
 11. [Vektorer](#111-vektorer)
 
@@ -52,39 +47,38 @@ int main() {
 
 ## 1.1 Variabler
 
-### Övningsuppgifter
+### Övning 1.1.1 - Grundläggande variabler
 
-### **Övning 1.1.1 - Grundläggande variabler**
+1. Skapa tre variabler: `name` (`string`), `age` (`int`) och `hasDriverLicense` (`bool`).
+2. Ge dem värdena `"Kalle Kula"`, `18` och `true`.
+3. Skriv ut alla tre variablerna med `cout`.
 
-1. Deklarera 3 variabler: `name`, `age`, `hasDriverLicense`
-2. Tilldela värden: `"Kalle Kula"`, `18`, `true`
-3. Skriv ut alla variabler till konsolen
+### Övning 1.1.2 - Kopiera variabler
 
-### **Övning 1.1.2 - Kopiera variabler**
+1. Skapa två `string`-variabler: `admin` och `name`.
+2. Ge `name` värdet `"John"`.
+3. Kopiera värdet från `name` till `admin`.
+4. Skriv ut `admin`. Det ska stå `John`.
 
-1. Deklarera två variabler: `admin` och `name`
-2. Tilldela värdet `"John"` till `name`
-3. Kopiera värdet från `name` till `admin`
-4. Skriv ut värdet på `admin` (ska visa "John")
+### Övning 1.1.3 - Bra variabelnamn
 
-### **Övning 1.1.3 - Variabelnamngivning**
+1. Skapa en variabel som sparar namnet på vår planet. Välj ett namn som beskriver innehållet.
+2. Skapa en variabel som sparar namnet på en besökare på en webbplats.
+3. Skriv ut båda.
 
-1. Skapa en variabel med namnet på vår planet (fundera på bra variabelnamn)
-2. Skapa en variabel för att lagra namnet på en webbplatsbesökare (fundera på bra variabelnamn)
+### Övning 1.1.4 - Konstanter
 
-### **Övning 1.1.4 - Konstanter**
+1. Skapa en konstant `PI` med värdet `3.142`.
+2. Skriv på nästa rad `PI = 3.14;` och försök köra programmet.
+3. Vad händer och varför? Ta sedan bort raden och skriv ut `PI`.
 
-1. Skapa en konstant `PI` med pi-värdet (3 decimaler)
-2. Försök tilldela `PI` ett annat värde
-3. Skriv ut `PI` - vad händer och varför?
+---
 
 ## 1.2 Datatyper
 
-### Övningsuppgifter
+### Övning 1.2.1 - Identifiera datatyper
 
-### **Övning 1.2.1 - Identifiera datatyper**
-
-**Uppgift:** Fundera först över vilka datatyper följande värden har, skriv ner dina gissningar:
+**Gissa först:** Vilken datatyp har varje värde? Välj mellan `int`, `double`, `char`, `bool` och `string`.
 
 1. `5`
 2. `3.14`
@@ -92,94 +86,121 @@ int main() {
 4. `true`
 5. `'A'`
 
+**Kontroll:** Skapa en variabel för varje värde med den datatyp du valt och skriv ut den.
+
+### Övning 1.2.2 - En variabel av varje sort
+
+Skapa variabler som beskriver dig själv eller en påhittad person och skriv ut dem:
+
+1. ett namn (`string`)
+2. en ålder (`int`)
+3. en längd i meter, t.ex. `1.75` (`double`)
+4. första bokstaven i namnet (`char`)
+5. om personen har ett husdjur (`bool`)
+
+---
+
 ## 1.3 Operatorer
 
-### Övningsuppgifter
+### Övning 1.3.1 - Räkna med två tal
 
-### **Övning 1.3.1 - Grundläggande räkneoperationer**
+1. Skapa två variabler `tal1 = 5` och `tal2 = 3`.
+2. Skriv ut summan, skillnaden och produkten av talen.
 
-1. Skapa 2 variabler med valfria tal (t.ex. `tal1 = 5`, `tal2 = 3`)
-2. Skriv ut addition, subtraktion och multiplikation av talen med `cout`
+### Övning 1.3.2 - Öka med ett
 
-**Kontroll:** Bekräfta genom att skriva ut värdena med `cout`.
+**Gissa först:** Vilka värden har `a` och `b` efter koden?
 
-### **Övning 1.3.3 - Tilldelningsoperatorer**
+```cpp
+int a = 1;
+int b = 1;
+a++;
+b += 5;
+```
 
-**Fråga:** Vilka värden får `a` och `x`?
+**Kontroll:** Skriv ut `a` och `b` med `cout`.
+
+### Övning 1.3.3 - Tilldelningsoperatorer
+
+**Gissa först:** Vilka värden får `a` och `x`?
 
 ```cpp
 int a = 2;
 int x = 1 + (a *= 2);
 ```
 
-**Kontroll:** Bekräfta med `cout`.
+**Kontroll:** Skriv ut `a` och `x` med `cout`.
 
-### **Övning 1.3.4 - Typkonvertering**
+### Övning 1.3.4 - Heltal och decimaltal
 
-**Fråga:** Vad blir resultatet av dessa uttryck? Gissa först!
+**Gissa först:** Vad blir resultatet av uttrycken?
 
 ```cpp
-1. 5 / 2
-2. 5.0 / 2
-3. 5 / 2.0
-4. static_cast<int>(5.7)
-5. static_cast<double>(5)
+5 / 2
+5.0 / 2
+5 / 2.0
+5 % 2
+static_cast<int>(5.7)   // gör om 5.7 till ett heltal
 ```
 
-**Kontroll:** Bekräfta med `cout`.
+**Kontroll:** Skriv ut varje uttryck med `cout`, till exempel `cout << 5 / 2 << endl;`.
+
+---
 
 ## 1.4 Jämförelser
 
-### Övningsuppgifter
+### Övning 1.4.1 - Jämförelseoperatorer
 
-### **Övning 1.4.1 - Jämförelseoperatorer**
-
-**Fråga:** Vad blir resultatet för dessa uttryck? Gissa först!
+**Gissa först:** Blir uttrycket `true` (1) eller `false` (0)?
 
 ```cpp
-1. 5 > 4
-2. "apple" > "pineapple"
-3. 2 > 12
-4. 5 == 5
-5. 5 != 5
+string frukt1 = "apple";
+string frukt2 = "pineapple";
+
+5 > 4
+frukt1 > frukt2      // text jämförs bokstav för bokstav, som i en ordbok
+2 > 12
+5 == 5
+5 != 5
 ```
 
-**Kontroll:** Bekräfta med `cout`.
+**Kontroll:** Skriv ut varje jämförelse med `cout`. Sätt parentes runt jämförelsen: `cout << (5 > 4) << endl;`
+
+---
 
 ## 1.5 If-satser
 
-### Övningsuppgifter
+### Övning 1.5.1 - Körkort
 
-**Övning 0. If sats**
+1. Skapa en variabel `age` med värdet `16`.
+2. Använd en if-sats för att kontrollera om `age` är större än eller lika med 18. Stämmer det, skriv ut `Du får ta körkort`.
+3. Lägg till en `else`-del som skriver ut `Du får inte ta körkort!`.
+4. Ändra `age` till `18` och kör igen.
 
-1. Skapa en variabel med `age` som tilldelas värdet 16.
-2. Använd if-sats för att kontrollera om age är större eller lika med 18. Stämmer det skriv ut "Du får ta körkort".
-3. Utöka sedan med else del där du skriver ut "Du får inte ta körkort!".
+### Övning 1.5.2 - Rätt namn
 
-**Övning 1. If sats**
+1. Skapa en variabel `name` med värdet `"Kalle"`.
+2. Kontrollera med en if-sats om namnet är `"Kalle"`. Stämmer det, skriv ut `Du heter Kalle`.
+3. Lägg till en `else`-del som skriver ut `Du heter inte Kalle!`.
 
-1. Skapa en variabel `name` med värdet "Kalle".
-2. Använd en if-sats för att kontrollera om namnet är "Kalle". Stämmer det skriv ut "Du heter Kalle".
-3. Utöka sedan med else del där du skriver ut "Du heter inte Kalle!".
+### Övning 1.5.3 - Namnet C++
 
-**Övning 2. Namnet C++**
-Med `if..else`-konstruktionen, skriv koden som kontrollerar om namnet "C Plus Plus" är korrekt.
+1. Skapa en variabel `userAnswer` med värdet `"C Plus Plus"`.
+2. Om svaret är `"C Plus Plus"`, skriv ut `Korrekt!`. Annars skriv ut `Du vet inte? C Plus Plus!`.
 
-Skapa en variabel `userAnswer` med värdet "C Plus Plus".
+### Övning 1.5.4 - Positivt, negativt eller noll
 
-Om svaret är "C Plus Plus", skriv ut "Korrekt!", Annars skriv ut: "Du vet inte? C Plus Plus!"
+Skapa en variabel `number` med värdet `5`. Använd `if`, `else if` och `else` och skriv ut:
 
-**Övning 3. Visa tecknet**
-Använd `if..else` och skriv koden som kontrollerar ett nummer och visar sedan beroende på värdet:
+- `1` om talet är större än noll
+- `-1` om talet är mindre än noll
+- `0` om talet är noll
 
-Skapa en variabel `number` med värdet 5.
+Testa med `5`, `-3` och `0`.
 
-- `1`, om värdet är större än noll,
-- `-1`, om mindre än noll,
-- `0`, om det är lika med noll.
+### Övning 1.5.5 - Skriv om med `?`
 
-**Övning 4. Skriv om 'if' med '?'**
-Skriv om `if` så att vi istället använder `?` operatorn:
+Skriv om koden så att den använder villkorsoperatorn `? :` i stället för `if`. Resultatet ska bli en enda rad.
 
 ```cpp
 int result;
@@ -193,22 +214,23 @@ if (a + b < 4) {
 }
 ```
 
+---
+
 ## 1.6 Loopar: while och for
 
-### Övningsuppgifter
+### Övning 1.6.1 - For-loop
 
-**Övning 0. For-loop**
-Skapa en for-loop som skriver ut siffrorna 1-10.
+Skriv en `for`-loop som skriver ut talen 1 till 10.
 
-**Övning 1. While-loop**
-Skapa en while-loop som skriver ut siffrorna 1-10.
+### Övning 1.6.2 - While-loop
 
-**Övning 2. Vilka värden visas av while-loopen?**
-För varje loop-iteration, skriv ner vilket värde det matar ut och jämför sedan det med lösningen.
+Skriv en `while`-loop som skriver ut talen 1 till 10.
 
-Båda looparna skriver ut samma värden eller inte?
+### Övning 1.6.3 - Vilka värden visar while-loopen?
 
-1. prefix formen `++i`:
+**Gissa först:** Skriv ner vilka tal varje loop skriver ut. Blir det samma tal i båda?
+
+Loop A, `++i` (öka först, jämför sedan):
 
 ```cpp
 int i = 0;
@@ -217,7 +239,7 @@ while (++i < 5) {
 }
 ```
 
-2. postfix formen `i++`:
+Loop B, `i++` (jämför först, öka sedan):
 
 ```cpp
 int i = 0;
@@ -226,32 +248,31 @@ while (i++ < 5) {
 }
 ```
 
-**Övning 3. Vilka värden visas av for-loopen?**
-För varje loop ska du skriva ner vilka värden den ska visa. Jämför sedan med svaret.
+**Kontroll:** Kör looparna, en i taget.
 
-Båda looparna skriver ut samma värden eller inte?
+### Övning 1.6.4 - Vilka värden visar for-loopen?
 
-1. postfix formen:
+**Gissa först:** Skriver de här looparna ut samma tal?
 
 ```cpp
 for (int i = 0; i < 5; i++) {
     cout << i << endl;
 }
-```
 
-2. prefix formen:
-
-```cpp
 for (int i = 0; i < 5; ++i) {
     cout << i << endl;
 }
 ```
 
-**Övning 4. Skriv ut jämna siffror i loopen**
-Använd `for`-loopen för att skriva ut jämna siffror från `2` till `10`.
+**Kontroll:** Kör looparna.
 
-**Övning 5. Ersätt "for"-loopen med "while"-loopen**
-Skriv om koden som ändrar `for`-loopen till `while`-loopen utan att ändra dess beteende (utgången ska förbli densamma).
+### Övning 1.6.5 - Jämna tal
+
+Använd en `for`-loop för att skriva ut de jämna talen från `2` till `10`.
+
+### Övning 1.6.6 - Byt for mot while
+
+Skriv om koden med en `while`-loop. Utskriften ska bli exakt likadan.
 
 ```cpp
 for (int i = 0; i < 3; i++) {
@@ -259,12 +280,13 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
+---
+
 ## 1.7 Switch-satsen
 
-### Övningsuppgifter
+### Övning 1.7.1 - Byt switch mot if
 
-**Övning 1. Skriv om "switch"-satsen till "if"-satser**
-Skriv koden med `if..else` som motsvarar följande switch:
+Skriv kod med `if` och `else` som gör samma sak som den här `switch`-satsen. Börja med `char browser = 'E';` och testa sedan andra bokstäver.
 
 ```cpp
 switch (browser) {
@@ -282,11 +304,14 @@ switch (browser) {
 }
 ```
 
-**Övning 2. Skriv om "if"-satserna till "switch"-satsen**
-Skriv om koden nedan med hjälp av ett enda `switch`-sats:
+**Tips:** Flera `case` efter varandra betyder "eller". Använd `||` i if-satsen.
+
+### Övning 1.7.2 - Byt if mot switch
+
+Skriv om koden med en enda `switch`-sats:
 
 ```cpp
-int a = 2; // Hårdkodat värde istället för cin
+int a = 2;
 
 if (a == 0) {
     cout << 0 << endl;
@@ -299,18 +324,20 @@ if (a == 2 || a == 3) {
 }
 ```
 
+---
+
 ## 1.8 Funktioner
 
-### Övningsuppgifter
+Skriv funktionerna **ovanför** `main()` och anropa dem inne i `main()`.
 
-### **Övning 1.8.1 - Enkel adderingsfunktion**
+### Övning 1.8.1 - Dubbla talet
 
-1. Skapa en funktion `add` som tar in 1 parameter `x` och returnerar `x + x`
-2. Anropa funktionen med värdet 5 och skriv ut resultatet med `cout`
+1. Skriv en funktion `int add(int x)` som returnerar `x + x`.
+2. Anropa funktionen med värdet `5` och skriv ut resultatet. Det ska bli `10`.
 
-### **Övning 1.8.2 - Funktioner med if-satser**
+### Övning 1.8.2 - Behövs else?
 
-**Uppgift:** Följande funktion returnerar `true` om `age` är högre än 18, annars skriver den ut "Du är för ung tyvärr!":
+Funktionen returnerar `true` om `age` är större än 18. Annars skriver den ut `Du är för ung tyvärr!` och returnerar `false`.
 
 ```cpp
 bool checkAge(int age) {
@@ -323,7 +350,7 @@ bool checkAge(int age) {
 }
 ```
 
-**Fråga:** Fungerar funktionen annorlunda om `else`-delen tas bort?
+Här är samma funktion utan `else`:
 
 ```cpp
 bool checkAge(int age) {
@@ -335,87 +362,72 @@ bool checkAge(int age) {
 }
 ```
 
-Testa båda varianterna och förklara skillnaden.
+**Fråga:** Fungerar funktionerna olika? Testa båda med `checkAge(20)` och `checkAge(15)`. Förklara varför det blev så.
 
-**Övning 2. Skriv om funktionen med '?' eller '||'**
-Följande funktion returnerar sant om parametern `age` är högre än 18.
-Annars skriver den ut "Du är för ung tyvärr!":
+**Tips:** Vad händer i en funktion när programmet kommer till `return`?
 
-```cpp
-bool checkAge(int age) {
-    if (age > 18) {
-        return true;
-    } else {
-        cout << "Du är för ung tyvärr!" << endl;
-        return false;
-    }
-}
-```
+### Övning 1.8.3 - Minsta talet
 
-**Övning 3. Funktionen min(a, b)**
-Skriv en funktion `min(a, b)` som returnerar det minsta av två siffror `a` och `b`.
-Till exempel:
+Skriv en funktion `int min(int a, int b)` som returnerar det minsta av de två talen.
 
 ```cpp
-min(2, 5) == 2
-min(3, -1) == -1
-min(1, 1) == 1
+min(2, 5)   // 2
+min(3, -1)  // -1
+min(1, 1)   // 1
 ```
 
-### **Övning 1.8.4 - Potens-funktion**
+### Övning 1.8.4 - Upphöjt till
 
-Skriv en funktion `pow(x, n)` som returnerar `x` upphöjt till `n`. Med andra ord: multiplicera `x` med sig själv `n` gånger.
-
-**Exempel:**
+Skriv en funktion `int pow(int x, int n)` som returnerar `x` upphöjt till `n`, alltså `x` multiplicerat med sig själv `n` gånger.
 
 ```cpp
-pow(2, 3) == 8; // 2 * 2 * 2
-pow(3, 2) == 9; // 3 * 3
-pow(5, 1) == 5; // 5
+pow(2, 3)  // 8, eftersom 2 * 2 * 2
+pow(3, 2)  // 9, eftersom 3 * 3
+pow(5, 1)  // 5
 ```
 
-**Tips:** Använd en loop för att multiplicera `x` med sig själv `n` gånger.
+**Tips:** Börja med `int resultat = 1;` och använd en `for`-loop som multiplicerar `resultat` med `x` i varje varv.
 
-## 1.9 Referenser och Pekare
+---
 
-### Övningsuppgifter
+## 1.9 Referenser och pekare
 
-### **Övning 1.9.1 - Referenser**
+### Övning 1.9.1 - Referenser
 
-1. Skapa en variabel `x` med värdet 10
-2. Skapa en referens `ref` som refererar till `x`
-3. Ändra värdet på `ref` till 20
-4. Skriv ut värdet på `x` - vad händer och varför?
+1. Skapa en variabel `x` med värdet `10`.
+2. Skapa en referens `ref` till `x`: `int& ref = x;`
+3. Ändra `ref` till `20`.
+4. Skriv ut `x`. Vad händer och varför?
 
-### **Övning 1.9.2 - Pekare**
+### Övning 1.9.2 - Pekare
 
-1. Skapa en variabel `y` med värdet 15
-2. Skapa en pekare `ptr` som pekar på `y`
-3. Ändra värdet på `y` genom pekaren till 25
-4. Skriv ut värdet på `y` med `cout`
+1. Skapa en variabel `y` med värdet `15`.
+2. Skapa en pekare `ptr` som pekar på `y`: `int* ptr = &y;`
+3. Ändra värdet på `y` till `25` genom pekaren: `*ptr = 25;`
+4. Skriv ut `y`.
+
+---
 
 ## 1.10 Klasser
 
-### Enklare övningar – Glass
+Börja här! Övningarna 1.10.1–1.10.6 bygger på varandra, så fortsätt i samma kod hela tiden. Titta på glassexemplet i [C++-guiden](../README.md#110-klasser) om du kör fast.
 
-Börja här! Övningarna bygger på varandra, så använd samma kod och bygg vidare på den. Titta på OOP-bilderna med glassexemplet i presentationen om du kör fast.
+### Övning 1.10.1 - Din första klass
 
-### **Övning 1.10.1 - Din första klass**
-
-1. Skapa en klass `Glass` med `public:` och två medlemmar: `string smak` och `int kulor`
-2. Skapa ett objekt `glass1` av klassen i `main()`: `Glass glass1;`
+1. Skapa en klass `Glass` med `public:` och två egenskaper: `string smak` och `int kulor`.
+2. Skapa ett objekt i `main()`: `Glass glass1;`
 3. Ge objektet värden: `glass1.smak = "Choklad";` och `glass1.kulor = 2;`
-4. Skriv ut smak och antal kulor med `cout`
+4. Skriv ut smak och antal kulor med `cout`.
 
 **Tips:** Glöm inte semikolon efter klassens avslutande `};`
 
-### **Övning 1.10.2 - Flera objekt**
+### Övning 1.10.2 - Flera objekt
 
-1. Skapa två objekt till, `glass2` och `glass3`, med andra smaker och antal kulor
-2. Skriv ut alla tre glassarna
+1. Skapa två objekt till, `glass2` och `glass3`, med andra smaker och antal kulor.
+2. Skriv ut alla tre glassarna.
 3. Ändra antal kulor på `glass2` och skriv ut den igen. Ändrades `glass1` också? Varför inte?
 
-### **Övning 1.10.3 - Konstruktor**
+### Övning 1.10.3 - Konstruktor
 
 1. Lägg till en konstruktor i klassen:
 
@@ -427,56 +439,55 @@ Glass(string s, int k) {
 ```
 
 2. Skapa nu glassarna på en rad var: `Glass glass1("Choklad", 2);`
-3. Skriv ut alla glassarna igen
+3. Skriv ut alla glassarna igen.
 
-### **Övning 1.10.4 - Metoden beskriv()**
+### Övning 1.10.4 - Metoden beskriv()
 
-1. Lägg till metoden `void beskriv()` i klassen som skriver ut t.ex. `Choklad: 2 kulor`
+1. Lägg till metoden `void beskriv()` i klassen. Den ska skriva ut till exempel `Choklad: 2 kulor`.
 2. Anropa `beskriv()` på alla tre glassarna: `glass1.beskriv();`
 
-### **Övning 1.10.5 - Metoden pris()**
+### Övning 1.10.5 - Metoden pris()
 
 1. Lägg till metoden `int pris()` som returnerar priset. En kula kostar 15 kr.
-2. Skriv ut priset för varje glass
-3. Uppdatera `beskriv()` så att den också visar priset: `Choklad: 2 kulor, 30 kr`
+2. Skriv ut priset för varje glass.
+3. Ändra `beskriv()` så att den också visar priset: `Choklad: 2 kulor, 30 kr`
 
-### **Övning 1.10.6 - Metoden laggTillKula()**
+### Övning 1.10.6 - Metoden laggTillKula()
 
-1. Lägg till metoden `void laggTillKula()` som ökar `kulor` med 1
+1. Lägg till metoden `void laggTillKula()` som ökar `kulor` med 1.
 2. Anropa den två gånger på `glass1` och anropa sedan `beskriv()`. Vad kostar glassen nu?
 
-### **Övning 1.10.7 - Egen klass**
+### Övning 1.10.7 - Egen klass
 
-Skapa en egen klass om något du gillar, t.ex. `Hund`, `Bil` eller `Spel`:
+Skapa en egen klass om något du gillar, till exempel `Hund`, `Bil` eller `Spel`:
 
-1. Klassen ska ha minst 2 medlemmar och en konstruktor
-2. Klassen ska ha minst 1 metod som skriver ut något
-3. Skapa minst 2 objekt och anropa metoden på båda
+1. Klassen ska ha minst två egenskaper och en konstruktor.
+2. Klassen ska ha minst en metod som skriver ut något.
+3. Skapa minst två objekt och anropa metoden på båda.
 
 ### Fler övningar
 
-**Övning 0. En djur-klass**
+### Övning 1.10.8 - En djurklass
 
-1. Skapa en klass `Animal` med minst 3 medlemmar, tex `color`, `age`, `name`.
-2. Skapa några metoder på klassen också, tex `sound()` och `sleep()` som skriver ut något till konsolen.
-3. Lägg till medlemmen `surname` med värdet `"Smith"`.
-4. Skriv ut medlemmarna med `cout`.
-5. Anropa metoderna.
+1. Skapa en klass `Animal` med egenskaperna `name`, `color` och `age`.
+2. Lägg till metoderna `sound()` och `sleep()` som skriver ut något, till exempel `Misse säger mjau!`.
+3. Skapa ett objekt, ge egenskaperna värden och skriv ut dem.
+4. Anropa båda metoderna.
 
-**Övning 1. Hello Klass**
-Skriv koden, en rad för varje åtgärd:
+### Övning 1.10.9 - Hello klass
 
-1. Skapa en tom klass `User`.
-2. Lägg till medlemmen `name` med värdet `"John"`.
-3. Lägg till medlemmen `surname` med värdet `"Smith"`.
-4. Ändra på värdet av `name` till `"Pete"`.
-5. Skriv ut `name` och `surname`.
+Skriv en rad kod för varje steg:
 
-**Övning 2. Kolla efter tomhet**
-Skriv funktionen `isEmpty()` som returnerar `true` om klassen inte har några medlemmar, `false` annars.
+1. Skapa en klass `User` med egenskaperna `name` och `surname` (båda `string`).
+2. Skapa ett objekt `user`.
+3. Ge `name` värdet `"John"`.
+4. Ge `surname` värdet `"Smith"`.
+5. Ändra `name` till `"Pete"`.
+6. Skriv ut `name` och `surname`.
 
-**Övning 3. Summera klassmedlemmar**
-Vi har en klass som lagrar löner för vårt team:
+### Övning 1.10.10 - Summera löner
+
+Vi har en klass som sparar lönerna för vårt team:
 
 ```cpp
 class Salaries {
@@ -487,46 +498,45 @@ public:
 };
 ```
 
-Skriv koden för att summera alla löner och lagra den i variabeln `sum`. Bör vara `390` i exemplet ovan.
+Skapa ett objekt av klassen och räkna ut summan av alla löner i variabeln `sum`. Svaret ska bli `390`.
+
+---
 
 ## 1.11 Vektorer
 
-### Övningsuppgifter
+Kom ihåg `#include <vector>` högst upp i filen.
 
-**Övning 1. Loopa igenom vektor med namnen i er grupp**
+### Övning 1.11.1 - Namnen i din grupp
 
-1. Skapa en vektor med namn på alla gruppmedlemmar.
-2. Använd en for-loop och loopa igenom alla gruppmedlemmar i vektorn.
-3. För varje medlem skriv ut namnet med `cout`.
+1. Skapa en `vector<string>` med namnen på alla i din grupp.
+2. Gå igenom vektorn med en `for`-loop.
+3. Skriv ut varje namn med `cout`.
 
-### **Övning 1.11.2 - Vektor-referenser**
+### Övning 1.11.2 - Kopia eller samma lista?
 
-**Fråga:** Vad kommer denna kod att visa? Gissa först!
+**Gissa först:** Vad skriver koden ut?
 
 ```cpp
 vector<string> fruits = {"Apples", "Pear", "Orange"};
 
-// Skapa en "kopia"
-vector<string> shoppingCart = fruits;
+vector<string> shoppingCart = fruits;  // kopiera listan
 shoppingCart.push_back("Banana");
 
-// Vad finns i fruits nu?
-cout << fruits.size() << endl; // ?
+cout << fruits.size() << endl;        // ?
+cout << shoppingCart.size() << endl;  // ?
 ```
 
-**Kontroll:** Kör koden och förklara resultatet. Varför blev det så?
+**Kontroll:** Kör koden. Varför blev det så? (I JavaScript blir svaret ett annat!)
 
-**Övning 3. Vektor operationer**
+### Övning 1.11.3 - Fem vektoroperationer
 
-Låt oss prova 5 vektoroperationer.
+1. Skapa en vektor `styles` med `"Jazz"` och `"Blues"`.
+2. Lägg till `"Rock-n-Roll"` sist.
+3. Byt ut värdet i mitten mot `"Classics"`. Använd `styles.size() / 2` för att hitta mitten, så fungerar koden för alla listor med udda längd.
+4. Skriv ut det första värdet och ta sedan bort det.
+5. Lägg till `"Rap"` och `"Reggae"` först i listan.
 
-1. Skapa en vektor `styles` med "Jazz" och "Blues".
-2. Lägg till "Rock-n-Roll" till slutet av listan.
-3. Byt ut värdet i mitten med "Classics". Din kod för att hitta mittvärdet bör fungera för alla listor med udda längd.
-4. Ta bort det första värdet i listan och visa det.
-5. Lägg till `Rap` och `Reggae` längst fram i listan.
-
-Så här ser resultatet ut i varje steg:
+Skriv ut hela listan efter varje steg. Så här ska det se ut:
 
 ```
 Jazz, Blues
@@ -535,3 +545,5 @@ Jazz, Classics, Rock-n-Roll
 Classics, Rock-n-Roll
 Rap, Reggae, Classics, Rock-n-Roll
 ```
+
+**Tips:** Skriv en funktion `void skrivUt(vector<string> lista)` som skriver ut listan, så slipper du upprepa loopen.

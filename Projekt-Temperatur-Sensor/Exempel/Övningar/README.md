@@ -1,6 +1,6 @@
 # Firebase Övningar
 
-**Instruktion:** Övningarna bygger vidare på exempelkoden i mappen [Exempel](../) (`index.html`, `index.js` och `led_firebase_communication.ino`). Börja med att få exemplet att fungera med **ditt eget** Firebase-projekt, dvs byt ut `firebaseConfig` i `index.js` och `FIREBASE_HOST`/`FIREBASE_AUTH` i Arduino-koden. Gör sedan övningarna i ordning och ladda upp ändringarna till Github efter varje övning.
+**Instruktion:** Övningarna bygger vidare på exempelkoden i mappen [Exempel](../README.md) (`index.html`, `index.js` och `led_firebase_communication.ino`). Börja med att få exemplet att fungera med **ditt eget** Firebase-projekt, dvs byt ut `firebaseConfig` i `index.js` och `FIREBASE_HOST`/`FIREBASE_AUTH` i Arduino-koden. Gör sedan övningarna i ordning och ladda upp ändringarna till GitHub efter varje övning.
 
 ---
 
@@ -177,7 +177,7 @@ Ha alltid Firebase-konsolen öppen (fliken **Data** under Realtime Database) nä
 **Uppgift:**
 
 - Förutom att uppdatera `/sensor/temperatur` ska ESP8266 också spara varje mätning i en lista under `/historik`, så att gamla värden inte skrivs över
-- Varje mätning ska innehålla temperatur, luftfuktighet och en tidsstämpel
+- Varje mätning ska innehålla temperatur, luftfuktighet och en tidsstämpel. Kalla nycklarna `temperatur`, `luftfuktighet` och `tidsstampel`, så fungerar koden i [chartjs-exempel.js](../chartjs-exempel.js) direkt
 - Visa de **10 senaste** mätningarna i en tabell eller lista på webbsidan
 - Visa även lägsta, högsta och medeltemperatur för de mätningar som visas
 

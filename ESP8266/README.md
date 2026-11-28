@@ -1,94 +1,138 @@
-# ESP8266 - Komplett Guide
+# ESP8266
 
-## Vad är ESP8266?
+ESP8266 är en liten och billig **mikrokontroller**, en minidator på ett chip, med inbyggt **Wi-Fi**. Den kan läsa av sensorer, styra lysdioder och motorer och skicka data över internet. Därför används den ofta i **IoT-projekt** (Internet of Things), till exempel i vårt temperaturprojekt. Vi använder ESP8266 på ett utvecklingskort som heter **NodeMCU** (ibland **Wemos D1 mini**) och programmerar det i **Arduino IDE** med språket C++. Grunderna i C++ hittar du i [C++-guiden](../C++/README.md).
 
-ESP8266 är ett mycket prisvärt System-on-Chip (SoC) från Espressif som innehåller en Wi-Fi-stack och en 32-bit mikrocontroller. Vanliga utvecklingskort (NodeMCU) gör det enkelt att programmera med USB-kabel och använda GPIO, ADC, UART, SPI/I²C-bibliotek m.m. Det används ofta för IoT-projekt där du vill ha trådlös uppkoppling på liten hårdvara.
+## Innehåll
 
-## Vad du behöver hårdvarumässigt
+1. [Det här behöver du](#1-det-här-behöver-du)
+2. [Installera Arduino IDE och ESP8266](#2-installera-arduino-ide-och-esp8266)
+3. [Ett Arduino-programs delar](#3-ett-arduino-programs-delar)
+4. [Pinnarna på kortet](#4-pinnarna-på-kortet)
+5. [Styra och läsa pinnar](#5-styra-och-läsa-pinnar)
+6. [Vänta: delay och millis](#6-vänta-delay-och-millis)
+7. [Serial Monitor](#7-serial-monitor)
+8. [Namn på pinnar: const eller #define](#8-namn-på-pinnar-const-eller-define)
+9. [Komponenter](#9-komponenter)
+10. [Kodexempel](#10-kodexempel)
+11. [Felsökning](#11-felsökning)
+12. [Övningar](#12-övningar)
 
-- **Ett utvecklingskort**: t.ex. NodeMCU
-- **USB-kabel** (data)
-- **Drivrutiner för USB-serial-chip**
-- **Strömkälla**: 3.3V 
+---
 
-## Installera Arduino-miljön för ESP8266
+## 1. Det här behöver du
 
-1. Ladda ner och installera Arduino IDE 
-2. Öppna Arduino → Preferences → i fältet Additional Boards Manager URLs lägg in:
+| Sak | Varför |
+|---|---|
+| ESP8266-kort (NodeMCU eller Wemos D1 mini) | själva mikrokontrollern |
+| USB-kabel som klarar **data** | för att ladda upp kod och få ström. En ren laddkabel fungerar inte. |
+| Dator med Arduino IDE 2 | här skriver du koden och laddar upp den |
+| Experimentplatta (breadboard), kablar, lysdioder, resistorer | för att bygga kopplingar |
+
+I skolan sitter NodeMCU-kortet oftast på ett **expansionskort** med skruvplintar och extra stift märkta med siffror och **G**.
+
+---
+
+## 2. Installera Arduino IDE och ESP8266
+
+Arduino IDE kan från början bara programmera vanliga Arduino-kort. Därför måste du lägga till stöd för ESP8266. Det gör du en gång per dator.
+
+1. **Installera Arduino IDE 2.** Ladda ner Windows-versionen från [arduino.cc/en/software](https://www.arduino.cc/en/software) och installera.
+2. **Lägg till adressen till ESP8266-paketet.** Öppna **File → Preferences**. Klistra in adressen nedan i fältet **Additional boards manager URLs** och tryck **OK**.
+
    ```
    https://arduino.esp8266.com/stable/package_esp8266com_index.json
    ```
-3. Öppna Tools → Board → Boards Manager, sök efter esp8266 och installera "ESP8266 by ESP8266 Community"
-4. Välj rätt kort under Tools → Board (t.ex. "NodeMCU 1.0 (ESP-12E Module)" eller "Generic ESP8266 Module")
-5. Välj COM-port och rätt programmeringshastighet
 
-## Grundläggande regler vid uppspelning/flashing
+3. **Installera kortpaketet.** Öppna **Tools → Board → Boards Manager** (eller ikonen för kort i vänsterkanten). Sök på `esp8266` och installera **esp8266 by ESP8266 Community**.
+4. **Välj kort.** Gå till **Tools → Board → esp8266** och välj **NodeMCU 1.0 (ESP-12E Module)**. Har du en Wemos D1 mini väljer du **LOLIN(WEMOS) D1 R2 & mini**.
+5. **Koppla in kortet och välj port.** Sätt i USB-kabeln och välj porten under **Tools → Port**, till exempel `COM3`.
+6. **Testa.** Öppna **File → Examples → 01.Basics → Blink** och tryck på **Upload** (pilen uppe till vänster). Den lilla blå lysdioden på kortet ska börja blinka.
 
-- För vanliga dev-kort (NodeMCU) kopplar du via USB och trycker upload i IDE
-- Seriebuss (Serial Monitor) brukar vara 115200 baud för boot-loggar
+> **Syns ingen COM-port?** Kortet har ett USB-chip som behöver en drivrutin. Titta på det lilla chippet nära USB-kontakten. Står det **CH340** installerar du [CH340-drivrutinen](https://www.wch-ic.com/downloads/CH341SER_EXE.html). Står det **CP2102** installerar du [CP210x-drivrutinen](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers). Byt också kabel om det inte hjälper.
 
-## Arduino-programstruktur
+Läs mer: [ESP8266 Arduino Core – Installing](https://arduino-esp8266.readthedocs.io/en/latest/installing.html)
 
-### setup() funktionen
-Körs en gång när kortet startar. Här sätter du upp pinnar, startar seriell kommunikation, ansluter till Wi-Fi etc.
+---
+
+## 3. Ett Arduino-programs delar
+
+Ett Arduino-program kallas **skiss** (sketch) och sparas som en `.ino`-fil. Det har alltid två funktioner. `setup()` körs **en gång** när kortet startar. Där bestämmer du vad pinnarna ska användas till och startar till exempel Serial Monitor. `loop()` körs **om och om igen** så länge kortet har ström.
 
 ```cpp
 void setup() {
+  // körs en gång
   Serial.begin(115200);
   pinMode(LED_BUILTIN, OUTPUT);
-  // Andra initialiseringar
 }
-```
 
-### loop() funktionen
-Körs kontinuerligt efter setup(). Här skriver du huvuddelen av ditt program.
-
-```cpp
 void loop() {
-  // Huvudprogramkod som körs om och om igen
-  digitalWrite(LED_BUILTIN, HIGH);
+  // körs om och om igen
+  digitalWrite(LED_BUILTIN, LOW);   // tänd (den inbyggda lysdioden lyser på LOW)
   delay(1000);
-  digitalWrite(LED_BUILTIN, LOW);
+  digitalWrite(LED_BUILTIN, HIGH);  // släck
   delay(1000);
 }
 ```
 
-## Vanliga inbyggda funktioner
+`LED_BUILTIN` är den lilla blå lysdioden på ESP8266-modulen. Den sitter på pinne D4 och är **omvänd**: den lyser när pinnen är `LOW` och är släckt när pinnen är `HIGH`.
 
-### 1. pinMode(pin, mode)
-Innan du använder en pinne måste du tala om för Arduino hur du ska använda den.
+Läs mer: [Arduino – Sketch structure](https://docs.arduino.cc/learn/programming/sketches/)
+
+---
+
+## 4. Pinnarna på kortet
+
+Pinnarna har två namn. På kortet står **D1, D2, D3** och så vidare, men inne i chippet heter de **GPIO** och ett nummer. I koden skriver du helst D-namnet, till exempel `D5`. Då väljer Arduino IDE rätt GPIO-nummer åt dig. Tabellen gäller både NodeMCU och Wemos D1 mini.
+
+| På kortet | GPIO | Bra att veta |
+|---|---|---|
+| D0 | 16 | kan inte använda `INPUT_PULLUP` |
+| **D1** | 5 | fri att använda |
+| **D2** | 4 | fri att använda |
+| D3 | 0 | måste vara HIGH vid start, undvik knappar här |
+| D4 | 2 | inbyggda lysdioden (`LED_BUILTIN`), måste vara HIGH vid start |
+| **D5** | 14 | fri att använda |
+| **D6** | 12 | fri att använda |
+| **D7** | 13 | fri att använda |
+| D8 | 15 | måste vara LOW vid start |
+| A0 | ADC | analog ingång, 0–3,3 V ger värdet 0–1023 |
+| 3V3 | – | 3,3 V ut till sensorer |
+| G / GND | – | jord (minus) |
+| VIN | – | 5 V från USB. Koppla **inte** sensorer hit. |
+
+**Tumregel:** Använd **D1, D2, D5, D6 och D7** för egna lysdioder, knappar och sensorer. ESP8266 arbetar med **3,3 V**. Koppla aldrig 5 V till en D-pinne.
 
 ```cpp
-pinMode(13, OUTPUT);        // Sätter pin 13 som utgång
-pinMode(2, INPUT);          // Sätter pin 2 som ingång
-pinMode(3, INPUT_PULLUP);   // Ingång med intern pull-up resistor
+const int ledPin = D5;  // samma sak som att skriva 14
 ```
 
-#### När ska jag använda OUTPUT och när INPUT?
+Läs mer: [Random Nerd Tutorials – ESP8266 Pinout Reference](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/)
 
-Fråga dig själv: **Vem bestämmer spänningen på pinnen – ESP8266 eller komponenten?**
+---
 
-| Läge | ESP8266... | Använd när du vill... | Exempel på komponenter | Funktion i koden |
-|------|------------|------------------------|------------------------|------------------|
-| `OUTPUT` (utgång) | **skickar ut** spänning (HIGH/LOW) | **styra** något | LED, summer, relä, motordrivare | `digitalWrite()` |
-| `INPUT` (ingång) | **läser av** spänning (HIGH/LOW) | **känna av** något | knapp, brytare, rörelsesensor (PIR) | `digitalRead()` |
-| `INPUT_PULLUP` | läser av, med inbyggd pull-up-resistor | läsa en knapp utan extra resistor | knapp kopplad mellan pinne och GND | `digitalRead()` |
+## 5. Styra och läsa pinnar
 
-**Tumregel:**
-- Ska ESP8266 **göra** något med världen (tända, låta, starta)? → `OUTPUT`
-- Ska ESP8266 **ta reda på** något om världen (är knappen tryckt?)? → `INPUT` eller `INPUT_PULLUP`
+Innan du använder en pinne talar du om vad den ska göra med `pinMode()`. Fråga dig: **ska ESP8266 påverka något, eller känna av något?**
+
+| Läge | ESP8266 ... | Använd för | Funktion i koden |
+|---|---|---|---|
+| `OUTPUT` | skickar ut spänning | lysdiod, summer, relä | `digitalWrite(pin, HIGH)` eller `LOW` |
+| `INPUT` | läser av spänning | sensor med egen signal | `digitalRead(pin)` |
+| `INPUT_PULLUP` | läser av, med inbyggd resistor | knapp kopplad mellan pinnen och G | `digitalRead(pin)` |
+
+`HIGH` betyder 3,3 V på pinnen och `LOW` betyder 0 V. Med `INPUT_PULLUP` är pinnen `HIGH` när knappen är släppt och `LOW` när den är nedtryckt.
 
 ```cpp
-const int ledPin = D5;     // LED – ESP8266 styr den
-const int knappPin = D2;   // Knapp – ESP8266 läser av den
+const int ledPin = D5;    // lysdiod: ESP8266 styr den
+const int knappPin = D2;  // knapp: ESP8266 läser av den
 
 void setup() {
-  pinMode(ledPin, OUTPUT);         // vi vill TÄNDA/SLÄCKA lysdioden
-  pinMode(knappPin, INPUT_PULLUP); // vi vill LÄSA om knappen är tryckt
+  pinMode(ledPin, OUTPUT);
+  pinMode(knappPin, INPUT_PULLUP);
 }
 
 void loop() {
-  if (digitalRead(knappPin) == LOW) {  // LOW = tryckt (pga pull-up)
+  if (digitalRead(knappPin) == LOW) {  // LOW = nedtryckt
     digitalWrite(ledPin, HIGH);        // tänd
   } else {
     digitalWrite(ledPin, LOW);         // släck
@@ -96,398 +140,186 @@ void loop() {
 }
 ```
 
-> **Vanligt misstag:** Glömmer du `pinMode(ledPin, OUTPUT)` kan lysdioden lysa väldigt svagt eller inte alls, eftersom pinnen då inte driver ut ström ordentligt. Glömmer du `pinMode` för en knapp kan `digitalRead()` ge slumpmässiga värden.
+> **Vanligt misstag:** Glömmer du `pinMode(ledPin, OUTPUT)` lyser lysdioden svagt eller inte alls.
 
-### 2. digitalWrite(pin, value)
-Används för att sätta en digital utgång till HIGH (1) eller LOW (0).
+Läs mer: [Arduino – Digital Pins](https://docs.arduino.cc/learn/microcontrollers/digital-pins/)
 
-```cpp
-digitalWrite(13, HIGH);     // Sätter pin 13 till hög nivå (tänd LED)
-digitalWrite(13, LOW);      // Sätter pin 13 till låg nivå (släck LED)
-```
+---
 
-### 3. digitalRead(pin)
-Läser logiskt värde från en digital ingång. Returnerar HIGH eller LOW.
+## 6. Vänta: delay och millis
+
+`delay(1000)` pausar programmet i 1000 millisekunder, alltså 1 sekund. Det är enkelt, men under tiden kan ESP8266 inte göra något annat. `millis()` ger antal millisekunder sedan kortet startade. Med den kan du göra något med jämna mellanrum utan att stoppa resten av programmet.
 
 ```cpp
-int knapp = digitalRead(2); // Läser av knapp på pin 2
-if (knapp == HIGH) {
-  // knappen är tryckt (beroende på koppling)
-}
-```
+unsigned long senast = 0;  // när vi gjorde det senast
 
-### 4. delay(ms)
-Pausar programmet i millisekunder.
-
-```cpp
-delay(1000);                // väntar 1 sekund
-```
-
-### 5. millis()
-Returnerar antal millisekunder sedan kortet startade. Bra för icke-blockerande timers.
-
-```cpp
-unsigned long tid = millis();
-```
-
-### 6. Serial-funktioner
-För att kommunicera via USB/serial med datorn.
-
-```cpp
-Serial.begin(9600);         // Starta seriell kommunikation
-Serial.print("Hej!");       // Skicka text
-Serial.println("Ny rad");   // Skicka text + ny rad
-```
-
-## #define vs const int - Vilket ska jag använda?
-
-### #define (Preprocessor directive)
-```cpp
-#define LED_PIN 13
-#define BUTTON_PIN 2
-```
-
-### const int (Konstant variabel)
-```cpp
-const int ledPin = 13;
-const int buttonPin = 2;
-```
-
-### Varför #define?
-- **Minne**: Tar inget RAM-minne (textersättning före kompilering)
-- **Prestanda**: Ingen overhead
-- **Tradition**: Vanligt i C-språket
-
-### Varför const int?
-- **Typsäkerhet**: Kompileringsfel vid fel typ
-- **Debugging**: Syns i debugger
-- **Modern C++**: Rekommenderat i modern kod
-
-### Rekommendation
-**Använd `const int`** för pin-nummer och enkla konstanter. Använd `#define` bara för kompileringstidsvillor och makro-funktioner.
-
-## ESP8266 Pinnar och funktioner
-
-### GPIO-pinnar (General Purpose Input/Output)
-
-**Viktigt**: På NodeMCU finns det både GPIO-nummer och D-pin nummer som kan vara förvirrande!
-
-#### GPIO vs D-pin nummer på NodeMCU:
-- **D1** = GPIO5
-- **D2** = GPIO4  
-- **D3** = GPIO0
-- **D4** = GPIO2
-- **D5** = GPIO14
-- **D6** = GPIO12
-- **D7** = GPIO13
-- **D8** = GPIO15
-
-#### I koden använder du GPIO-nummer:
-```cpp
-const int ledPin = 2;     // GPIO2 = D4 på NodeMCU
-const int buttonPin = 4;  // GPIO4 = D2 på NodeMCU
-// eller
-const int ledPin = D4;    // Samma som GPIO2
-const int buttonPin = D2; // Samma som GPIO4
-```
-
-#### GPIO-funktioner:
-- **GPIO0**: Kan användas som digital I/O, men viktig för boot-läge
-- **GPIO1 (TX)**: UART TX, används för seriell kommunikation
-- **GPIO3 (RX)**: UART RX, används för seriell kommunikation
-- **GPIO2**: Digital I/O, används ofta för LED
-- **GPIO4 (SDA)**: I²C SDA, digital I/O
-- **GPIO5 (SCL)**: I²C SCL, digital I/O
-- **GPIO12-15**: Digital I/O pinnar
-- **GPIO16**: Digital I/O, kan användas för wake-up från deep sleep
-
-### ADC (Analog-to-Digital Converter)
-- **A0**: Endast analog ingång på ESP8266 (0-1V, mappas till 0-1023)
-
-### Strömförsörjning
-- **VCC**: 3.3V (viktigt: inte 5V!)
-- **GND**: Jord (referenspunkt för alla spänningar)
-- **3V3**: 3.3V utgång (begränsad ström)
-
-## GND/Jord - Vad är det?
-
-**GND (Ground)** är referenspunkten för alla spänningar i en krets. Det är den "nollpunkten" som alla andra spänningar mäts mot.
-
-### Varför behövs GND?
-- **Referenspunkt**: Alla spänningar behöver en referens för att ha mening
-- **Slutledning**: Strömmen måste ha en väg att gå tillbaka till källan
-- **Säkerhet**: Ger en säker referenspunkt för mätningar
-
-### Kopplingsexempel
-```
-ESP8266          Komponent
-------           ---------
-3.3V     ----->  LED (+)
-GPIO2    ----->  LED (-) -----> GND
-GND      ----->  Knapp ena sidan
-GPIO4    ----->  Knapp andra sidan
-```
-
-### Viktiga regler
-- Alla GND ska vara sammankopplade i en krets
-- Använd alltid GND som referens för mätningar
-- GND är inte nödvändigtvis 0V - det är bara referenspunkten
-
-## Kodexempel
-
-### Enkel Blink (NodeMCU)
-```cpp
-// Blinka inbyggd LED på NodeMCU
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT); // LED_BUILTIN är ofta LOW-aktiv på NodeMCU
+  Serial.begin(115200);
 }
 
 void loop() {
-  digitalWrite(LED_BUILTIN, LOW);   // tänd (beroende på board)
-  delay(500);
-  digitalWrite(LED_BUILTIN, HIGH);  // släck
-  delay(500);
+  if (millis() - senast >= 5000) {  // har det gått 5 sekunder?
+    senast = millis();
+    Serial.println("Fem sekunder har gått");
+  }
+  // här kan annan kod köras hela tiden
 }
 ```
 
-### LED på D1 (GPIO5) - Blink var 3:e sekund
+Läs mer: [Arduino – millis()](https://docs.arduino.cc/language-reference/en/functions/time/millis/)
+
+---
+
+## 7. Serial Monitor
+
+ESP8266 har ingen skärm. Med **Serial Monitor** kan den skicka text till datorn via USB-kabeln. Det är ditt bästa verktyg för att se vad programmet gör och hitta fel. Starta med `Serial.begin(115200)` i `setup()` och öppna Serial Monitor med förstoringsglaset uppe till höger i Arduino IDE. Hastigheten i Serial Monitor måste vara samma som i koden, **115200 baud**.
+
 ```cpp
-const int ledPin = D1;  // D1 = GPIO5 på NodeMCU
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Hej från ESP8266!");  // text och ny rad
+}
+
+void loop() {
+  Serial.print("Tid sedan start: ");    // text utan ny rad
+  Serial.println(millis());
+  delay(1000);
+}
+```
+
+Läs mer: [Arduino – Serial](https://docs.arduino.cc/language-reference/en/functions/communication/serial/)
+
+---
+
+## 8. Namn på pinnar: const eller #define
+
+Ge pinnarna namn så blir koden lättare att läsa och ändra. Det finns två sätt. Vi använder `const int`, eftersom det är en vanlig variabel med en datatyp. `#define` ser du ofta i äldre exempel och i bibliotek. Det byter bara ut texten innan koden kompileras.
+
+```cpp
+const int ledPin = D5;  // rekommenderas
+#define LED_PIN D5      // fungerar också, utan = och utan semikolon
+```
+
+---
+
+## 9. Komponenter
+
+| Komponent | Gör | Tänk på |
+|---|---|---|
+| Experimentplatta (breadboard) | kopplar ihop komponenter utan lödning | hålen i samma rad om fem är ihopkopplade. Se [Hur fungerar en breadboard?](https://www.youtube.com/watch?v=W6mixXsn-Vc) |
+| Lysdiod (LED) | lyser när ström går igenom | långa benet (+) mot pinnen, korta benet (−) mot G |
+| Resistor | begränsar strömmen | 220–330 Ω i serie med varje lysdiod |
+| Knapp | sluter kretsen när den trycks ned | koppla mellan pinne och G, använd `INPUT_PULLUP` |
+| DHT11 | mäter temperatur och luftfuktighet | VCC till 3V3, se [Övning 2](övningar/övning2-luftfuktighet.md) |
+| Kopplingskablar | kopplar kortet till plattan | röd för 3V3, svart för G gör det lättare att se |
+
+---
+
+## 10. Kodexempel
+
+### Lysdiod på D1
+
+Koppla **D1 → 220 Ω resistor → lysdiodens långa ben**, och **lysdiodens korta ben → G**.
+
+```cpp
+const int ledPin = D1;
 
 void setup() {
   pinMode(ledPin, OUTPUT);
   Serial.begin(115200);
-  Serial.println("LED blinkar var 3:e sekund på D1");
 }
 
 void loop() {
-  digitalWrite(ledPin, HIGH);  // Tänd LED
-  Serial.println("LED ON");
-  delay(3000);                 // Vänta 3 sekunder
-  
-  digitalWrite(ledPin, LOW);   // Släck LED
-  Serial.println("LED OFF");
-  delay(3000);                 // Vänta 3 sekunder
+  digitalWrite(ledPin, HIGH);
+  Serial.println("Lysdioden är tänd");
+  delay(3000);
+
+  digitalWrite(ledPin, LOW);
+  Serial.println("Lysdioden är släckt");
+  delay(3000);
 }
 ```
 
-#### Kopplingsschema för LED på D1
+### Knapp som tänder den inbyggda lysdioden
+
+Koppla knappen mellan **D2** och **G**. Ingen resistor behövs, eftersom `INPUT_PULLUP` använder en inbyggd.
+
+```cpp
+const int knappPin = D2;
+
+void setup() {
+  pinMode(knappPin, INPUT_PULLUP);
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(knappPin) == LOW) {   // knappen är nedtryckt
+    digitalWrite(LED_BUILTIN, LOW);     // tänd (omvänd lysdiod)
+  } else {
+    digitalWrite(LED_BUILTIN, HIGH);    // släck
+  }
+  delay(50);                            // liten paus mot studsar i knappen
+}
 ```
-NodeMCU/ESP8266          Komponenter
-===============          ===========
 
-D1 (GPIO5)     ----->    220Ω Resistor -----> LED (+) (långa benet)
-                                                      |
-LED (-) (korta benet) <------------------------------+
-                                                      |
-GND            ----->    GND (jord)
-```
+### Ansluta till Wi-Fi
 
-**Kopplingsanvisningar:**
-1. Koppla en 220Ω resistor från D1 till LED:s positiva ben (långa benet)
-2. Koppla LED:s negativa ben (korta benet) till GND
-3. Ladda upp koden och se LED:en blinka var 3:e sekund
+ESP8266 kan bara ansluta till **2,4 GHz**-nätverk. Byt ut namnet och lösenordet mot ditt nätverk.
 
-### Anslut till Wi-Fi och köra enkel webserver
 ```cpp
 #include <ESP8266WiFi.h>
-#include <ESP8266WebServer.h>
 
-const char* ssid = "DIN_SSID";
-const char* pass = "DITT_LÖSENORD";
-
-ESP8266WebServer server(80);
-
-void handleRoot() {
-  server.send(200, "text/plain", "Hej från ESP8266!");
-}
+const char* ssid = "NATVERKETS_NAMN";
+const char* password = "LOSENORD";
 
 void setup() {
   Serial.begin(115200);
-  WiFi.mode(WIFI_STA);
-  WiFi.begin(ssid, pass);
-  Serial.print("Ansluter till WiFi ");
+  WiFi.begin(ssid, password);
+
+  Serial.print("Ansluter");
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
+
   Serial.println();
-  Serial.print("IP: ");
+  Serial.print("Ansluten! IP-adress: ");
   Serial.println(WiFi.localIP());
-  server.on("/", handleRoot);
-  server.begin();
 }
 
 void loop() {
-  server.handleClient();
 }
 ```
 
-### Knappstyrd LED
-```cpp
-const int buttonPin = D4;   // D4 = GPIO2 på NodeMCU
-const int ledPin = LED_BUILTIN;  // LED på inbyggd pin
+I [temperaturprojektet](../Projekt-Temperatur-Sensor/README.md) bygger vi vidare på Wi-Fi-koden och skickar mätvärden till en databas.
 
-int buttonState = 0;
+Läs mer: [ESP8266 Arduino Core – WiFi](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/readme.html)
 
-void setup() {
-  pinMode(buttonPin, INPUT_PULLUP);
-  pinMode(ledPin, OUTPUT);
-  Serial.begin(115200);
-}
+---
 
-void loop() {
-  buttonState = digitalRead(buttonPin);
-  
-  if (buttonState == LOW) {  // Knapp tryckt (LOW pga PULLUP)
-    digitalWrite(ledPin, LOW);   // Tänd LED
-    Serial.println("LED ON");
-  } else {
-    digitalWrite(ledPin, HIGH);  // Släck LED
-    Serial.println("LED OFF");
-  }
-  
-  delay(50); // Debounce
-}
-```
+## 11. Felsökning
 
-#### Kopplingsschema för knapp
-```
-NodeMCU D4 (GPIO2) -----> Knapp ena sidan
-Knapp andra sidan -----> GND
-(Intern pull-up resistor aktiveras i kod)
-```
+| Problem | Prova det här |
+|---|---|
+| Ingen port under **Tools → Port** | Byt till en USB-kabel som klarar data. Installera drivrutin för CH340 eller CP2102 (se [avsnitt 2](#2-installera-arduino-ide-och-esp8266)). |
+| Uppladdningen misslyckas | Kontrollera kort och port under **Tools**. Välj en lägre hastighet under **Tools → Upload Speed**. Koppla ur sladdar från D3, D4 och D8 och försök igen. |
+| Konstiga tecken i Serial Monitor | Ställ in hastigheten till samma som i `Serial.begin()`, alltså 115200. |
+| Lysdioden lyser inte | Vänd på lysdioden. Kontrollera att varje ben sitter i rätt rad och att kabeln till G finns. |
+| Den inbyggda lysdioden gör tvärtom | Den är omvänd: `LOW` tänder och `HIGH` släcker. |
+| Kortet startar om hela tiden | Strömmen räcker inte. Prova en annan USB-port eller kabel. |
+| Ansluter inte till Wi-Fi | Kontrollera namn och lösenord. Nätverket måste vara 2,4 GHz. |
 
-## Tips & felsökning
+---
 
-- **Kontrollera drivrutiner**: CH340/CP2102 för USB-serial kommunikation
-- **Upload-problem**: Välj lägre upload-speed i Tools, kontrollera COM-port
-- **Strömproblem**: Om boardet blir instabilt under Wi-Fi kan det bero på otillräcklig 3.3V-ström
-- **Råa ESP-moduler**: Läs pinout-guide (GPIO0/GPIO2/CH_PD/RST) innan du kopplar
+## 12. Övningar
 
-## Vanliga utvecklingskort
+1. [Övning 1 – Blinka en lysdiod](övningar/README.md)
+2. [Övning 2 – Mät luftfuktighet och temperatur](övningar/övning2-luftfuktighet.md)
 
-### NodeMCU
-- Inbyggd USB-TTL (CH340/CP2102)
-- 3.3V regulator
-- Enkelt att programmera via USB
-- Många GPIO-pinnar tillgängliga
+Sedan fortsätter du med [Projekt Temperatur-sensor](../Projekt-Temperatur-Sensor/README.md).
 
-## Användningsområden
+Läs mer:
 
-- **IoT-projekt**: Temperaturmätning, fjärrstyrning
-- **Webbservrar**: Enkla webbsidor för kontroll
-- **Sensorer**: Läsning av olika typer av sensorer
-- **Automation**: Hemautomatisering, trädgårdsvattning
-- **Prototyper**: Snabb utveckling av trådlösa projekt
-
-## Vanliga komponenter
-
-### Breadboard
-**Syfte**: Prototypkort för att koppla komponenter utan löda
-- **Användning**: Sätt in komponenter och använd jumpers för att koppla
-- **Fördelar**: Snabb prototypning, enkelt att ändra kopplingar
-- **Tips**: Använd olika färger på jumpers för olika funktioner (röd=+3.3V, svart=GND)
-- **Video**: [Hur fungerar en breadboard?](https://www.youtube.com/watch?v=W6mixXsn-Vc)
-
-### Resistorer
-**Syfte**: Begränsar ström och delar spänning
-- **LED-skydd**: 220Ω-1kΩ för att skydda LED från för hög ström
-- **Pull-up/Pull-down**: 10kΩ för knappar och digitala ingångar
-- **Spänningsdelning**: Kombinera resistorer för att mäta högre spänningar
-
-```cpp
-// Exempel: LED med 220Ω resistor
-// ESP8266 GPIO2 -> 220Ω resistor -> LED -> GND
-digitalWrite(2, HIGH); // Tänder LED
-```
-
-### Kapacitorer
-**Syfte**: Stabiliserar strömförsörjning och filtrerar brus
-- **Decoupling**: 100nF nära strömförsörjning för stabilisering
-- **Smoothning**: 100µF-1000µF för att jämna ut spänningsvariationer
-- **Timing**: Används i oscillator-kretsar
-
-### Dioder
-**Syfte**: Leder ström i en riktning, skyddar mot felpolaritet
-- **LED**: Lysdiod för indikering
-- **Skyddsdiod**: Skyddar mot felpolaritet (1N4007)
-- **Zenerdiod**: Konstant spänning (3.3V Zener för spänningsreglering)
-
-### Jumpers (Kopplingskablar)
-**Syfte**: Kopplar komponenter på breadboard
-- **Färgkodning**: Röd (+3.3V), svart (GND), färgade (signaler)
-- **Längder**: Olika längder för olika avstånd
-- **Tips**: Använd korta kablar för att undvika brus
-
-### Knappar och brytare
-**Syfte**: Användarinteraktion och manuell kontroll
-- **Pull-up**: Använd `INPUT_PULLUP` för enklare koppling
-- **Debounce**: Lägg till `delay(50)` för att undvika flera tryck
-
-```cpp
-// Knapp med pull-up resistor
-pinMode(2, INPUT_PULLUP);
-int buttonState = digitalRead(2);
-if (buttonState == LOW) { // Tryckt (LOW pga pull-up)
-  // Knappen är tryckt
-}
-```
-
-### Sensorer
-**Syfte**: Mäter fysiska storheter
-- **Temperatur**: DS18B20, DHT22, LM35
-- **Ljus**: LDR (Light Dependent Resistor), fotodiod
-- **Rörelse**: PIR-sensor, accelerometer
-- **Avstånd**: Ultrasonic sensor (HC-SR04)
-
-### Reläer
-**Syfte**: Styr högre spänningar/strömmar med låg spänning
-- **Koppling**: ESP8266 GPIO -> Relä -> Last (lampor, motorer)
-- **Skydd**: Använd flybackdiod för att skydda mot spikar
-
-### Kopplingsexempel med komponenter
-
-#### LED med resistor
-```
-ESP8266 GPIO2 -> 220Ω resistor -> LED (+) -> LED (-) -> GND
-```
-
-#### Knapp med pull-up
-```
-ESP8266 GPIO4 -> Knapp ena sidan
-Knapp andra sidan -> GND
-(Intern pull-up resistor aktiveras i kod)
-```
-
-#### Temperatursensor (DS18B20)
-```
-ESP8266 3.3V -> DS18B20 VCC
-ESP8266 GPIO5 -> DS18B20 Data
-ESP8266 GND -> DS18B20 GND
-4.7kΩ resistor mellan Data och 3.3V (pull-up)
-```
-
-## Resurser och länkar
-
-### Officiell dokumentation
-- [ESP8266 Arduino Core Documentation](https://arduino.esp8266.com/stable/index.html) - Komplett API-referens
-- [Espressif ESP8266 Datasheet](https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf) - Teknisk specifikation
-
-### YouTube-tutorials
-- [ESP8266 Tutorial Playlist](https://youtube.com/playlist?list=PLlLe2PpVuiVLj8fOOM4cpEHbVZ1SexbtT&si=GWnsIVnBnKqW_LDv) - Omfattande video-serie om ESP8266
-- [Hur fungerar en breadboard?](https://www.youtube.com/watch?v=W6mixXsn-Vc) - Så kopplar du komponenter på en experimentplatta
-
-### Praktiska guider
-- [Random Nerd Tutorials - ESP8266](https://randomnerdtutorials.com/category/esp8266/) - Steg-för-steg projekt
-- [Arduino Project Hub - ESP8266](https://create.arduino.cc/projecthub/products/esp8266) - Community-projekt
-- [Instructables - ESP8266](https://www.instructables.com/circuits/esp8266/) - DIY-projekt och tutorials
-
-
-## Nästa steg
-
-1. Börja med enkla exempel (Blink, knapp + LED)
-2. Lägg till Wi-Fi-funktionalitet
-3. Experimentera med sensorer
-4. Bygg enkla IoT-projekt
-5. Utforska avancerade funktioner som OTA-uppdateringar
+- [ESP8266 Arduino Core – dokumentation](https://arduino-esp8266.readthedocs.io/)
+- [Random Nerd Tutorials – ESP8266](https://randomnerdtutorials.com/projects-esp8266/)
+- [Arduino Language Reference](https://docs.arduino.cc/language-reference/)

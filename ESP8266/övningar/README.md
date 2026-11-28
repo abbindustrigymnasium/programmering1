@@ -10,7 +10,7 @@ När du är klar ska du kunna:
 - förklara varför en lysdiod behöver en resistor i serie
 - veta vilket ben på lysdioden som är plus och vilket som är minus
 - använda `pinMode()`, `digitalWrite()` och `delay()`
-- ladda upp ett program till ESP8266 från Arduino-mjukvaran
+- ladda upp ett program till ESP8266 från Arduino IDE
 
 ## Material
 
@@ -21,7 +21,7 @@ När du är klar ska du kunna:
 - 1 st experimentplatta (breadboard)
 - 2 st kopplingskablar
 
-> Har du inte installerat Arduino-mjukvaran och stödet för ESP8266 än? Följ först avsnittet *Installera Arduino-miljön för ESP8266* i [ESP8266-guiden](../README.md).
+> Har du inte installerat Arduino IDE och stödet för ESP8266 än? Följ först avsnittet [Installera Arduino IDE och ESP8266](../README.md#2-installera-arduino-ide-och-esp8266) i ESP8266-guiden.
 
 ---
 
@@ -98,10 +98,10 @@ Radnumren är bara exempel. Det viktiga är att varje koppling delar rad med nä
 ## Steg 3 – Ladda upp koden
 
 1. Koppla ESP8266 till datorn med USB-kabeln.
-2. Öppna Arduino-mjukvaran och skapa en ny skiss.
+2. Öppna Arduino IDE och skapa en ny skiss.
 3. Kontrollera att rätt kort (t.ex. *NodeMCU 1.0 (ESP-12E Module)*) och rätt port är valda under **Tools**.
 4. Klistra in koden nedan.
-5. Ladda upp koden genom att trycka på **högerpilen** (Upload) uppe till vänster i Arduino-mjukvaran.
+5. Ladda upp koden genom att trycka på **högerpilen** (Upload) uppe till vänster i Arduino IDE.
 
 ```cpp
 const byte ledPin = D5;

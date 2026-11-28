@@ -1,348 +1,234 @@
 # Git & GitHub
 
-Git och GitHub är grundläggande verktyg för modern mjukvaruutveckling. I denna guide lär du dig både **terminal-kommandon** och hur du använder **Visual Studio Code** för Git-operationer.
+Git och GitHub används av nästan alla som programmerar. I den här kursen lämnar du in alla övningar och projekt via **GitHub Classroom**. Här lär du dig installera Git på din Windows-dator, ta emot en uppgift och spara ditt arbete på GitHub, både med knappar i **VS Code** och med kommandon i **terminalen**.
 
-## Snabbstart
+## Innehåll
 
-### Viktiga resurser
-
-- [Microsoft Learn: Git & GitHub med VS Code](https://docs.microsoft.com/en-us/learn/modules/introduction-to-github-visual-studio-code/)
-- [VS Code Git-funktioner](https://vscode.github.com/)
-- [GitHub Personal Access Tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) (obligatoriskt från 2021)
-
-### VS Code Extensions (Rekommenderas starkt)
-
-Installera dessa tillägg i Visual Studio Code:
-
-- **GitLens** - Förbättrad Git-visualisering
-- **Git History** - Visa Git-historik
-- **GitHub Pull Requests and Issues** - GitHub-integration
-
----
-
-## Introduktion
-
-Denna guide ger dig en praktisk introduktion till Git och GitHub med fokus på två arbetsmetoder:
-
-- **Terminal/Kommandorad** - Kraftfull och precis kontroll
-- **Visual Studio Code** - Grafisk och användarvänlig interface
-
-**Fördjupning:** [Pro Git (gratis bok)](https://git-scm.com/book/en/v2) för djupare förståelse.
-
-## Vad är Git & GitHub?
-
-### Git - Versionhanteringssystem
-
-**Git** är ett distribuerat versionhanteringssystem som låter dig:
-
-- **Spåra ändringar** i dina filer över tid
-- **Gå tillbaka** till tidigare versioner
-- **Samarbeta** med andra utvecklare
-- **Hantera olika versioner** (branches) parallellt
-- **Se vem som ändrat vad** och när
-
-**Historik:** Git skapades av **Linus Torvalds** (Linux-skaparen) för att hantera utvecklingen av Linux-kärnan.
-
-### GitHub - Cloud-plattform för Git
-
-**GitHub** är en webbaserad tjänst som ger dig:
-
-- **Molnlagring** för dina Git-repositories
-- **Samarbetsverktyg** (Issues, Pull Requests, Discussions)
-- **Kodgranskning** och projekthantering
-- **Portfoliovisning** - ditt "CV för kod"
-- **Automation** med GitHub Actions
-- **Dokumentation** med GitHub Pages
-
-**Tänk på GitHub som** "Facebook för kod" - en social plattform där utvecklare delar, samarbetar och bygger på varandras projekt.
-
-## Varför vill vi att du använder Git och GitHub?
-
-- Först och främst kommer Git och GitHub vara något du med säkerhet kommer stöta på i ditt kommande arbetsliv.
-
-- Ditt GitHub-konto kommer fungera som ett CV där du samlar dina projekt och där eventuella arbetsgivare kan se vad du kan och har producerat tidigare. Detta är något vi märker fler och fler arbetsgivare tycker är viktigt så att redan från början bygga upp sitt GitHubkonto bör vara en viktig punkt i din utveckling.
-
-- Du kommer enklare kunna hantera dina filer. Inga datorkrasher kommer få dina filer att försvinna (om du är noga med att synka dina filer med GitHub). Du kan också komma åt dina filer från flera olika datorer och enheter.
-
-- Du kan enkelt dela dina filer med dina lärare. Vid examinering av t.ex. koduppgifter vill läraren titta på din kod och kan då via GitHub enkelt komma åt denna. Vid t.ex. frågor kring eller problem med din kod kan läraren enkelt komma åt den senaste versionen.
-
-- I vissa kurser kommer ni att arbeta i grupper och GitHub ger en bra möjlighet att sammarbeta i mjukvaruprojekt.
-
-- GitHub är ett kraftfullt verktyg för att studera och lära sig av andras kod.
-
-- Läraren kan följa dina versioner och se hur du ligger till i kursen.
-
-- GitHub har också ett system för att skriva kommentarer, ToDo-listor m.m som underlättar vid arbetsgången.
+1. [Vad är Git och GitHub?](#1-vad-är-git-och-github)
+2. [Viktiga begrepp](#2-viktiga-begrepp)
+3. [Installera Git på Windows](#3-installera-git-på-windows)
+4. [Skapa ett GitHub-konto](#4-skapa-ett-github-konto)
+5. [Ta emot en uppgift i GitHub Classroom](#5-ta-emot-en-uppgift-i-github-classroom)
+6. [Klona repot till datorn](#6-klona-repot-till-datorn)
+7. [Spara och ladda upp: commit och push](#7-spara-och-ladda-upp-commit-och-push)
+8. [Hämta ändringar: pull](#8-hämta-ändringar-pull)
+9. [Git i terminalen](#9-git-i-terminalen)
+10. [Branches (extra)](#10-branches-extra)
+11. [Vanliga problem](#11-vanliga-problem)
+12. [Övning: din första commit](#12-övning-din-första-commit)
 
 ---
 
-## Viktig terminologi
+## 1. Vad är Git och GitHub?
 
-### Grundläggande begrepp
+**Git** är ett program på din dator som håller koll på alla ändringar i dina filer. Varje gång du gör en **commit** sparar Git en ögonblicksbild av projektet, så att du kan se vad du ändrat och gå tillbaka om något går sönder. **GitHub** är en webbplats där du laddar upp dina Git-projekt. Där ligger koden säkert i molnet, du kommer åt den från vilken dator som helst och läraren kan se ditt arbete.
 
-| Begrepp               | Förklaring                                        | VS Code motsvarighet                   |
-| --------------------- | ------------------------------------------------- | -------------------------------------- |
-| **Repository (repo)** | Ett projekt/mapp med versionshanterade filer      | Mapp som öppnas i VS Code med Git-stöd |
-| **Commit**            | Spara en ögonblicksbild av dina ändringar lokalt  | Source Control-panelen (Ctrl+Shift+G)  |
-| **Push**              | Skicka commits till GitHub-servern                | "Sync Changes" eller Push-knappen      |
-| **Pull**              | Hämta ändringar från GitHub-servern               | "Sync Changes" eller Pull-knappen      |
-| **Clone**             | Kopiera ett repository från GitHub till din dator | Command Palette: `Git: Clone`          |
+| Git                                   | GitHub                                       |
+| ------------------------------------- | -------------------------------------------- |
+| Ett program som körs på din dator     | En webbplats (github.com)                    |
+| Sparar versioner av dina filer        | Lagrar dina repon i molnet                   |
+| Fungerar utan internet                | Gör det lätt att dela och samarbeta          |
 
-### Avancerade begrepp
+Varför ska du lära dig det?
 
-| Begrepp               | Förklaring                                              | VS Code motsvarighet                       |
-| --------------------- | ------------------------------------------------------- | ------------------------------------------ |
-| **Branch**            | Parallell utvecklingslinje (t.ex. ny funktion)          | Branch-växlare i statusraden               |
-| **Merge**             | Slå samman två branches                                 | Command Palette: `Git: Merge Branch`       |
-| **Fork**              | Kopiera någon annans projekt till ditt GitHub-konto     | GitHub-webbsidan                           |
-| **Pull Request (PR)** | Föreslå ändringar till ett projekt                      | GitHub Pull Requests extension             |
-| **Staging**           | Välja vilka ändringar som ska inkluderas i nästa commit | "+" knappen bredvid filer i Source Control |
+- Du tappar inget arbete om datorn går sönder
+- Du kan jobba på flera datorer, t.ex. i skolan och hemma
+- Läraren kan se din kod och hjälpa dig när du kör fast
+- Ditt GitHub-konto fungerar som ett CV som visar vad du har byggt
+- Git används på i stort sett alla företag som utvecklar mjukvara
 
-## Kort video serie som beskriver hur man jobbar med Visual Studio Code och Github (Rekommenderas starkt!).
+Läs mer: [Pro Git på svenska](https://git-scm.com/book/sv/v2)
 
-<https://www.youtube.com/playlist?list=PLpPVLI0A0OkLBWbcctmGxxF6VHWSQw1hi><br>
+## 2. Viktiga begrepp
 
-Lägg till två extensions till Visual Studio Code:<br>
+| Begrepp               | Förklaring                                                       |
+| --------------------- | ---------------------------------------------------------------- |
+| **Repository (repo)** | En projektmapp som Git håller koll på                            |
+| **Clone**             | Ladda ner en kopia av ett repo från GitHub till din dator        |
+| **Stage**             | Välja vilka ändringar som ska vara med i nästa commit            |
+| **Commit**            | Spara en ögonblicksbild av ändringarna, med ett kort meddelande  |
+| **Push**              | Ladda upp dina commits till GitHub                               |
+| **Pull**              | Hämta nya commits från GitHub till din dator                     |
+| **Branch**            | En egen "gren" där du kan testa saker utan att påverka huvudkoden |
 
-**Git History** och **Git Easy**
+Det vanliga arbetsflödet är alltid detsamma: **ändra filer → stage → commit → push**.
 
-## Kom igång med GitHub
+## 3. Installera Git på Windows
 
-Det första Du bör göra är att skapa dig ett konto på GitHub. Här är det viktigt att du registrar dig med din studentmejl från Hitachi Industrigymnasium.
+VS Code har inbyggt stöd för Git, men själva programmet Git måste installeras separat.
 
-Fyll i formuläret som nedan fast med ditt eget användarnamn och e-post.
-![Github Signup](https://github.com/abbjoafli/Programmering-1/blob/master/Git-Github/Github_SignUp.PNG)
-
-
-## Övning Praktisk Git-användning
-
-I denna sektion lär du dig Git på **två sätt**:
-
-- **Terminal** - Kraftfull och precis kontroll
-- **VS Code** - Visuell och användarvänlig
-
-**Rekommendation:** Lär dig båda metoderna. Terminal ger djupare förståelse, VS Code är snabbare för dagligt arbete.
-
-Du ska klona det här repositorit från Github Classroom. Du kommer använda det för att göra övningar i JavaScript, HTML och CSS.
-
----
-
-## Grundläggande Git-workflow
-
-### 1. Klona repositorit från Github Classroom
-
-#### Terminal
+1. Ladda ner Git från [git-scm.com/downloads/win](https://git-scm.com/downloads/win) och kör installationsfilen
+2. Klicka **Next** på alla steg. Två inställningar är bra att ändra:
+   - **Choosing the default editor:** välj _Use Visual Studio Code as Git's default editor_
+   - **Adjusting the name of the initial branch:** välj _Override_ och skriv `main`
+3. Starta om VS Code när installationen är klar
+4. Öppna terminalen i VS Code (**Terminal → New Terminal**) och kontrollera att Git fungerar:
 
 ```bash
-# Klona från GitHub
-git clone https://github.com/username/repository-name.git
-
-# Gå in i mappen
-cd repository-name
+git --version
 ```
 
-#### VS Code
-
-1. **Command Palette** (`Ctrl+Shift+P`)
-2. Skriv `Git: Clone`
-3. Klistra in repository-URL
-4. Välj lokal mapp
-5. Öppna i VS Code
-
-### 2. Kontrollera status
-
-#### Terminal
+5. Berätta för Git vem du är. Använd samma e-postadress som på ditt GitHub-konto. Det här behöver du bara göra en gång per dator.
 
 ```bash
-# Se status för alla filer
+git config --global user.name "Förnamn Efternamn"
+git config --global user.email "din.epost@exempel.se"
+```
+
+Läs mer: [VS Code – Introduktion till Git](https://code.visualstudio.com/docs/sourcecontrol/intro-to-git)
+
+## 4. Skapa ett GitHub-konto
+
+Gå till [github.com](https://github.com) och klicka **Sign up**. Registrera dig med din **skolmejl**. Välj ett användarnamn som du kan tänka dig att visa för en framtida arbetsgivare, till exempel ditt namn. Bekräfta sedan kontot via mejlet som GitHub skickar.
+
+![Registrering på GitHub](Github_SignUp.PNG)
+
+_Bilden visar ett exempel. Sidan kan se lite annorlunda ut idag._
+
+**Logga in från VS Code:** Första gången du klonar eller pushar ber VS Code dig att logga in på GitHub. Klicka **Allow**, logga in i webbläsaren som öppnas och godkänn. Efter det kommer VS Code ihåg inloggningen, och du behöver inget lösenord i terminalen.
+
+## 5. Ta emot en uppgift i GitHub Classroom
+
+GitHub Classroom är en tjänst som skapar ett eget repo åt varje elev. Läraren delar en **inbjudningslänk** till varje uppgift.
+
+1. Klicka på inbjudningslänken från läraren och logga in på GitHub
+2. Första gången: klicka **Authorize GitHub Classroom**
+3. Om du får se en lista med namn: välj **ditt eget** namn
+4. Klicka **Accept this assignment**
+5. Vänta några sekunder och ladda om sidan. Du får en länk till ditt nya repo, som heter ungefär `uppgiftens-namn-dittanvändarnamn`
+6. Öppna länken. Repot är privat: bara du och läraren kan se det.
+
+Läs mer: [GitHub Docs – GitHub Classroom](https://docs.github.com/en/education/manage-coursework-with-github-classroom/get-started-with-github-classroom/glossary)
+
+## 6. Klona repot till datorn
+
+För att kunna arbeta med filerna laddar du ner (klonar) repot till datorn.
+
+1. På repots sida på GitHub: klicka på den gröna knappen **<> Code** och kopiera adressen under **HTTPS**
+2. I VS Code: tryck `Ctrl+Shift+P`, skriv `Git: Clone` och tryck `Enter`
+3. Klistra in adressen och tryck `Enter`
+4. Välj en mapp att spara i, till exempel `C:\programmering`
+5. Klicka **Open** när VS Code frågar om du vill öppna det klonade repot
+
+Nu har du en mapp på datorn som är kopplad till repot på GitHub.
+
+## 7. Spara och ladda upp: commit och push
+
+När du har ändrat eller skapat filer syns de i vyn **Source Control** (ikonen med grenar i vänsterkanten, eller `Ctrl+Shift+G`). Bokstaven bredvid filen visar vad som har hänt.
+
+| Bokstav | Betyder                             |
+| ------- | ----------------------------------- |
+| `U`     | Ny fil som Git inte har sett förut  |
+| `M`     | Fil som har ändrats                 |
+| `D`     | Fil som har tagits bort             |
+
+Så här laddar du upp ditt arbete:
+
+1. **Stage:** klicka på **+** bredvid en fil, eller på **+** vid _Changes_ för att ta med alla filer
+2. **Commit:** skriv ett kort meddelande i rutan, t.ex. `Lägg till övning 1.3`, och klicka **Commit**
+3. **Push:** klicka **Sync Changes** för att skicka dina commits till GitHub
+4. Ladda om repots sida på GitHub och kontrollera att dina ändringar syns
+
+Ett bra commit-meddelande beskriver **vad** du har gjort. Gör hellre många små commits än en stor i slutet av lektionen.
+
+Läs mer: [VS Code – Source Control](https://code.visualstudio.com/docs/sourcecontrol/overview)
+
+## 8. Hämta ändringar: pull
+
+Om du har jobbat på en annan dator, eller om läraren har lagt till filer i ditt repo, behöver du hämta ändringarna till datorn innan du börjar jobba. Det kallas **pull**. I VS Code klickar du på **Sync Changes** eller på pilarna längst ner i statusraden. Gör det till en vana att alltid göra pull när du startar en lektion.
+
+## 9. Git i terminalen
+
+Allt du gör med knappar i VS Code kan du också göra med kommandon. Öppna terminalen i VS Code med **Terminal → New Terminal** (eller `Ctrl+Ö` på svenskt tangentbord). På Windows är terminalen oftast **PowerShell**. Kontrollera att du står i rätt mapp: sökvägen visas framför markören.
+
+```bash
+# Gå till mappen där du vill spara
+cd C:\programmering
+
+# Klona repot (byt mot din egen adress)
+git clone https://github.com/organisation/repo-namn.git
+cd repo-namn
+
+# Se vilka filer som har ändrats
 git status
 
-# Se ändringar i detalj
-git diff
-```
-
-#### VS Code
-
-- **Source Control panel** (`Ctrl+Shift+G`)
-- Modifierade filer visas med **M**
-- Nya filer visas med **U** (untracked)
-- Klicka på fil för att se ändringar
-
-### 3. Lägg till filer (Stage)
-
-#### Terminal
-
-```bash
-# Lägg till en specifik fil
-git add filename.txt
-
-# Lägg till alla ändringar
+# Stage: ta med alla ändringar
 git add .
 
-# Lägg till alla filer av en typ
-git add *.html
-```
+# Commit med ett meddelande
+git commit -m "Lägg till övning 1.3"
 
-#### VS Code
-
-- Klicka **+** bredvid fil i Source Control
-- Eller högerklicka → "Stage Changes"
-- "+" bredvid "Changes" för att stage alla
-
-### 3.1 Ta bort från staging (Reset)
-
-#### Terminal
-
-```bash
-# Ta bort en fil från staging
-git reset HEAD filename.txt
-
-# Ta bort alla filer från staging
-git reset HEAD
-
-# Ta bort alla filer från staging (modern syntax)
-git restore --staged .
-```
-
-#### VS Code
-
-- Klicka **-** bredvid fil i Source Control
-- Eller högerklicka → "Unstage Changes"
-
-### 4. Commit (spara ändringar)
-
-#### Terminal
-
-```bash
-# Commit med meddelande
-git commit -m "Beskrivning av ändringar"
-
-# Commit och lägg till automatiskt
-git commit -am "Beskrivning av ändringar"
-```
-
-#### VS Code
-
-1. Skriv commit-meddelande i textrutan
-2. Klicka **Commit** (`Ctrl+Enter`)
-3. Eller **Commit & Push** för att göra båda
-
-### 5. Skicka till GitHub (Push)
-
-#### Terminal
-
-```bash
-# Skicka till GitHub
+# Push: ladda upp till GitHub
 git push
 
-# Första gången (sätt upstream)
-git push -u origin main
-```
-
-#### VS Code
-
-- Klicka **Sync Changes** i Source Control
-- Eller **Push**-knappen i statusraden
-- Eller Command Palette: `Git: Push`
-
-### 6. Hämta ändringar (Pull)
-
-#### Terminal
-
-```bash
-# Hämta senaste ändringar
+# Pull: hämta ändringar från GitHub
 git pull
 
-# Hämta utan att merge
-git fetch
+# Visa historiken, en rad per commit
+git log --oneline
 ```
 
-#### VS Code
+| Kommando                 | Gör samma sak som i VS Code           |
+| ------------------------ | ------------------------------------- |
+| `git clone <adress>`     | `Ctrl+Shift+P` → `Git: Clone`         |
+| `git status`             | Titta i vyn Source Control            |
+| `git add .`              | **+** vid _Changes_                   |
+| `git commit -m "..."`    | Skriv meddelande och klicka **Commit** |
+| `git push` / `git pull`  | **Sync Changes**                      |
+| `git restore --staged .` | **−** för att ångra stage             |
 
-- Klicka **Sync Changes** i Source Control
-- Eller **Pull**-knappen i statusraden
-- Eller Command Palette: `Git: Pull`
+Läs mer: [Pro Git – Spara ändringar](https://git-scm.com/book/sv/v2/Grunderna-i-Git-Spara-%C3%A4ndringar-i-kodf%C3%B6rr%C3%A5det)
 
----
+## 10. Branches (extra)
 
-## Arbeta med Branches
-
-Branches låter dig arbeta på nya funktioner utan att påverka huvudkoden.
-
-### Skapa och växla branch
-
-#### Terminal
+En **branch** är en egen gren av projektet där du kan testa något nytt utan att röra huvudgrenen `main`. När det fungerar slår du ihop (**merge**) grenen med `main`. I VS Code ser du vilken branch du är på längst ner till vänster och kan klicka där för att skapa eller byta branch.
 
 ```bash
-# Visa alla branches
-git branch
+# Skapa en ny branch och byt till den
+git switch -c ny-meny
 
-# Skapa ny branch
-git branch feature-name
+# ... ändra filer, gör add och commit ...
 
-# Växla till branch
-git checkout feature-name
-
-# Skapa och växla i ett kommando
-git checkout -b feature-name
-
-# Modern syntax (Git 2.23+)
-git switch -c feature-name
+# Byt tillbaka till main och slå ihop
+git switch main
+git merge ny-meny
 ```
 
-#### VS Code
+Läs mer: [Pro Git – Grenar i korthet](https://git-scm.com/book/sv/v2/Git-grenar-Grenar-i-korthet)
 
-1. Klicka på branch-namn i **statusraden** (längst ner)
-2. Välj "Create new branch"
-3. Ange branch-namn
-4. Eller **Command Palette**: `Git: Create Branch`
+## 11. Vanliga problem
 
-### Merge branches
+| Problem                                         | Lösning                                                                                |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `git` is not recognized ...                     | Git är inte installerat. Installera Git (avsnitt 3) och starta om VS Code.             |
+| Please tell me who you are                      | Kör de två `git config`-kommandona i avsnitt 3.                                        |
+| fatal: not a git repository                     | Du står i fel mapp. Öppna repo-mappen i VS Code eller använd `cd`.                     |
+| Push rejected / fetch first                     | GitHub har ändringar som du inte har. Gör `git pull` först och sedan `git push`.       |
+| Merge conflict                                  | Samma rad har ändrats på två ställen. Välj vilken version du vill behålla och committa. |
+| Ändringarna syns inte på GitHub                 | Har du gjort både commit **och** push? Kontrollera med `git status`.                   |
 
-#### Terminal
+## 12. Övning: din första commit
 
-```bash
-# Växla till main
-git checkout main
+1. Ta emot uppgiften från läraren i GitHub Classroom ([avsnitt 5](#5-ta-emot-en-uppgift-i-github-classroom))
+2. Klona repot till `C:\programmering` med VS Code ([avsnitt 6](#6-klona-repot-till-datorn))
+3. Skapa filen `index.html` i repo-mappen med koden nedan och spara
+4. Gör en commit med meddelandet `Min första hemsida` och pusha ([avsnitt 7](#7-spara-och-ladda-upp-commit-och-push))
+5. Kontrollera på GitHub att filen finns där
+6. Ändra texten i `index.html`, och gör den här gången commit och push **i terminalen** ([avsnitt 9](#9-git-i-terminalen))
+7. Titta på historiken med `git log --oneline`. Hur många commits ser du?
 
-# Merge feature-branch
-git merge feature-name
-
-# Ta bort branch efter merge
-git branch -d feature-name
+```html
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Min hemsida</title>
+  </head>
+  <body>
+    <h1>Min fina hemsida!</h1>
+  </body>
+</html>
 ```
 
-#### VS Code
-
-1. **Command Palette**: `Git: Merge Branch`
-2. Välj branch att merge från
-3. Eller högerklicka på branch i Git History
-
----
-
-## GitHub-specifika funktioner
-
-### Personal Access Token (2024)
-
-GitHub kräver inte längre lösenord för Git-operationer. Använd istället:
-
-1. **GitHub.com** → Settings → Developer settings → Personal access tokens
-2. Generera ny token med rätt behörigheter
-3. Använd token istället för lösenord
-
-### GitHub CLI (moderna alternativet)
-
-```bash
-# Installera GitHub CLI
-# Windows: winget install GitHub.cli
-# macOS: brew install gh
-
-# Logga in
-gh auth login
-
-# Klona med gh
-gh repo clone username/repo-name
-
-# Skapa repository
-gh repo create my-new-repo
-```
+**Extra:** Gör övningarna i Microsofts kurs [Introduction to GitHub in Visual Studio Code](https://learn.microsoft.com/en-us/training/modules/introduction-to-github-visual-studio-code/) eller GitHubs guide [Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world).

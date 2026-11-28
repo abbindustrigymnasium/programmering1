@@ -1,61 +1,33 @@
-# DOM (Document Object Model) Övningar
+# DOM Övningar
+
+## Instruktioner
+
+1. Skapa en HTML-fil för varje övning: `dom-övning1.html`, `dom-övning2.html` och så vidare.
+2. Kopiera HTML-koden från övningen. Skriv din JavaScript i `<script>`-taggen längst ner i `<body>`, eller i en egen `.js`-fil som du länkar in där.
+3. Öppna filen i Chrome och tryck **F12**. Fliken **Console** visar det du skriver ut med `console.log()` och eventuella felmeddelanden.
+4. Ladda upp dina filer till GitHub när du är klar.
+
+Allt du behöver finns i [DOM-genomgången](../README.md). Använd `querySelector()` och `addEventListener()` om inget annat står.
 
 ---
 
-## Övning 1 - DOM Element Selection (Grundläggande)
+## Övning 1 - Hitta element
 
-**Mål:** Lära dig de viktigaste metoderna för att hitta HTML-element med JavaScript.
-
-**Förväntat resultat:** Du kommer att förstå skillnaden mellan klassiska och moderna DOM-selektorer.
-
-### Del A: Klassiska DOM-metoder
-
-**Uppgift:**
-Skapa en HTML-sida och använd klassiska DOM-metoder för att hitta element.
-
-**Steg:**
-
-1. Skapa HTML-filen med koden nedan
-2. Använd följande metoder:
-   - `document.getElementById('myDiv')` → hitta div-elementet
-   - `document.getElementsByTagName('li')` → hitta alla li-element
-   - `document.getElementsByClassName('myClass')` → hitta element med klassen "myClass"
-3. Skriv ut varje elements `.nodeName` med `console.log()`
-
-**Vad ska hända:** Du ska se "DIV", "LI" (två gånger), "H4" och "P" i konsolen.
-
-### Del B: Moderna selektorer (Rekommenderat)
-
-**Uppgift:**
-Gör samma sak som Del A men använd moderna CSS-baserade selektorer.
-
-**Steg:**
-
-1. Använd samma HTML-struktur
-2. Använd istället:
-   - `document.querySelector('#myDiv')` → hitta div-elementet
-   - `document.querySelectorAll('li')` → hitta alla li-element
-   - `document.querySelectorAll('.myClass')` → hitta alla element med klassen
-
-**Varför moderna selektorer?**
-
-- Mer flexibla (använder CSS-syntax)
-- Bättre prestanda
-- Enklare att läsa och förstå
+**Mål:** Hitta element på sidan med `querySelector()` och `querySelectorAll()`.
 
 **HTML-kod:**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <body>
-    <div id="myDiv">Users:</div>
+    <div id="rubrik">Elever:</div>
     <ul>
-      <li>John</li>
-      <li>Pete</li>
+      <li>Ali</li>
+      <li>Sara</li>
     </ul>
-    <h4 class="myClass">These were all the users</h4>
-    <p class="myClass">Thanks for checking in</p>
+    <h4 class="info">Det var alla elever</h4>
+    <p class="info">Tack för att du tittade in</p>
 
     <script>
       // Din kod här
@@ -64,116 +36,57 @@ Gör samma sak som Del A men använd moderna CSS-baserade selektorer.
 </html>
 ```
 
-**Tips:**
+**Uppgift:**
 
-- `querySelector()` använder CSS-selektorer: `#id`, `.class`, `tagname`
-- `querySelectorAll()` returnerar en NodeList som du kan loopa igenom
+1. Hitta `<div>`-elementet med `querySelector("#rubrik")` och skriv ut dess text med `console.log()`.
+2. Hitta alla `<li>` med `querySelectorAll("li")`. Skriv ut hur många de är med `.length`.
+3. Loopa igenom alla `<li>` med `forEach` och skriv ut texten i var och en.
+4. Hitta alla element med klassen `info` och skriv ut texten i var och en.
+
+**Vad ska hända:** I konsolen ska du se `Elever:`, `2`, `Ali`, `Sara`, `Det var alla elever` och `Tack för att du tittade in`.
+
+**Bonus:** Skriv ut `.tagName` för varje element med klassen `info`. Vad får du?
 
 ---
 
-## Övning 2 - Avancerad Element Selection
+## Övning 2 - Hitta element inuti andra element
 
-**Mål:** Träna på att navigera i komplexa HTML-strukturer och använda olika selektorstrategier.
-
-**Förväntat resultat:** Du kommer att kunna hitta element i kapslade strukturer och förstå när du ska använda olika selektorer.
-
-**Uppgift:**
-Skapa JavaScript-kod för att hitta följande element i den komplexa HTML-strukturen:
-
-**Element att hitta:**
-
-1. **Tabellen** med `id="age-table"`
-2. **Alla label-element** inuti tabellen (ska vara 3 stycken)
-3. **Första td-elementet** i tabellen (med texten "Age")
-4. **Formuläret** med `name="search"`
-5. **Första input-elementet** i det formuläret
-6. **Sista input-elementet** i det formuläret
-
-**Bonus-utmaning:**
-
-- Hitta alla input-element med `name` som börjar med "info"
-- Räkna antalet radio buttons i formuläret
+**Mål:** Kombinera selectors för att hitta rätt element när sidan innehåller många liknande element.
 
 **HTML-kod:**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <body>
-    <form name="search">
-      <label
-        >Search the site:
-        <input type="text" name="search" />
-      </label>
-      <input type="submit" value="Search!" />
+    <form id="sok">
+      <label>Sök på sidan: <input type="text" name="sokord" /></label>
+      <button type="submit">Sök</button>
     </form>
 
     <hr />
 
-    <form name="search-person">
-      Search the visitors:
-      <table id="age-table">
+    <form id="besokare">
+      <table id="alder-tabell">
         <tr>
-          <td>Age:</td>
-          <td id="age-list">
-            <label>
-              <input type="radio" name="age" value="young" />less than 18</label
-            >
-            <label>
-              <input type="radio" name="age" value="mature" />18-50</label
-            >
-            <label>
-              <input type="radio" name="age" value="senior" />more than
-              50</label
-            >
+          <td>Ålder:</td>
+          <td>
+            <label><input type="radio" name="alder" value="ung" /> under 18</label>
+            <label><input type="radio" name="alder" value="vuxen" /> 18–50</label>
+            <label><input type="radio" name="alder" value="senior" /> över 50</label>
           </td>
         </tr>
-
         <tr>
-          <td>Additionally:</td>
+          <td>Övrigt:</td>
           <td>
-            <input type="text" name="info[0]" />
-            <input type="text" name="info[1]" />
-            <input type="text" name="info[2]" />
+            <input type="text" name="info1" />
+            <input type="text" name="info2" />
+            <input type="text" name="info3" />
           </td>
         </tr>
       </table>
-
-      <input type="submit" value="Search!" />
+      <button type="submit">Sök</button>
     </form>
-
-    <script>
-      // Din kod här - hitta alla element enligt listan ovan
-    </script>
-  </body>
-</html>
-```
-
-**Tips:**
-
-- Använd `document.forms` för att hitta formulär
-- `querySelector()` kan kombinera selektorer: `"table#age-table label"`
-- `querySelectorAll()` + `[0]` och `[length-1]` för första/sista element
-
----
-
-## Övning 3 - Data Attributes
-
-**Mål:** Lära dig arbeta med HTML5 data-attribut.
-
-**Uppgift:**
-
-1. Hitta elementet med attributet `data-widget-name`
-2. Skriv ut dess värde med `console.log()`
-3. **Bonus:** Ändra värdet till något annat
-
-**HTML-kod:**
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <div data-widget-name="menu">Choose the genre</div>
 
     <script>
       // Din kod här
@@ -182,41 +95,71 @@ Skapa JavaScript-kod för att hitta följande element i den komplexa HTML-strukt
 </html>
 ```
 
+**Uppgift:** Hitta elementen nedan och skriv ut vart och ett med `console.log()`.
+
+1. Tabellen med `id="alder-tabell"`
+2. Alla `<label>` inuti tabellen (det ska vara 3 stycken)
+3. Det första `<td>` i tabellen (med texten "Ålder:")
+4. Formuläret med `id="sok"`
+5. Det första `<input>` i formuläret `besokare`
+6. Det sista `<input>` i formuläret `besokare`
+
 **Tips:**
 
-- Använd `querySelector('[data-widget-name]')` för att hitta elementet
-- Använd `.getAttribute('data-widget-name')` för att läsa värdet
-- Använd `.setAttribute('data-widget-name', 'nytt-värde')` för att ändra
+- Ett mellanslag i en selector betyder "inuti": `"#alder-tabell label"` hittar alla `<label>` inuti tabellen.
+- `querySelector()` ger alltid det **första** elementet som passar.
+- Det sista elementet i en lista får du med `lista[lista.length - 1]`.
+
+**Bonus:** Räkna hur många radioknappar det finns på sidan med selectorn `'input[type="radio"]'`.
 
 ---
 
-## Övning 4 - Styla Externa Länkar
+## Övning 3 - Data-attribut
 
-**Mål:** Lära dig manipulera CSS-stilar med JavaScript baserat på villkor.
-
-**Uppgift:**
-Gör alla externa länkar orange genom att ändra deras `style`-egenskap.
-
-**Definition av extern länk:**
-En länk är extern om dess `href`-attribut innehåller `://`
-
-**Steg för steg:**
-
-1. Hämta alla `<a>`-element med `querySelectorAll()`
-2. Loopa igenom dem med en `for`-loop
-3. Kontrollera om `href`-attributet innehåller `://` (använd `.includes()`)
-4. Om ja: sätt `style.color = 'orange'`
+**Mål:** Läsa och ändra ett data-attribut.
 
 **HTML-kod:**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <body>
-    <a name="list">the list</a>
+    <div data-meny="musik">Välj genre</div>
+
+    <script>
+      // Din kod här
+    </script>
+  </body>
+</html>
+```
+
+**Uppgift:**
+
+1. Hitta elementet som har attributet `data-meny` med `querySelector("[data-meny]")`.
+2. Läs av värdet med `getAttribute("data-meny")` och skriv ut det med `console.log()`.
+3. Ändra värdet till `film` med `setAttribute()`.
+4. Skriv ut värdet igen och kontrollera att det har ändrats.
+
+**Tips:** Högerklicka på texten och välj **Inspektera**. Då ser du att attributet har ändrats i Elements-fliken.
+
+---
+
+## Övning 4 - Gör externa länkar orange
+
+**Mål:** Loopa igenom element och ändra stilen på dem som uppfyller ett villkor.
+
+En länk är **extern** om dess `href` innehåller `://`, t.ex. `https://google.com`. En länk som `/tutorial` pekar på en sida på samma webbplats.
+
+**HTML-kod:**
+
+```html
+<!DOCTYPE html>
+<html lang="sv">
+  <body>
+    <h2>Länkar</h2>
     <ul>
       <li><a href="http://google.com">http://google.com</a></li>
-      <li><a href="/tutorial">/tutorial.html</a></li>
+      <li><a href="/tutorial">/tutorial</a></li>
       <li><a href="local/path">local/path</a></li>
       <li><a href="ftp://ftp.com/my.zip">ftp://ftp.com/my.zip</a></li>
       <li><a href="http://nodejs.org">http://nodejs.org</a></li>
@@ -230,25 +173,29 @@ En länk är extern om dess `href`-attribut innehåller `://`
 </html>
 ```
 
-**Resultat ska se ut så här:**
-![Externa länkar i orange](https://github.com/abbjoafli/Programmering-1/blob/master/1.Javascript/%C3%B6vningar/DOM_2_4.PNG)
+**Uppgift:**
 
-**Tips:**
+1. Hämta alla `<a>` med `querySelectorAll()`.
+2. Loopa igenom dem med `forEach`.
+3. Läs av länkens adress med `getAttribute("href")`.
+4. Om adressen innehåller `://` (använd `.includes("://")`): sätt `style.color = "orange"`.
 
-- `element.href` ger dig href-attributets värde
-- `string.includes('://')` returnerar `true` eller `false`
-- `element.style.color = 'orange'` ändrar textfärgen
+**Vad ska hända:** Fyra länkar blir orange: google.com, ftp.com, nodejs.org och internal.com. `/tutorial` och `local/path` behåller sin vanliga färg.
+
+**Tips:** Använd `getAttribute("href")` och inte `.href`. Egenskapen `.href` gör om alla länkar till hela adresser, t.ex. `file:///.../tutorial`, och då innehåller alla `://`.
+
+**Bonus:** Lägg till en CSS-klass `.extern` med orange färg i en `<style>`-tagg och använd `classList.add("extern")` i stället för `style.color`.
 
 ---
 
 ## Övning 5 - Tre sätt att koppla en knapp till en funktion
 
-**Mål:** Lära dig de tre olika sätten att koppla ett klick-event till en funktion.
+**Mål:** Lära dig de tre olika sätten att koppla ett klick till en funktion.
 
-**Förväntat resultat:** Du kommer att förstå skillnaden mellan `onclick` i HTML, `onclick` i JavaScript och `addEventListener()`.
+**Förväntat resultat:** Du förstår skillnaden mellan `onclick` i HTML, `onclick` i JavaScript och `addEventListener()`.
 
 **Uppgift:**
-Skapa 3 knappar och 3 funktioner. Varje funktion ska skriva ut ett eget meddelande till konsolen med `console.log()`. Varje knapp ska kopplas till sin funktion på ett **eget sätt**.
+Skapa 3 knappar och 3 funktioner. Varje funktion ska skriva ut ett eget meddelande i konsolen med `console.log()`. Varje knapp ska kopplas till sin funktion på ett **eget sätt**.
 
 **Steg:**
 
@@ -257,15 +204,15 @@ Skapa 3 knappar och 3 funktioner. Varje funktion ska skriva ut ett eget meddelan
 2. **Knapp 2 – Tilldela en funktion från JavaScript:**
    Hämta knappen med `querySelector()` och tilldela funktionen till dess `onclick`-egenskap: `knapp.onclick = knapp2;`
 3. **Knapp 3 – `addEventListener()`:**
-   Hämta knappen med `querySelector()` och koppla funktionen med `knapp.addEventListener('click', knapp3);`
+   Hämta knappen med `querySelector()` och koppla funktionen med `knapp.addEventListener("click", knapp3);`
 
-**Vad ska hända:** När du klickar på respektive knapp ska rätt meddelande skrivas ut i konsolen, t.ex. "Knapp 1 klickad (onclick i HTML)".
+**Vad ska hända:** När du klickar på en knapp skrivs rätt meddelande ut i konsolen, t.ex. "Knapp 1 klickad (onclick i HTML)".
 
 **HTML-kod:**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <body>
     <h1>Tre sätt att koppla events</h1>
 
@@ -282,63 +229,49 @@ Skapa 3 knappar och 3 funktioner. Varje funktion ska skriva ut ett eget meddelan
 
 **Tips:**
 
-- Vid sätt 2 och 3 skriver du funktionens namn **utan** parenteser (`knapp2`, inte `knapp2()`). Med parenteser körs funktionen direkt istället för vid klick.
+- Vid sätt 2 och 3 skriver du funktionens namn **utan** parenteser (`knapp2`, inte `knapp2()`). Med parenteser körs funktionen direkt i stället för vid klick.
 - Om du tilldelar `onclick` en gång till skrivs den första funktionen över. Med `addEventListener()` kan du koppla flera funktioner till samma knapp.
-- `addEventListener()` är det rekommenderade sättet, eftersom det håller isär HTML och JavaScript.
+- `addEventListener()` är det sätt vi använder i kursen, eftersom det håller isär HTML och JavaScript.
 
 **Bonus:**
-Koppla en andra funktion till knapp 3 med `addEventListener()` och se att båda körs. Försök sedan göra samma sak med `onclick` på knapp 2 – vad händer?
+Koppla en andra funktion till knapp 3 med `addEventListener()` och se att båda körs. Försök sedan göra samma sak med `onclick` på knapp 2. Vad händer?
 
 ---
 
-## Övning 6 - Event Handling (Klick-events)
+## Övning 6 - Klick som ändrar sidan
 
-**Mål:** Lära dig hur JavaScript reagerar på användarinteraktioner.
-
-**Förväntat resultat:** Du kommer att förstå hur man skapar interaktiva webbsidor som svarar på användarens handlingar.
-
-**Uppgift:**
-Skapa en enkel interaktiv applikation med knappar som ändrar webbsidans utseende.
-
-**Funktioner att implementera:**
-
-1. **Knapp 1:** Ändra bakgrundsfärg till slumpmässig färg
-2. **Knapp 2:** Visa/dölja en text
-3. **Knapp 3:** Lägg till en ny listpunkt med aktuell tid
+**Mål:** Låta knappar ändra färg, visa och dölja text och lägga till nya element.
 
 **HTML-kod:**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <head>
     <style>
-      .hidden {
+      .dold {
         display: none;
       }
-      .time-list {
-        list-style: none;
-        padding: 0;
-      }
-      .time-list li {
+      #tidLista li {
         background: #f0f0f0;
         margin: 5px 0;
         padding: 10px;
         border-radius: 5px;
+        list-style: none;
       }
     </style>
   </head>
   <body>
-    <h1>Interaktiv Webbsida</h1>
+    <h1>Interaktiv webbsida</h1>
 
-    <button id="colorBtn">Ändra bakgrundsfärg</button>
-    <button id="toggleBtn">Visa/Dölj text</button>
-    <button id="timeBtn">Lägg till tid</button>
+    <button id="fargKnapp">Byt bakgrundsfärg</button>
+    <button id="visaKnapp">Visa/dölj text</button>
+    <button id="tidKnapp">Lägg till tid</button>
 
-    <p id="toggleText" class="hidden">Denna text kan visas och döljas!</p>
+    <p id="hemligText" class="dold">Den här texten kan visas och döljas!</p>
 
-    <h3>Tidspunkter:</h3>
-    <ul id="timeList" class="time-list"></ul>
+    <h3>Tider:</h3>
+    <ul id="tidLista"></ul>
 
     <script>
       // Din kod här
@@ -347,20 +280,34 @@ Skapa en enkel interaktiv applikation med knappar som ändrar webbsidans utseend
 </html>
 ```
 
-**Ledtrådar:**
+**Uppgift:**
 
-- Använd `addEventListener('click', function)` för att lyssna på klick
-- `Math.random()` för slumpmässiga färger
-- `classList.toggle()` för att växla CSS-klasser
-- `new Date()` för att få aktuell tid
+1. **Byt bakgrundsfärg:** När man klickar på `fargKnapp` ska sidans bakgrund (`document.body.style.backgroundColor`) få en slumpad färg.
+2. **Visa/dölj text:** När man klickar på `visaKnapp` ska `hemligText` visas eller döljas. Använd `classList.toggle("dold")`.
+3. **Lägg till tid:** När man klickar på `tidKnapp` ska en ny `<li>` med klockslaget läggas till i `tidLista`.
+
+**Tips:**
+
+```js
+// Ett slumptal mellan 0 och 255
+const rod = Math.floor(Math.random() * 256);
+
+// En färg skrivs som "rgb(röd, grön, blå)"
+const farg = `rgb(${rod}, 100, 200)`;
+
+// Klockslaget just nu, t.ex. "14:05:32"
+const tid = new Date().toLocaleTimeString("sv-SE");
+```
+
+**Bonus:** Visa hur många tider som finns i listan i en rubrik, t.ex. "Tider: 3".
 
 ---
 
 ## Övning 7 - Hämta värden från input-fält
 
-**Mål:** Lära dig läsa av vad användaren har skrivit eller valt i olika typer av formulärfält.
+**Mål:** Läsa av vad användaren har skrivit eller valt i olika typer av formulärfält.
 
-**Förväntat resultat:** Du kommer att förstå att olika fält läses av på olika sätt, t.ex. `.value` för textfält och `.checked` för kryssrutor.
+**Förväntat resultat:** Du förstår att olika fält läses av på olika sätt, t.ex. `.value` för textfält och `.checked` för kryssrutor.
 
 ### Del A: Läs av alla fält vid klick
 
@@ -369,7 +316,7 @@ När användaren klickar på knappen "Visa värden" ska värdet från varje fäl
 
 **Steg:**
 
-1. Koppla en funktion till knappen med `addEventListener('click', ...)`
+1. Koppla en funktion till knappen med `addEventListener("click", ...)`
 2. Hämta värdet från varje fält i funktionen:
    - **Textfält, e-post, textarea, datum och färg** → `.value`
    - **Nummerfält** → `.value` ger en **sträng**. Gör om den till ett tal med `Number()` innan du räknar med den
@@ -398,14 +345,14 @@ Visa reglagets värde i `<span id="volymVarde">` **medan** användaren drar i de
 **Steg:**
 
 1. Hämta reglaget och span-elementet
-2. Använd `addEventListener('input', ...)` på reglaget
-3. Sätt `span.textContent` till reglagets `.value` varje gång eventet körs
+2. Använd `addEventListener("input", ...)` på reglaget
+3. Sätt `span.textContent` till reglagets `.value` varje gång händelsen körs
 
 **HTML-kod:**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <head>
     <style>
       label {
@@ -479,80 +426,54 @@ Visa reglagets värde i `<span id="volymVarde">` **medan** användaren drar i de
 
 ---
 
-## Övning 8 - Formulärhantering
+## Övning 8 - Kontrollera ett formulär
 
-**Mål:** Lära dig validera och hantera formulärdata med JavaScript.
-
-**Förväntat resultat:** Du kommer att kunna skapa formulär med validering och dynamisk feedback.
-
-**Uppgift:**
-Skapa ett registreringsformulär med validering och dynamisk feedback.
-
-**Valideringsregler:**
-
-- Namn: minst 2 tecken
-- E-post: måste innehålla @
-- Lösenord: minst 6 tecken
-- Bekräfta lösenord: måste matcha lösenord
+**Mål:** Kontrollera (validera) det användaren skriver innan formuläret godkänns.
 
 **HTML-kod:**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <head>
     <style>
-      .error {
+      .fel {
         color: red;
-        border-color: red;
       }
-      .success {
+      .ok {
         color: green;
-        border-color: green;
-      }
-      .feedback {
-        margin-top: 5px;
-        font-size: 14px;
       }
     </style>
   </head>
   <body>
     <h1>Registrering</h1>
 
-    <form id="registerForm">
-      <div>
-        <label for="name">Namn:</label>
-        <input type="text" id="name" name="name" required />
-        <div class="feedback" id="nameFeedback"></div>
-      </div>
-
-      <div>
-        <label for="email">E-post:</label>
-        <input type="email" id="email" name="email" required />
-        <div class="feedback" id="emailFeedback"></div>
-      </div>
-
-      <div>
-        <label for="password">Lösenord:</label>
-        <input type="password" id="password" name="password" required />
-        <div class="feedback" id="passwordFeedback"></div>
-      </div>
-
-      <div>
-        <label for="confirmPassword">Bekräfta lösenord:</label>
-        <input
-          type="password"
-          id="confirmPassword"
-          name="confirmPassword"
-          required
-        />
-        <div class="feedback" id="confirmPasswordFeedback"></div>
-      </div>
+    <form id="registrering">
+      <p>
+        <label for="namn">Namn:</label>
+        <input type="text" id="namn" />
+        <span id="namnSvar"></span>
+      </p>
+      <p>
+        <label for="epost">E-post:</label>
+        <input type="text" id="epost" />
+        <span id="epostSvar"></span>
+      </p>
+      <p>
+        <label for="losenord">Lösenord:</label>
+        <input type="password" id="losenord" />
+        <span id="losenordSvar"></span>
+      </p>
+      <p>
+        <label for="bekrafta">Bekräfta lösenord:</label>
+        <input type="password" id="bekrafta" />
+        <span id="bekraftaSvar"></span>
+      </p>
 
       <button type="submit">Registrera</button>
     </form>
 
-    <div id="result"></div>
+    <p id="resultat"></p>
 
     <script>
       // Din kod här
@@ -561,89 +482,70 @@ Skapa ett registreringsformulär med validering och dynamisk feedback.
 </html>
 ```
 
-**Ledtrådar:**
+**Regler:**
 
-- Använd `addEventListener('input', function)` för realtidsvalidering
-- `preventDefault()` för att stoppa formulärsubmit
-- `value.length` för att kontrollera längd
-- `includes('@')` för e-postvalidering
+| Fält | Regel |
+|------|-------|
+| Namn | minst 2 tecken |
+| E-post | måste innehålla `@` |
+| Lösenord | minst 6 tecken |
+| Bekräfta lösenord | måste vara samma som lösenordet |
+
+**Uppgift:**
+
+1. Lyssna på `submit` på formuläret och börja funktionen med `event.preventDefault()`, så att sidan inte laddas om.
+2. Hämta värdet från alla fyra fält.
+3. Kontrollera ett fält i taget med `if`. Är fältet fel: skriv ett felmeddelande i fältets `<span>` och ge det klassen `fel`. Är det rätt: skriv "OK" och ge det klassen `ok`.
+4. Om alla fält är rätt: skriv "Välkommen, (namnet)!" i `resultat`.
+
+**Tips:**
+
+- `namn.length` ger antalet tecken i en sträng.
+- `epost.includes("@")` ger `true` om det finns ett `@`.
+- Använd en variabel, t.ex. `let allaOk = true;`, och sätt den till `false` när ett fält är fel.
+
+**Bonus:** Kontrollera namnet redan medan användaren skriver, med `addEventListener("input", ...)` på namnfältet.
 
 ---
 
-## Övning 9 - Dynamisk Innehåll
+## Övning 9 - Att göra-lista
 
-**Mål:** Lära dig skapa, modifiera och ta bort DOM-element dynamiskt.
-
-**Förväntat resultat:** Du kommer att kunna bygga interaktiva listor och dynamiska användargränssnitt.
-
-**Uppgift:**
-Skapa en "To-Do Lista" där användare kan lägga till, markera som klar och ta bort uppgifter.
-
-**Funktioner:**
-
-- Lägg till nya uppgifter
-- Markera uppgifter som klara (genomstrykning)
-- Ta bort uppgifter
-- Räkna antal uppgifter
+**Mål:** Skapa och ta bort element med JavaScript.
 
 **HTML-kod:**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <head>
     <style>
-      .todo-item {
+      .uppgift {
         display: flex;
         align-items: center;
+        gap: 10px;
         padding: 10px;
-        border: 1px solid #ddd;
         margin: 5px 0;
+        border: 1px solid #ddd;
         border-radius: 5px;
       }
-      .completed {
+      .klar {
         text-decoration: line-through;
         opacity: 0.6;
       }
-      .delete-btn {
+      .ta-bort {
         margin-left: auto;
-        background: #ff4444;
-        color: white;
-        border: none;
-        padding: 5px 10px;
-        border-radius: 3px;
-        cursor: pointer;
-      }
-      .add-section {
-        margin-bottom: 20px;
-      }
-      .stats {
-        margin-top: 20px;
-        padding: 10px;
-        background: #f0f0f0;
-        border-radius: 5px;
       }
     </style>
   </head>
   <body>
-    <h1>Min To-Do Lista</h1>
+    <h1>Att göra</h1>
 
-    <div class="add-section">
-      <input
-        type="text"
-        id="newTask"
-        placeholder="Lägg till ny uppgift..."
-        maxlength="100"
-      />
-      <button id="addBtn">Lägg till</button>
-    </div>
+    <input type="text" id="nyUppgift" placeholder="Ny uppgift..." />
+    <button id="laggTill">Lägg till</button>
 
-    <div id="todoList"></div>
+    <div id="lista"></div>
 
-    <div class="stats">
-      <p>Totalt: <span id="totalTasks">0</span> uppgifter</p>
-      <p>Klar: <span id="completedTasks">0</span> uppgifter</p>
-    </div>
+    <p>Antal uppgifter: <span id="antal">0</span></p>
 
     <script>
       // Din kod här
@@ -652,21 +554,20 @@ Skapa en "To-Do Lista" där användare kan lägga till, markera som klar och ta 
 </html>
 ```
 
-**Ledtrådar:**
+**Uppgift:** Bygg listan steg för steg och testa efter varje steg.
 
-- `createElement()` för att skapa nya element
-- `appendChild()` för att lägga till element
-- `removeChild()` för att ta bort element
-- `classList.toggle()` för att växla CSS-klasser
-- `textContent` för att sätta textinnehåll
+1. **Lägg till:** När man klickar på `laggTill` ska en ny `<div>` med klassen `uppgift` skapas med `createElement()`. Lägg texten från `nyUppgift` i en `<span>` inuti den och lägg in den i `lista` med `append()`.
+2. **Töm fältet:** Sätt `nyUppgift.value = ""` när uppgiften är tillagd. Lägg inte till något om fältet är tomt.
+3. **Markera som klar:** När man klickar på texten i en uppgift ska den få eller förlora klassen `klar` med `classList.toggle()`.
+4. **Ta bort:** Skapa en knapp med texten "Ta bort" och klassen `ta-bort` i varje uppgift. När man klickar på den ska uppgiften tas bort med `remove()`.
+5. **Räkna:** Uppdatera `antal` varje gång en uppgift läggs till eller tas bort.
 
----
+**Tips:**
 
-## Sammanfattning
+- Lägg `addEventListener()` för texten och knappen **direkt när du skapar dem**, inuti funktionen som lägger till uppgiften.
+- Antalet uppgifter får du med `document.querySelectorAll(".uppgift").length`.
 
-**DOM-selektorer** - Hitta element med olika metoder  
-**Element-manipulation** - Ändra innehåll, stilar och attribut  
-**Event handling** - Reagera på användarinteraktioner  
-**Hämta värden** - Läsa av text, tal, val och kryssrutor från formulärfält  
-**Formulärvalidering** - Validera användarinput  
-**Dynamiskt innehåll** - Skapa interaktiva användargränssnitt
+**Bonus:**
+
+- Visa också hur många uppgifter som är klara.
+- Gör så att man kan lägga till en uppgift genom att trycka Enter i fältet (händelsen `keydown` och `event.key === "Enter"`).

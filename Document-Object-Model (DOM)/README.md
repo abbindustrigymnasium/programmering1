@@ -1,416 +1,373 @@
 # DOM (Document Object Model)
 
-## Introduktion
+Med HTML bygger du en sida och med CSS gör du den snygg. Men sidan står still, inget händer när man klickar. Med **DOM** kan JavaScript läsa och ändra sidan medan den visas. Det är så knappar, menyer, formulär och listor blir interaktiva.
 
-DOM är kärnan i interaktiv webbutveckling. Genom att förstå DOM kan du skapa dynamiska, användarinteraktiva webbapplikationer som svarar på användarens handlingar i realtid.
+Allt i det här avsnittet bygger på samma tre steg:
 
-### Vad är DOM?
+1. **Hitta** ett element på sidan
+2. **Lyssna** på något som händer, t.ex. ett klick
+3. **Ändra** något, t.ex. text, färg eller en lista
 
-**DOM (Document Object Model)** är en programmeringsgränssnitt som representerar HTML-dokument som ett träd av objekt. Tänk på det som en "karta" över din webbsida som JavaScript kan läsa och modifiera.
+## Innehåll
 
-**Varför är DOM viktigt?**
+1. [Vad är DOM?](#1-vad-är-dom)
+2. [Koppla JavaScript till HTML](#2-koppla-javascript-till-html)
+3. [Hitta element](#3-hitta-element)
+4. [Ändra text och innehåll](#4-ändra-text-och-innehåll)
+5. [Ändra utseende](#5-ändra-utseende)
+6. [Attribut](#6-attribut)
+7. [Händelser (events)](#7-händelser-events)
+8. [Läsa av formulärfält](#8-läsa-av-formulärfält)
+9. [Skapa och ta bort element](#9-skapa-och-ta-bort-element)
 
-- Gör statiska webbsidor interaktiva
-- Möjliggör realtidsuppdateringar utan att ladda om sidan
-- Skapar användarupplevelser som känns moderna och responsiva
+---
 
-**Med DOM kan vi:**
+## 1. Vad är DOM?
 
-- **Hitta** specifika HTML-element
-- **Ändra** text, attribut och innehåll
-- **Modifiera** CSS-stilar dynamiskt
-- **Skapa** nya element eller ta bort befintliga
-- **Lyssna** på användarinteraktioner (events)
-- **Validera** formulärdata
-- **Animera** element
-
-### Lärandemål
-
-Efter dessa övningar kommer du att kunna:
-
-- Använda alla DOM-selektorer effektivt
-- Manipulera element dynamiskt
-- Hantera användarinteraktioner
-- Skapa interaktiva formulär
-- Bygga enkla webbapplikationer
-
-## Lägga till JavaScript i HTML
-
-Det finns två huvudsakliga sätt att lägga till JavaScript i en HTML-sida:
-
-### 1. Internal JavaScript (I `<script>`-taggar)
-
-JavaScript-kod placeras direkt i HTML-filen inom `<script>`-taggar.
-
-**I `<head>`-sektionen:**
+När webbläsaren läser din HTML-fil bygger den ett **träd** av objekt i minnet. Det trädet kallas DOM. Varje del i trädet kallas en **nod**, t.ex. ett element som `<h1>` eller texten inuti det. Noderna har släktskap: ett element som ligger inuti ett annat är dess **barn** (child), och det yttre elementet är **förälder** (parent).
 
 ```html
-<!DOCTYPE html>
 <html>
   <head>
-    <title>Min Sida</title>
-    <script>
-      // JavaScript här körs INNAN HTML-elementen laddas
-      // Använd DOMContentLoaded för att vänta på att sidan laddas
-      document.addEventListener("DOMContentLoaded", () => {
-        const heading = document.querySelector("h1");
-        heading.textContent = "Sidan är laddad!";
-      });
-    </script>
+    <title>Min sida</title>
   </head>
   <body>
-    <h1>Original rubrik</h1>
+    <h1>Välkommen</h1>
+    <p>Hej <a href="#">länk</a></p>
   </body>
 </html>
 ```
 
-**I slutet av `<body>` (Rekommenderat):**
+Trädet för koden ovan ser ut ungefär så här:
+
+```
+document
+└── html
+    ├── head
+    │   └── title
+    └── body
+        ├── h1
+        └── p
+            └── a
+```
+
+JavaScript når hela trädet via objektet `document`. När du ändrar i DOM ändras sidan direkt, utan att den laddas om. HTML-filen på datorn ändras inte.
+
+**Läs mer:** [W3Schools – JavaScript HTML DOM](https://www.w3schools.com/js/js_htmldom.asp)
+
+---
+
+## 2. Koppla JavaScript till HTML
+
+Lägg din JavaScript-kod i en egen fil, t.ex. `script.js`, och länka in den med `<script>`. Lägg `<script>`-taggen **sist i `<body>`**. Då har webbläsaren redan byggt alla element när koden körs, och koden hittar dem.
+
+**index.html**
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="sv">
   <head>
-    <title>Min Sida</title>
+    <meta charset="UTF-8" />
+    <title>DOM-övning</title>
   </head>
   <body>
-    <h1 id="heading">Välkommen</h1>
-    <button id="myBtn">Klicka mig</button>
-
-    <script>
-      // JavaScript här körs EFTER att HTML-elementen har laddats
-      const button = document.querySelector("#myBtn");
-      button.addEventListener("click", () => {
-        alert("Knappen klickades!");
-      });
-    </script>
-  </body>
-</html>
-```
-
-**Fördelar:**
-
-- Enklare för små projekt
-- All kod i en fil
-- Inget behov av externa filer
-
-**Nackdelar:**
-
-- Blir rörigt med mycket kod
-- Kod kan inte återanvändas mellan flera sidor
-
-### 2. External JavaScript (Extern fil) - **REKOMMENDERAT**
-
-JavaScript-kod placeras i en separat `.js`-fil som länkas till HTML-filen.
-
-**HTML-fil (index.html):**
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Min Sida</title>
-  </head>
-  <body>
-    <h1 id="heading">Välkommen</h1>
-    <button id="myBtn">Klicka mig</button>
-
-    <!-- Länka till extern JavaScript-fil -->
-    <script src="script.js"></script>
-  </body>
-</html>
-```
-
-**JavaScript-fil (script.js):**
-
-```javascript
-const button = document.querySelector("#myBtn");
-const heading = document.querySelector("#heading");
-
-button.addEventListener("click", () => {
-  heading.textContent = "Du klickade på knappen!";
-});
-```
-
-**Fördelar:**
-
-- Renare och mer organiserad kod
-- Kod kan återanvändas på flera sidor
-- Enklare att underhålla
-- Webbläsaren kan cacha JavaScript-filen (snabbare laddning)
-
-### Var ska `<script>`-taggen placeras?
-
-**1. I slutet av `<body>` (Traditionellt sätt):**
-
-```html
-<body>
-  <h1>Min sida</h1>
-  <p>Innehåll...</p>
-
-  <script src="script.js"></script>
-</body>
-```
-
-✅ JavaScript körs efter att HTML har laddats
-
-**2. I `<head>` med `defer` (Modernt sätt):**
-
-```html
-<head>
-  <script src="script.js" defer></script>
-</head>
-```
-
-✅ Scriptet laddas parallellt men körs efter HTML är färdigt  
-✅ Rekommenderat för modern utveckling
-
-**3. I `<head>` med `async`:**
-
-```html
-<head>
-  <script src="script.js" async></script>
-</head>
-```
-
-⚠️ Scriptet körs så fort det är laddat (kan orsaka problem om DOM inte är redo)
-
-### Sammanfattning - Bästa praxis
-
-För övningarna, använd detta mönster:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>DOM Övning</title>
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <h1>Min Webbsida</h1>
-    <button id="myBtn">Klicka här</button>
-  </body>
-</html>
-```
-
-Eller alternativt:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>DOM Övning</title>
-  </head>
-  <body>
-    <h1>Min Webbsida</h1>
-    <button id="myBtn">Klicka här</button>
+    <h1 id="rubrik">Välkommen</h1>
+    <button id="knapp">Klicka här</button>
 
     <script src="script.js"></script>
   </body>
 </html>
 ```
 
-## Vanliga DOM-funktioner
+**script.js**
 
-### 1. Hitta Element (Selectors)
+```js
+const knapp = document.querySelector("#knapp");
+const rubrik = document.querySelector("#rubrik");
 
-**getElementById()**
-
-```javascript
-const element = document.getElementById("myId");
-// Hittar element med id="myId"
-```
-
-**querySelector()**
-
-```javascript
-const element = document.querySelector(".myClass");
-// Hittar första elementet med class="myClass"
-
-const button = document.querySelector("#submitBtn");
-// Hittar element med id="submitBtn"
-```
-
-**querySelectorAll()**
-
-```javascript
-const allItems = document.querySelectorAll("li");
-// Hittar ALLA <li> element, returnerar en NodeList
-
-allItems.forEach((item) => {
-  console.log(item.textContent);
+knapp.addEventListener("click", () => {
+  rubrik.textContent = "Du klickade på knappen!";
 });
 ```
 
-### 2. Ändra Innehåll
+Ett annat sätt är att lägga `<script src="script.js" defer></script>` i `<head>`. Ordet `defer` betyder att koden väntar tills hela sidan är inläst. Båda sätten fungerar. Välj ett och håll dig till det.
 
-**textContent**
+Om koden ligger i `<head>` **utan** `defer` körs den innan elementen finns. Då får du `null` när du letar efter dem, och felet `Cannot read properties of null`.
 
-```javascript
-const heading = document.querySelector("h1");
-heading.textContent = "Ny rubrik";
-// Ändrar textinnehållet
+**Läs mer:** [W3Schools – JavaScript Where To](https://www.w3schools.com/js/js_whereto.asp)
+
+---
+
+## 3. Hitta element
+
+Innan du kan ändra ett element måste du hitta det. Det gör du med `document.querySelector()`. Den tar en **CSS-selector**, alltså samma sak som du skriver i CSS: `#id`, `.klass` eller ett taggnamn. Du får tillbaka det **första** elementet som passar.
+
+```js
+const rubrik = document.querySelector("h1"); // första <h1>
+const meny = document.querySelector("#meny"); // elementet med id="meny"
+const kort = document.querySelector(".kort"); // första elementet med class="kort"
+const lank = document.querySelector("nav a"); // första <a> inuti <nav>
 ```
 
-**innerHTML**
+Vill du ha **alla** element som passar använder du `querySelectorAll()`. Du får en lista som du kan loopa igenom med `forEach`.
 
-```javascript
-const container = document.querySelector("#container");
-container.innerHTML = "<p>Ny paragraf med <strong>HTML</strong></p>";
-// Ändrar HTML-innehållet
-```
+```js
+const punkter = document.querySelectorAll("li");
 
-### 3. Ändra CSS-stilar
+console.log(punkter.length); // hur många <li> det finns
 
-**style**
-
-```javascript
-const box = document.querySelector(".box");
-box.style.backgroundColor = "blue";
-box.style.width = "200px";
-box.style.display = "none";
-```
-
-**classList**
-
-```javascript
-const element = document.querySelector(".menu");
-element.classList.add("active"); // Lägger till klass
-element.classList.remove("hidden"); // Tar bort klass
-element.classList.toggle("open"); // Växlar klass (on/off)
-element.classList.contains("active"); // Kontrollerar om klass finns
-```
-
-### 4. Hantera Attribut
-
-**getAttribute() / setAttribute()**
-
-```javascript
-const link = document.querySelector("a");
-const url = link.getAttribute("href");
-link.setAttribute("href", "https://example.com");
-link.setAttribute("target", "_blank");
-```
-
-### 5. Skapa och Ta Bort Element
-
-**createElement() / appendChild()**
-
-```javascript
-const newDiv = document.createElement("div");
-newDiv.textContent = "Jag är ett nytt element";
-newDiv.classList.add("new-item");
-
-const container = document.querySelector("#container");
-container.appendChild(newDiv);
-```
-
-**remove()**
-
-```javascript
-const element = document.querySelector(".old-item");
-element.remove();
-// Tar bort elementet från DOM
-```
-
-### 6. Event Listeners
-
-**addEventListener()**
-
-```javascript
-const button = document.querySelector("#myButton");
-
-button.addEventListener("click", function () {
-  alert("Knappen klickades!");
-});
-
-// Med arrow function
-button.addEventListener("click", () => {
-  console.log("Klick!");
+punkter.forEach((punkt) => {
+  console.log(punkt.textContent);
 });
 ```
 
-**Vanliga events:**
+| Selector | Hittar | Exempel |
+|----------|--------|---------|
+| `"p"` | element med taggnamnet `p` | `querySelector("p")` |
+| `"#namn"` | elementet med `id="namn"` | `querySelector("#namn")` |
+| `".fel"` | element med `class="fel"` | `querySelectorAll(".fel")` |
+| `"ul li"` | `<li>` som ligger inuti en `<ul>` | `querySelectorAll("ul li")` |
+| `"[data-farg]"` | element som har attributet `data-farg` | `querySelector("[data-farg]")` |
 
-- `click` - När element klickas
-- `input` - När användare skriver i input-fält
-- `change` - När värde i formulär ändras
-- `submit` - När formulär skickas
-- `mouseover` - När musen hovrar över element
-- `keydown` - När tangent trycks ned
+Hittar `querySelector()` inget element får du `null`. Kontrollera då att du har stavat rätt och inte glömt `#` eller `.`.
 
-**Exempel med input:**
+Du kommer också att se äldre metoder som `document.getElementById("namn")`. Den gör samma sak som `querySelector("#namn")`. I den här kursen använder vi `querySelector()` eftersom den fungerar med alla CSS-selectors.
 
-```javascript
-const inputField = document.querySelector("#nameInput");
+**Läs mer:** [MDN – querySelector()](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector)
 
-inputField.addEventListener("input", (event) => {
-  console.log("Du skrev:", event.target.value);
+---
+
+## 4. Ändra text och innehåll
+
+Med `textContent` läser eller ändrar du texten i ett element. Med `innerHTML` kan du också skriva HTML-taggar, som webbläsaren sedan ritar upp.
+
+```html
+<h1 id="rubrik">Gammal rubrik</h1>
+<div id="ruta"></div>
+```
+
+```js
+const rubrik = document.querySelector("#rubrik");
+console.log(rubrik.textContent); // Gammal rubrik
+rubrik.textContent = "Ny rubrik";
+
+const ruta = document.querySelector("#ruta");
+ruta.innerHTML = "<p>Hej <strong>alla</strong>!</p>";
+```
+
+| Egenskap | Används till |
+|----------|--------------|
+| `textContent` | Bara text. Taggar visas som vanlig text. |
+| `innerHTML` | Text **med** HTML-taggar. |
+
+**Tumregel:** Använd `textContent` när du visar något som användaren har skrivit. Då kan ingen lura in egen HTML på sidan.
+
+**Läs mer:** [W3Schools – DOM HTML](https://www.w3schools.com/js/js_htmldom_html.asp)
+
+---
+
+## 5. Ändra utseende
+
+Du kan ändra CSS direkt med `style`. CSS-egenskaper med bindestreck skrivs i **camelCase** i JavaScript: `background-color` blir `backgroundColor` och `font-size` blir `fontSize`.
+
+```js
+const ruta = document.querySelector("#ruta");
+ruta.style.backgroundColor = "orange";
+ruta.style.fontSize = "24px";
+```
+
+Ofta är det bättre att lägga stilen i en CSS-klass och låta JavaScript sätta på eller ta bort klassen. Då ligger allt utseende kvar i CSS. Det gör du med `classList`.
+
+```css
+.dold {
+  display: none;
+}
+```
+
+```js
+const text = document.querySelector("#text");
+
+text.classList.add("dold"); // lägg till klassen
+text.classList.remove("dold"); // ta bort klassen
+text.classList.toggle("dold"); // lägg till om den saknas, annars ta bort
+console.log(text.classList.contains("dold")); // true eller false
+```
+
+**Läs mer:** [W3Schools – DOM CSS](https://www.w3schools.com/js/js_htmldom_css.asp)
+
+---
+
+## 6. Attribut
+
+Attribut är det som står inuti starttaggen, t.ex. `href`, `src` och `id`. Med `getAttribute()` läser du ett attribut och med `setAttribute()` ändrar du det.
+
+```html
+<img id="lampa" src="lampa-av.png" alt="Lampa" />
+<a href="https://www.w3schools.com">W3Schools</a>
+```
+
+```js
+const lampa = document.querySelector("#lampa");
+console.log(lampa.getAttribute("src")); // lampa-av.png
+lampa.setAttribute("src", "lampa-pa.png"); // byt bild
+
+const lank = document.querySelector("a");
+lank.setAttribute("target", "_blank"); // öppna i ny flik
+```
+
+Du kan hitta på egna attribut om de börjar med `data-`. De kallas **data-attribut** och används för att spara extra information på ett element.
+
+```html
+<div id="sensor" data-rum="Labbet">21.5 °C</div>
+```
+
+```js
+const sensor = document.querySelector("#sensor");
+console.log(sensor.getAttribute("data-rum")); // Labbet
+```
+
+**Läs mer:** [MDN – Använda data-attribut](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes)
+
+---
+
+## 7. Händelser (events)
+
+En **händelse** (event) är något som händer på sidan, t.ex. att någon klickar, skriver eller skickar ett formulär. Med `addEventListener()` säger du: "När den här händelsen händer, kör den här funktionen."
+
+```js
+const knapp = document.querySelector("#knapp");
+
+knapp.addEventListener("click", () => {
+  console.log("Någon klickade!");
 });
 ```
 
-### 7. Formulärhantering
+Du kan också ge funktionen ett namn och skicka in namnet. Skriv det **utan** parenteser. Med parenteser körs funktionen direkt i stället för vid klicket.
 
-**Få värden från formulär:**
+```js
+function sagHej() {
+  console.log("Hej!");
+}
 
-```javascript
-const nameInput = document.querySelector("#name");
-const value = nameInput.value;
-
-// Sätt värde
-nameInput.value = "Nytt värde";
+knapp.addEventListener("click", sagHej); // rätt
+// knapp.addEventListener("click", sagHej()); // fel: körs direkt
 ```
 
-**Förhindra formulär från att skickas:**
+| Händelse | Händer när |
+|----------|------------|
+| `click` | någon klickar på elementet |
+| `input` | någon skriver i ett fält eller drar i ett reglage |
+| `change` | ett fält har ändrats och lämnats, t.ex. en rullgardinsmeny |
+| `submit` | ett formulär skickas |
+| `mouseover` | musen förs över elementet |
+| `keydown` | någon trycker ned en tangent |
 
-```javascript
-const form = document.querySelector("#myForm");
+Funktionen får ett **event-objekt** som första parameter. I det finns t.ex. `event.target`, alltså elementet som händelsen gällde.
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault(); // Stoppar formulär från att skickas
-
-  const name = document.querySelector("#name").value;
-  console.log("Namn:", name);
+```js
+knapp.addEventListener("click", (event) => {
+  console.log(event.target.textContent); // texten på knappen
 });
 ```
 
-### 8. Navigera i DOM-trädet
+I äldre kod ser du ofta `onclick="minFunktion()"` direkt i HTML. Det fungerar, men blandar ihop HTML och JavaScript. Vi använder `addEventListener()`. I [Övning 5](Övningar/README.md#övning-5---tre-sätt-att-koppla-en-knapp-till-en-funktion) jämför du de olika sätten.
 
-**parentElement**
+**Läs mer:** [W3Schools – DOM EventListener](https://www.w3schools.com/js/js_htmldom_eventlistener.asp)
 
-```javascript
-const child = document.querySelector(".child");
-const parent = child.parentElement;
+---
+
+## 8. Läsa av formulärfält
+
+Det användaren skriver i ett fält hittar du i `.value`. Läs alltid av värdet **inuti** händelsefunktionen. Läser du det när sidan laddas är fältet fortfarande tomt.
+
+```html
+<input type="text" id="namn" />
+<input type="number" id="alder" />
+<label><input type="checkbox" id="nyhetsbrev" /> Nyhetsbrev</label>
+<button id="visa">Visa</button>
+<p id="svar"></p>
 ```
 
-**children**
+```js
+const knapp = document.querySelector("#visa");
 
-```javascript
-const container = document.querySelector(".container");
-const allChildren = container.children;
+knapp.addEventListener("click", () => {
+  const namn = document.querySelector("#namn").value;
+  const alder = Number(document.querySelector("#alder").value);
+  const nyhetsbrev = document.querySelector("#nyhetsbrev").checked;
+
+  document.querySelector("#svar").textContent =
+    `${namn} blir ${alder + 1} år nästa år. Nyhetsbrev: ${nyhetsbrev}`;
+});
 ```
 
-**nextElementSibling / previousElementSibling**
+| Fält | Så läser du av det |
+|------|--------------------|
+| Text, e-post, textarea, datum, färg | `.value` (alltid en sträng) |
+| Nummer | `Number(falt.value)`, annars blir `"17" + 1` till `"171"` |
+| Rullgardinsmeny (`<select>`) | `.value` ger det valda alternativets `value` |
+| Kryssruta (checkbox) | `.checked` ger `true` eller `false` |
+| Radioknappar | `document.querySelector('input[name="niva"]:checked')` ger den valda, eller `null` |
 
-```javascript
-const element = document.querySelector(".item");
-const next = element.nextElementSibling;
-const previous = element.previousElementSibling;
+### Formulär och submit
+
+När ett `<form>` skickas laddar webbläsaren om sidan. Vill du ta hand om formuläret själv med JavaScript stoppar du det med `event.preventDefault()`.
+
+```js
+const formular = document.querySelector("#formular");
+
+formular.addEventListener("submit", (event) => {
+  event.preventDefault(); // ladda inte om sidan
+  const namn = document.querySelector("#namn").value;
+  console.log("Namn:", namn);
+});
 ```
 
-### Huvudresurser
+**Läs mer:** [W3Schools – JavaScript Forms](https://www.w3schools.com/js/js_validation.asp)
 
-**W3Schools (Huvudresurs):**
+---
 
-- [W3Schools JS HTML DOM](https://www.w3schools.com/js/js_htmldom.asp)
-- [W3Schools JS Browser BOM](https://www.w3schools.com/js/js_window.asp)
-- [W3Schools DOM Methods](https://www.w3schools.com/js/js_htmldom_methods.asp)
-- [W3Schools DOM Elements](https://www.w3schools.com/js/js_htmldom_elements.asp)
+## 9. Skapa och ta bort element
 
-## Instruktioner
+Du kan bygga nya element med JavaScript. Först skapar du elementet med `document.createElement()`. Sedan fyller du det med text och klasser. Till sist lägger du in det på sidan med `append()`. Innan dess syns det inte.
 
-**Filstruktur:**
+```html
+<ul id="lista"></ul>
+```
 
-1. Skapa HTML-filer för varje övning: `dom-övning1.html`, `dom-övning2.html`, etc.
-2. Lägg JavaScript i `<script>`-taggar eller separata `.js`-filer
-3. Testa alltid dina lösningar i webbläsaren (använd F12 för Developer Tools)
-4. Ladda upp till GitHub när du är klar
+```js
+const lista = document.querySelector("#lista");
+
+const punkt = document.createElement("li"); // 1. skapa
+punkt.textContent = "Köp mjölk"; // 2. fyll med text
+punkt.classList.add("uppgift");
+lista.append(punkt); // 3. lägg in sist i listan
+```
+
+Med `remove()` tar du bort ett element från sidan.
+
+```js
+punkt.remove();
+```
+
+Varje element känner till sin förälder via `parentElement` och sina barn via `children`. Det är bra när t.ex. en ta bort-knapp ska ta bort raden den ligger i.
+
+```js
+const taBort = document.createElement("button");
+taBort.textContent = "Ta bort";
+punkt.append(taBort);
+
+taBort.addEventListener("click", () => {
+  taBort.parentElement.remove(); // tar bort hela <li>
+});
+```
+
+Du kommer också att se `appendChild()` och `removeChild()` i äldre kod. De gör nästan samma sak som `append()` och `remove()`.
+
+**Läs mer:** [W3Schools – DOM Elements (Nodes)](https://www.w3schools.com/js/js_htmldom_nodes.asp)
+
+---
+
+## Övningar
+
+- [DOM Övningar](Övningar/README.md)

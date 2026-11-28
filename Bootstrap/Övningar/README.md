@@ -74,7 +74,7 @@ Bygg en profilsida med HTML-koden nedan. Du får **inte** skriva någon egen CSS
 
 1. Ge sidhuvudet (`<header>`) mörk bakgrund, vit text och padding
 2. Använd Flexbox-klasser så att namnet hamnar till vänster och knappen till höger i sidhuvudet
-3. Centrera profilrutan på sidan och ge den en maxbredd, ramar, rundade hörn och skugga (sök på *Borders* och *Shadows* i dokumentationen)
+3. Centrera profilrutan på sidan och ge den en maxbredd, ram, rundade hörn och skugga (`border`, `rounded` och `shadow`, se *Borders* och *Shadows* i dokumentationen)
 4. Centrera texten i profilrutan och gör namnet fetstilt
 5. Lägg knapparna längst ner bredvid varandra med mellanrum (`gap`) och centrera dem
 6. Ge alla delar lagom med marginal och padding
@@ -149,7 +149,7 @@ Mobil (< 768px)        Surfplatta (≥ 768px)      Dator (≥ 992px)
 
 Gör om webbsidan i [Projekt-Temperatur-Sensor/Exempel](../../Projekt-Temperatur-Sensor/Exempel/) till en snygg dashboard med Bootstrap. Funktionen ska vara densamma, bara utseendet ska ändras.
 
-1. Kopiera `index.html`, `index.js` och bilderna till en egen mapp
+1. Kopiera `index.html`, `index.js` och bilderna (`light-bulb-on.png` och `light-bulb-off.png`) till en egen mapp
 2. Länka in Bootstrap och ta bort `index.css`
 3. Lägg till en `navbar` högst upp med projektets namn
 4. Lägg lampan och strömbrytaren i ett `card`. Använd Bootstraps strömbrytare (`form-check form-switch`) istället för den egna
@@ -159,14 +159,24 @@ Gör om webbsidan i [Projekt-Temperatur-Sensor/Exempel](../../Projekt-Temperatur
 
 **Tips:**
 
-- Behåll samma `id` på elementen, annars hittar inte `index.js` dem
-- Strömbrytaren i Bootstrap ser ut så här:
+- Ändra inte i `index.js`. Behåll samma `id` på elementen (t.ex. `myImage`, `checkbox` och `counter`), annars hittar inte JavaScript-koden dem
+- Har ett element i originalet ett `onclick`-attribut ska det vara kvar i din nya HTML
+- Strömbrytaren i Bootstrap ser ut så här. Byt bara ut originalets `<input>` mot den här och behåll dess `id` (och `onclick` om det finns):
 
 ```html
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" role="switch" id="checkbox" onclick="turnOnOffLight()" />
+  <input class="form-check-input" type="checkbox" role="switch" id="checkbox" />
   <label class="form-check-label" for="checkbox">Lampa</label>
 </div>
 ```
 
-**Extra:** Har du gjort [Firebase-övningarna](../../Projekt-Temperatur-Sensor/Exempel/Övningar/README.md)? Lägg då till kort för temperatur och luftfuktighet, och visa historiken i en Bootstrap-tabell.
+- Ett fält och en knapp bredvid varandra (*Input group*):
+
+```html
+<div class="input-group">
+  <input type="number" class="form-control" id="counter" placeholder="Räknare" />
+  <button class="btn btn-primary">Ändra</button>
+</div>
+```
+
+**Extra:** Har du gjort övning 3 och 6 i [Firebase-övningarna](../../Projekt-Temperatur-Sensor/Exempel/Övningar/README.md)? Lägg då till kort för temperatur och luftfuktighet, och visa historiken i en Bootstrap-tabell.
