@@ -510,6 +510,52 @@ Rap, Reggae, Classics, Rock-n-Roll
 
 **Tips:** Mitten-indexet i en array med udda längd är `Math.floor(styles.length / 2)`. `unshift()` kan ta emot flera värden samtidigt.
 
+### Övning 1.10.4 – Object.keys()
+
+`Object.keys(obj)` ger en array med alla **nycklar** (namnen på egenskaperna) i ett objekt. Läs mer på [W3Schools: Object.keys()](https://www.w3schools.com/jsref/jsref_object_keys.asp).
+
+```js
+const car = {
+  brand: "Volvo",
+  model: "XC40",
+  year: 2022,
+  color: "svart",
+};
+```
+
+1. Skriv ut `Object.keys(car)` med `console.log()`. Vad får du tillbaka?
+2. Skriv ut hur många egenskaper bilen har med hjälp av `.length`
+3. Loopa igenom nycklarna med `for...of` och skriv ut både nyckel och värde, så här:
+
+```text
+brand: Volvo
+model: XC40
+year: 2022
+color: svart
+```
+
+**Tips:** När nyckeln ligger i en variabel använder du hakparenteser för att hämta värdet: `car[key]`. `car.key` fungerar inte här, varför?
+
+### Övning 1.10.5 – Object.values()
+
+`Object.values(obj)` ger en array med alla **värden** i ett objekt. Läs mer på [W3Schools: Object.values()](https://www.w3schools.com/jsref/jsref_object_values.asp).
+
+```js
+const points = {
+  Anna: 12,
+  Karl: 8,
+  Sara: 15,
+  Erik: 5,
+};
+```
+
+1. Skriv ut `Object.values(points)` med `console.log()`. Vad är skillnaden mot `Object.keys(points)`?
+2. Loopa igenom värdena med `for...of` och räkna ut summan av alla poäng (ska bli `40`)
+3. Räkna ut medelvärdet: summan delat med antalet värden (ska bli `10`)
+4. Ta reda på det högsta antalet poäng med en loop och en if-sats (ska bli `15`)
+
+**Extra:** Använd `Object.keys()` i stället och skriv ut **vem** som har flest poäng.
+
 ## 1.11 Arrow functions (pil-funktioner)
 
 Genomgång: [1.11 Arrow functions](../README.md#111-arrow-functions-pil-funktioner)
